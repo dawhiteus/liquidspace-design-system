@@ -80,6 +80,13 @@ def build_md():
     for asp, old, ref in LEGACY:
         L.append(f"| **{asp}** | {md_cell(old)} | {md_cell(ref)} |")
     L.append("")
+    L.append("**Pages to update with v5** (all current Search & Browse pages, reached from liquidspace.com/workfromwhereitworks/main; booking checkout to be mapped when the work starts):")
+    L.append("")
+    L.append("| Page | Path | What is on it |")
+    L.append("|---|---|---|")
+    for n, path, what in LEGACY_SCOPE:
+        L.append(f"| {n} | `{path}` | {md_cell(what)} |")
+    L.append("")
     L.append("## 3. Gaps")
     L.append("")
     for i, (t, d) in enumerate(GAPS, 1):
@@ -194,7 +201,11 @@ def build_html():
     a(f'<section id="legacy"><h2>Legacy: {html.escape(LEGACY_NAME)}</h2><p class="note"><span class="tag old">Current state to be replaced</span> Not a source for v5 and not weighed in the conflicts. Inventoried so the migration is clear.</p><div class="scroll"><table class="inv legacy"><thead><tr><th>Aspect</th><th>Today (legacy)</th><th>What the references say</th></tr></thead><tbody>')
     for asp, old, ref in LEGACY:
         a(f"<tr><th>{html.escape(asp)}</th><td>{rich(old)}</td><td>{rich(ref)}</td></tr>")
-    a('</tbody></table></div><figure class="card legacyshot"><img src="img/live-search-chicago.jpg" alt="Current liquidspace.com search, Chicago" loading="lazy"><figcaption><span class="tag old">Legacy</span> Current Search & Browse, Chicago hourly, Dec 10</figcaption></figure></section>')
+    a('</tbody></table></div><figure class="card legacyshot"><img src="img/live-search-chicago.jpg" alt="Current liquidspace.com search, Chicago" loading="lazy"><figcaption><span class="tag old">Legacy</span> Current Search & Browse, Chicago hourly, Dec 10</figcaption></figure>')
+    a('<h3>Pages to update with v5</h3><p class="note">Every current Search & Browse page, reached from liquidspace.com/workfromwhereitworks/main. Booking checkout gets mapped when the work starts.</p><div class="scroll"><table class="inv legacy"><thead><tr><th>Page</th><th>Path</th><th>What is on it</th></tr></thead><tbody>')
+    for n, path, what in LEGACY_SCOPE:
+        a(f"<tr><th>{html.escape(n)}</th><td><code>{html.escape(path)}</code></td><td>{html.escape(what)}</td></tr>")
+    a('</tbody></table></div><figure class="card legacyshot"><img src="img/legacy-member-portal.jpg" alt="Current member portal dashboard" loading="lazy"><figcaption><span class="tag old">Legacy</span> Current member portal dashboard (workfromwhereitworks)</figcaption></figure></section>')
 
     # gaps
     a(f'<section id="gaps"><h2>3. Gaps <small>{len(GAPS)}</small></h2><p class="note">What a unified system needs that no source covers.</p><ol class="gaps">')

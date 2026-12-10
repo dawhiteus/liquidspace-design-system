@@ -184,6 +184,24 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 | **Button case** | Title Case ("Save Search") | Marketing guide sentence case; ops Title Case (D10) |
 | **Map** | Mapbox base, results split beside it, "Update search when map moves" checkbox | Not covered by any reference (gap) |
 
+**Pages to update with v5** (all current Search & Browse pages, reached from liquidspace.com/workfromwhereitworks/main; booking checkout to be mapped when the work starts):
+
+| Page | Path | What is on it |
+|---|---|---|
+| Portal dashboard | `/{portal}/main` | Find your space (ZIP, dates, people, Desk / Office / Meet), map, Explore Locations carousel (Nearby, Recent, Favorites), This Week, colleague activity, FAQ |
+| Search results | `/search` | Map with pins, results grid of listing cards, neighbourhood chips, type and date selects, Filters, Save Search |
+| Find Space browse | `/browse/content` | Curated browse entry |
+| Venue directory | `/venue/all` | All venues list |
+| Venue page | `/{country}/{state}/{city}/{venue}` | Venue detail with its spaces |
+| Space page | `/{country}/{state}/{city}/{venue}/{space}` | Space detail, price, booking entry (for example a day pass) |
+| Collections | `/{portal}/collections` | Saved spaces |
+| Reservations | `/{portal}/reservations` | Upcoming and past bookings |
+| Team Connect | `/{portal}/social` | Where colleagues are working |
+| Activity | `/{portal}/activity` | Colleague reviews and bookings |
+| Messages | `/{portal}/messages` | Member and host messages |
+| Settings | `/{portal}/settings` | Member settings |
+| Help | `/{portal}/help` | Program FAQ |
+
 ## 3. Gaps
 
 1. **Search & Browse.** No reference covers it. The current liquidspace.com search is not a reference: it is one of the screens v5 will update. Listing cards, map pins, filters, date and time pickers, listing detail and checkout are unspecified; the website guide only sketches a Local Search Page recipe.

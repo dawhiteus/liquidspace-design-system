@@ -340,3 +340,21 @@ RESOLUTIONS = {
  "D10": ("Decided", "Date format left to us: \"Nov 8, 2026\", and \"Nov 8\" within the current year. Button case still open."),
  "D12": ("Decided", "Once the v5 guide is resolved, build a new proposed Search & Browse experience (David has reference tabs to share) and link to it from the sales demo (transaction-manager…/workplace/dashboard). Not one of the first proof screens."),
 }
+
+# Scope for the Search & Browse update (David, Dec 10): every current page reachable from the member portal
+# liquidspace.com/workfromwhereitworks/main. All legacy; all to be restyled to v5 once the guide is ready.
+LEGACY_SCOPE = [
+ ("Portal dashboard", "/{portal}/main", "Find your space (ZIP, dates, people, Desk / Office / Meet), map, Explore Locations carousel (Nearby, Recent, Favorites), This Week, colleague activity, FAQ"),
+ ("Search results", "/search", "Map with pins, results grid of listing cards, neighbourhood chips, type and date selects, Filters, Save Search"),
+ ("Find Space browse", "/browse/content", "Curated browse entry"),
+ ("Venue directory", "/venue/all", "All venues list"),
+ ("Venue page", "/{country}/{state}/{city}/{venue}", "Venue detail with its spaces"),
+ ("Space page", "/{country}/{state}/{city}/{venue}/{space}", "Space detail, price, booking entry (for example a day pass)"),
+ ("Collections", "/{portal}/collections", "Saved spaces"),
+ ("Reservations", "/{portal}/reservations", "Upcoming and past bookings"),
+ ("Team Connect", "/{portal}/social", "Where colleagues are working"),
+ ("Activity", "/{portal}/activity", "Colleague reviews and bookings"),
+ ("Messages", "/{portal}/messages", "Member and host messages"),
+ ("Settings", "/{portal}/settings", "Member settings"),
+ ("Help", "/{portal}/help", "Program FAQ"),
+]
