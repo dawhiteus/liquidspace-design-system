@@ -114,3 +114,14 @@ pre.g-pre code { background: none; color: inherit; padding: 0; }
 .g-ramp--11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
 @media (max-width: 599px) { .g-ramp--11 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .g-wordmark { font: 700 20px/1 var(--ls-font); letter-spacing: -.02em; color: var(--ls-neutral-500); white-space: nowrap; }
+/* v5.2: overlays section */
+.g-anat { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.g-anat__notes { margin: 0; padding-left: 20px; display: grid; gap: 12px; font: 400 14px/1.55 var(--ls-font); color: var(--ls-text-secondary); }
+.g-anat__notes b { color: var(--ls-text-heading); }
+@media (max-width: 1023px) { .g-anat { grid-template-columns: 1fr; } }
+.g-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 8px; font: 400 14px/1.5 var(--ls-font); color: var(--ls-text-body); }
+.g-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.g-main kbd { display: inline-block; min-width: 22px; padding: 2px 6px; border: 1px solid var(--ls-border-line); border-bottom-width: 2px; border-radius: 6px; background: var(--ls-surface-card); font: 500 12px/1.3 var(--ls-font); text-align: center; color: var(--ls-text-heading); }
+p.g-tag { margin: 0 0 8px; }
+.g-keys { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 12px 0 0; font: 400 14px/1.5 var(--ls-font); }
+.g-keys dt { white-space: nowrap; } .g-keys dd { margin: 0; color: var(--ls-text-body); }

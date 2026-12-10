@@ -96,24 +96,6 @@ def wm_rest(icon):
     for lab, k, c, d, dirn in status:
         a(f'<li><span class="ls-status ls-status--{k if k != "neutral" else ""}">{lab}</span><span class="ls-num">{c}</span><span class="ls-num ls-meta">{c / tot * 100:.1f}%</span><span class="ls-trend--{dirn} ls-num">{d}</span></li>')
     a('</ul></div>')
-    week = [("Mon", 68, "−3.1%", "down"), ("Tue", 89, "+15.7%", "up"), ("Wed", 80, "+4.2%", "up"), ("Thu", 84, "+11.4%", "up"), ("Fri", 52, "−8.9%", "down")]
-    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3" id="week-title">Weekly usage</h3><p class="ls-meta" style="margin:2px 0 0">Bookings by weekday · peak Tuesday (89) · Last 30 days</p></div><button class="ls-filter"><b>Last 30 days</b></button></div>')
-    a('<div class="ls-chart"><svg viewBox="0 0 420 200" role="img" aria-labelledby="week-title"><g class="grid">' +
-      "".join(f'<line x1="32" x2="412" y1="{170 - v * 1.5}" y2="{170 - v * 1.5}"/>' for v in (0, 25, 50, 75, 100)) + '</g><g class="axis">' +
-      "".join(f'<text x="26" y="{174 - v * 1.5}" text-anchor="end">{v}</text>' for v in (0, 25, 50, 75, 100)) + '</g>')
-    for i, (d, v, c, dirn) in enumerate(week):
-        cx = 70 + i * 74
-        x = cx - 14
-        a(f'<path class="ls-mark" d="M{x},170 V{170 - v * 1.5 + 4} q0,-4 4,-4 h20 q4,0 4,4 V170 Z" fill="var(--ls-chart-categorical-1)" tabindex="0" data-tip="&lt;b&gt;{v} bookings&lt;/b&gt;{d} · {c} vs prior period"><title>{d}: {v} bookings</title></path>'
-          f'<text class="ls-chart__label" x="{cx}" y="190" text-anchor="middle">{d}</text>')
-        if v == 89:
-            a(f'<text class="ls-chart__label" x="{cx}" y="{170 - v * 1.5 - 8}" text-anchor="middle" style="font-weight:600;fill:var(--ls-text-heading)">Peak {v}</text>')
-    a('</svg><div class="ls-chart__tip"></div></div><div class="ls-deltas">' + "".join(f'<span><b>{d}</b><span class="ls-trend--{dirn}">{c}</span></span>' for d, v, c, dirn in week) + '</div></div>')
-    spaces = [("Meeting room", 407, 38), ("Private office", 300, 28), ("Hot desk", 193, 18), ("Focus room", 129, 12), ("Conference room", 43, 4)]
-    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3">Space type usage</h3><p class="ls-meta" style="margin:2px 0 0">Reservations by space type · Past 90 days</p></div></div><div class="ls-barlist">')
-    for n, b, p in spaces:
-        a(f'<div><div class="p-row p-between"><span class="ls-label" style="font-weight:500">{n}</span><span class="ls-meta ls-num">{b} bookings · <b style="color:var(--ls-text-heading)">{p}%</b></span></div><div class="ls-meter"><i style="width:{p / spaces[0][2] * 100:.0f}%"></i></div></div>')
-    a('</div></div>')
     groups = [("Individual work", 58), ("Small group (2–4)", 27), ("Team meeting (5–10)", 14), ("Large event (11+)", 1)]
     a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3" id="gather-title">Gathering type</h3><p class="ls-meta" style="margin:2px 0 0">Share of reservations by group size · Past 90 days</p></div><span class="ls-meta">Avg <b style="color:var(--ls-text-heading)">2.8</b> people</span></div><div class="ls-donut">')
     cols = ["var(--ls-chart-categorical-1)", "var(--ls-chart-categorical-2)", "var(--ls-chart-categorical-3)", "var(--ls-chart-categorical-4)"]
@@ -127,7 +109,26 @@ def wm_rest(icon):
     a('<text x="60" y="58" text-anchor="middle" class="ls-donut__value">58%</text><text x="60" y="74" text-anchor="middle" class="ls-donut__label">individual</text></svg><ul class="ls-donut__legend">')
     for (n, p), c in zip(groups, cols):
         a(f'<li><span class="ls-swatch" style="background:{c}"></span><span>{n}</span><b class="ls-num">{p}%</b></li>')
-    a('</ul></div></div></div></section>')
+    a('</ul></div></div>')
+    week = [("Mon", 68, "−3.1%", "down"), ("Tue", 89, "+15.7%", "up"), ("Wed", 80, "+4.2%", "up"), ("Thu", 84, "+11.4%", "up"), ("Fri", 52, "−8.9%", "down")]
+    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3" id="week-title">Weekly usage</h3><p class="ls-meta" style="margin:2px 0 0">Bookings by weekday · peak Tuesday (89) · Last 30 days</p></div><button class="ls-filter"><b>Last 30 days</b></button></div>')
+    a('<div class="ls-chart"><svg viewBox="0 0 560 190" role="img" aria-labelledby="week-title"><g class="grid">' +
+      "".join(f'<line x1="32" x2="552" y1="{165 - v * 1.4}" y2="{165 - v * 1.4}"/>' for v in (0, 25, 50, 75, 100)) + '</g><g class="axis">' +
+      "".join(f'<text x="26" y="{169 - v * 1.4}" text-anchor="end">{v}</text>' for v in (0, 25, 50, 75, 100)) + '</g>')
+    for i, (d, v, c, dirn) in enumerate(week):
+        cx = 84 + i * 104
+        x = cx - 14
+        a(f'<path class="ls-mark" d="M{x},165 V{165 - v * 1.4 + 4} q0,-4 4,-4 h20 q4,0 4,4 V165 Z" fill="var(--ls-chart-categorical-1)" tabindex="0" data-tip="&lt;b&gt;{v} bookings&lt;/b&gt;{d} · {c} vs prior period"><title>{d}: {v} bookings</title></path>'
+          f'<text class="ls-chart__label" x="{cx}" y="184" text-anchor="middle">{d}</text>')
+        if v == 89:
+            a(f'<text class="ls-chart__label" x="{cx}" y="{165 - v * 1.4 - 8}" text-anchor="middle" style="font-weight:600;fill:var(--ls-text-heading)">Peak {v}</text>')
+    a('</svg><div class="ls-chart__tip"></div></div><div class="ls-deltas">' + "".join(f'<span><b>{d}</b><span class="ls-trend--{dirn}">{c}</span></span>' for d, v, c, dirn in week) + '</div></div>')
+    spaces = [("Meeting room", 407, 38), ("Private office", 300, 28), ("Hot desk", 193, 18), ("Focus room", 129, 12), ("Conference room", 43, 4)]
+    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3">Space type usage</h3><p class="ls-meta" style="margin:2px 0 0">Reservations by space type · Past 90 days</p></div></div><div class="ls-barlist">')
+    for n, b, p in spaces:
+        a(f'<div><div class="p-row p-between"><span class="ls-label" style="font-weight:500">{n}</span><span class="ls-meta ls-num">{b} bookings · <b style="color:var(--ls-text-heading)">{p}%</b></span></div><div class="ls-meter"><i style="width:{p / spaces[0][2] * 100:.0f}%"></i></div></div>')
+    a('</div></div>')
+    a('</div></section>')
 
     # related tools
     a('<section><h2 class="ls-section-label">Related tools</h2><div class="p-grid3">')
@@ -147,7 +148,7 @@ ACTIONS = [("Right-size Sydney at its lease event in 17 months", "$2.0–2.8M", 
            ("Begin planning for the New York lease event in 20 months", "$2.0–2.8M", "over 3 years"),
            ("Consider a dedicated hub in Denver: 631 bookings a year", "~$19K / yr", "vs on-demand rates"),
            ("Centralise portfolio governance", "$9–18K", "a year")]
-LT, DX, DL, MS, VO, OD = "Traditional lease", "Dedicated (external licence)", "Dedicated (LiquidSpace)", "Managed space", "Virtual office", "On demand"
+LT, DX, DL, MS, VO, OD = "Traditional lease", "Dedicated, external", "Dedicated, LiquidSpace", "Managed", "Virtual office", "On demand"
 ROWS = [  # location, address, type, operator, annual $K, monthly $K or None, end text, months remaining or None
     ("New York, NY", "One World Trade Center, 285 Fulton St", LT, "—", 3800, 320, "Aug 31, 2028", 20),
     ("Austin, TX", "Indeed Tower, 200 W 6th St", LT, "—", 2500, 210, "Jun 30, 2030", 43),
@@ -158,8 +159,8 @@ ROWS = [  # location, address, type, operator, annual $K, monthly $K or None, en
     ("Seattle, WA", "1201 3rd Ave", DX, "Industrious", 264, 22, "Apr 30, 2027", 5),
     ("Boston, MA", "One Lincoln St", DX, "Industrious", 238.8, 19.9, "Dec 31, 2026", 1),
     ("Chicago, IL", "20 W Kinzie St", DX, "WeWork", 210, 17.5, "Jan 31, 2027", 2),
-    ("Los Angeles, CA", "10250 Constellation Blvd", DX, "WeWork", 201.6, 16.8, "Month to month", None),
-    ("Washington, DC", "1440 G St NW", DX, "WeWork", 159.6, 13.3, "Month to month", None),
+    ("Los Angeles, CA", "10250 Constellation Blvd", DX, "WeWork", 201.6, 16.8, "Rolling", None),
+    ("Washington, DC", "1440 G St NW", DX, "WeWork", 159.6, 13.3, "Rolling", None),
     ("Toronto, ON", "100 King St W", DX, "Spaces", 132, 11, "Feb 29, 2028", 15),
     ("Miami, FL", "1450 Brickell Ave", DL, "Novel Coworking", 108, 9, "Mar 31, 2027", 4),
     ("Denver, CO", "Market-wide bookings · 8 venues", OD, "—", 95.5, None, "—", None),
@@ -171,8 +172,8 @@ ROWS = [  # location, address, type, operator, annual $K, monthly $K or None, en
     ("Seattle, WA", "Market-wide bookings · 6 venues", OD, "—", 11.3, None, "—", None),
     ("London, UK", "Market-wide bookings · 7 venues", OD, "—", 9.1, None, "—", None),
     ("Boston, MA", "One Lincoln St", VO, "Industrious", 2.4, 0.2, "Dec 31, 2027", 13),
-    ("New York, NY", "One World Trade Center", VO, "Regus", 1.2, 0.1, "Month to month", None),
-    ("Austin, TX", "100 Congress Ave, Suite 2000", VO, "Davinci Virtual", 0.36, 0.03, "Month to month", None),
+    ("New York, NY", "One World Trade Center", VO, "Regus", 1.2, 0.1, "Rolling", None),
+    ("Austin, TX", "100 Congress Ave, Suite 2000", VO, "Davinci Virtual", 0.36, 0.03, "Rolling", None),
 ]
 TYPES = [LT, DX, DL, MS, VO, OD]
 
@@ -202,9 +203,11 @@ def ws_lenses(icon, seg):
     a('</div><div class="p-grid2 p-mt"><div class="ls-card"><div class="ls-card__head"><h4 class="ls-h3">Annual spend breakdown</h4><span class="ls-figure">$11.0M</span></div>')
     sp = [(LT, 71), (DX, 16), (DL, 1), (MS, 10), (VO, 0.2), (OD, 2)]
     a(seg(sp, sum(p for _, p in sp), "Annual spend by type"))
-    a('<ul class="ls-barlist p-mt">' + "".join(f'<li class="p-row p-between"><span class="ls-status" style="--_dot:var(--ls-chart-categorical-{i + 1})">{t}</span><b class="ls-num">{p:g}%</b></li>' for i, (t, p) in enumerate(sp)) + '</ul></div>')
+    a('<ul class="ls-legend p-mt">' + "".join(f'<li style="--_c:var(--ls-chart-categorical-{i + 1})">{t} <b>{p:g}%</b></li>' for i, (t, p) in enumerate(sp)) + '</ul>'
+      '<dl class="ls-kv"><dt>Committed (leased)</dt><dd>$7.9M · 71%</dd><dt>Variable (flex and on demand)</dt><dd>$3.2M · 29%</dd><dt>Spend verified</dt><dd>97%</dd></dl></div>')
     a('<div class="ls-card"><h4 class="ls-h3">Effective cost per work day</h4><div class="p-ecwd"><div><span class="ls-stat__label">Leased</span><span class="ls-stat__value">$111<small class="ls-meta"> / day</small></span><span class="ls-meta">Per occupied seat</span><div class="ls-meter p-mt8"><i style="width:100%;background:var(--ls-ocean-900)"></i></div></div>'
-      '<div><span class="ls-stat__label">Flex benchmark</span><span class="ls-stat__value">$38<small class="ls-meta"> / day</small></span><span class="ls-meta">Per seat actually used</span><div class="ls-meter p-mt8"><i style="width:34%"></i></div></div></div></div></div></div>')
+      '<div><span class="ls-stat__label">Flex benchmark</span><span class="ls-stat__value">$38<small class="ls-meta"> / day</small></span><span class="ls-meta">Per seat actually used</span><div class="ls-meter p-mt8"><i style="width:34%"></i></div></div></div>'
+      '<dl class="ls-kv"><dt>Gap</dt><dd>2.9×</dd><dt>Average attendance</dt><dd>32% of work days</dd><dt>Committed seats</dt><dd>1,450</dd></dl></div></div></div>')
     # CHRO
     a('<div data-lens-panel="CHRO" hidden><div class="p-lenshead"><p class="ls-eyebrow">Workforce and adoption</p><h3 class="ls-h3">8% of the workforce is on the platform</h3><p class="ls-small" style="margin:4px 0 0">80% activation: solid adoption with room to close the gap.</p></div><div class="p-grid4 p-mt">')
     for l, v, d in [("Headcount", "3,800", "Total employees"), ("Platform coverage", "8%", "285 invited"), ("Activation rate", "80%", "228 active bookers"), ("Sharing ratio", "2.6×", "1,450 committed seats")]:
@@ -213,7 +216,7 @@ def ws_lenses(icon, seg):
     for n, s, p in [("Workforce", "3,800 employees", 100), ("Invited", "285 members", 8), ("Active bookers", "228 members", 6)]:
         a(f'<div><div class="p-row p-between"><span class="ls-label" style="font-weight:500">{n} <span class="ls-meta">· {s}</span></span><b class="ls-num">{p}%</b></div><div class="ls-meter"><i style="width:{max(p, 1)}%"></i></div></div>')
     a('</div><p class="ls-meta p-mt">Attendance: people are in the office 32% of work days on average.</p></div>')
-    a('<div class="ls-card"><h4 class="ls-h3">Capacity vs peak demand</h4><div class="ls-stat p-mt"><span class="ls-stat__value">119%</span><span class="ls-stat__detail"><span class="ls-status ls-status--success">Balanced</span> Committed seats roughly match typical attendance</span></div><div class="ls-meter p-mt"><i style="width:84%"></i></div><div class="p-row p-between ls-meta p-mt8"><span>Peak demand 1,220</span><span>Committed seats 1,450</span></div></div></div></div>')
+    a('<div class="ls-card"><h4 class="ls-h3">Capacity vs peak demand</h4><div class="ls-stat p-mt"><span class="ls-stat__value">119%</span><span class="ls-stat__detail"><span class="ls-status ls-status--success">Balanced</span> Committed seats roughly match typical attendance</span></div><div class="ls-meter p-mt"><i style="width:84%"></i></div><dl class="ls-kv"><dt>Peak-day demand</dt><dd>1,390 seats</dd><dt>Typical-day demand</dt><dd>1,216 seats</dd><dt>Committed seats</dt><dd>1,450</dd></dl></div></div></div>')
     return "".join(A)
 
 
@@ -234,17 +237,18 @@ def ws_table(icon):
       '<div class="p-row"><span class="ls-meta">Sort</span><div class="ls-segmented" role="group" aria-label="Sort"><button aria-pressed="true" data-sort="spend">Spend</button><button aria-pressed="false" data-sort="type">Type</button><button aria-pressed="false" data-sort="end">End date</button><button aria-pressed="false" data-sort="loc">Location</button></div></div></div>')
     a('<div class="p-chips" role="group" aria-label="Filter by type">' + f'<button class="ls-chip" aria-pressed="true" data-type="all">All types <span class="ls-num">{len(ROWS)}</span></button>' +
       "".join(f'<button class="ls-chip" aria-pressed="false" data-type="{e(t)}">{e(t)} <span class="ls-num">{sum(1 for r in ROWS if r[2] == t)}</span></button>' for t in TYPES) + '</div>')
-    a('<table class="ls-table p-loc"><thead><tr><th>Location</th><th>Type</th><th>Operator</th><th class="is-num">Annual spend</th><th class="is-num">Monthly cost</th><th>End date</th><th></th></tr></thead><tbody>')
+    a('<table class="ls-table p-loc"><thead><tr><th>Location</th><th>Type</th><th>Operator</th><th class="is-num">Spend / yr</th><th>Ends</th><th class="is-num">Left</th><th><span class="p-sr">Details</span></th></tr></thead><tbody>')
     for i, (loc, addr, t, op, ann, mon, end, rem) in enumerate(ROWS):
+        odnote = ' <span class="ls-meta">· ' + addr.split('· ')[-1] + '</span>' if t == OD else ''
         if rem is None:
             remtxt = ""
         else:
             k = "danger" if rem <= 3 else "warning" if rem <= 6 else ""
-            remtxt = f'<span class="ls-status ls-status--word {"ls-status--" + k if k else ""}" style="{"" if k else "color:var(--ls-text-muted);font-weight:400"};font-size:12px">{rem} mo remaining</span>'
+            remtxt = f'<span class="ls-status ls-status--word {"ls-status--" + k if k else ""}" style="{"" if k else "color:var(--ls-text-body);font-weight:400"}">{rem} mo</span>'
         a(f'<tr data-i="{i}" data-type="{e(t)}" data-spend="{ann}" data-end="{rem if rem is not None else 999}" data-loc="{e(loc)}" data-tindex="{TYPES.index(t)}">'
-          f'<td><strong>{e(loc)}</strong><span class="ls-meta p-block">{e(addr)}</span></td><td>{e(t)}</td><td>{e(op)}</td>'
-          f'<td class="is-num">{money(ann)}</td><td class="is-num">{money(mon)}</td><td><span class="p-block">{e(end)}</span>{remtxt}</td>'
-          f'<td class="is-num"><button class="ls-btn ls-btn--ghost ls-btn--sm" data-detail="{i}" aria-label="View details for {e(loc)}">Details {icon("right", 14)}</button></td></tr>')
+          f'<td><strong>{e(loc)}</strong>{odnote}</td><td>{e(t)}</td><td>{e(op)}</td>'
+          f'<td class="is-num">{money(ann)}</td><td>{e(end)}</td><td class="is-num">{remtxt or "—"}</td>'
+          f'<td class="is-num"><button class="ls-btn ls-btn--ghost ls-btn--icon ls-btn--sm" data-detail="{i}" aria-label="View details for {e(loc)}">{icon("right", 16)}</button></td></tr>')
     a('</tbody></table></section>')
     return "".join(A)
 
@@ -273,7 +277,38 @@ FOOTER = [("Get started", ["Get demo", "Book space", "Team accounts", "Become a 
           ("Platform", ["Overview", "Marketplace", "Workplace Strategist", "Transaction Manager", "License Administrator", "Workplace Manager", "Integrations"]),
           ("Resources", ["Pricing", "How it works", "Case studies", "Blog", "MarketTide Value Index"]),
           ("Company", ["Data security", "Privacy protection", "Compliance"])]
-MENUS = {"Workspace": FOOTER[1][1], "Platform": FOOTER[2][1], "Resources": FOOTER[3][1]}
+MEGA = {
+    "Workspace": {"cols": [("Space types", [("users", "Coworking and desks", "A desk in a shared workspace"), ("calendar", "Meeting rooms", "For meetings, interviews and workshops"), ("building", "Day offices", "A private office for the day"),
+                                             ("building", "Private offices", "Your own lockable office for your team"), ("layers", "Office suites", "Several offices together for a growing team"), ("shield", "Managed offices", "Fully serviced, custom designed")])],
+                  "foot": ("Need something else?", "Tell us what you need")},
+    "Platform": {"cols": [("Products", [("chart", "Workplace Strategist", "Plan your portfolio"), ("file", "Transaction Manager", "Source and secure space"), ("tasks", "License Administrator", "Track every agreement"),
+                                         ("users", "Workplace Manager", "Give employees access"), ("store", "LiquidSpace Marketplace", "Secure space, then plan from how it’s used")]),
+                          ("Integrations and security", [(None, "HRIS", ""), (None, "IWMS", ""), (None, "SSO and SCIM", ""), (None, "Messaging", ""), (None, "BI and reporting", ""), (None, "Data security", "")])],
+                 "feature": ("Overview", "One platform to plan, source and manage your portfolio.", "Explore platform"),
+                 "foot": ("Not sure which tools you need?", "Find your fit")},
+    "Resources": {"cols": [("Start where you are", [(None, "For individuals", "Find and book space"), (None, "For teams", "Set up a team account"), (None, "For companies", "Explore the Workplace Platform"), (None, "For hosts", "List your space and get booked")]),
+                           ("Learn", [(None, "How it works", "For individuals, teams and companies"), (None, "Case studies", "How companies use LiquidSpace"), (None, "Blog", "Workplace strategy and news")]),
+                           ("Data and insights", [(None, "MarketTide Value Index", "Flex workspace rates by market"), (None, "Workplace Index", "How work is changing · coming soon")])],
+                  "foot": ("Have a question we didn’t cover?", "Ask an expert")},
+}
+
+
+def megamenu(pid, panel, icon):
+    cols = []
+    for h, items in panel["cols"]:
+        li = ""
+        for ic, t, d in items:
+            ico = '<span class="ls-icon-plain">' + icon(ic) + '</span>' if ic else ''
+            sub = '<small>' + e(d) + '</small>' if d else ''
+            li += '<a role="menuitem" href="#" class="ls-megamenu__item">' + ico + '<span><b>' + e(t) + '</b>' + sub + '</span></a>'
+        cols.append(f'<div class="ls-megamenu__col"><p class="ls-section-label">{e(h)}</p><div class="ls-megamenu__list{" ls-megamenu__list--2" if len(items) > 4 and any(x[2] for x in items) else ""}">{li}</div></div>')
+    feat = ""
+    if "feature" in panel:
+        k, d, cta = panel["feature"]
+        feat = f'<div class="ls-megamenu__feature"><img src="img/home/art-1.webp" alt=""><p class="ls-section-label">{k}</p><p class="ls-label">{d}</p><a class="p-link" href="#">{cta} {icon("arrow", 14)}</a></div>'
+    q, cta = panel["foot"]
+    return (f'<div class="ls-megamenu" id="{pid}" role="menu" aria-label="{pid[5:].title()}" hidden><div class="p-wrap"><div class="ls-megamenu__grid">{"".join(cols)}{feat}</div>'
+            f'<p class="ls-megamenu__foot">{e(q)} <a href="#">{e(cta)} {icon("arrow", 14)}</a></p></div></div>')
 
 
 def carousel_btns(icon, target):
@@ -303,16 +338,16 @@ def platform_tabs(icon):
 <div class="p-survey"><img src="img/home/thumb-2.webp" alt=""><span><b>Industrious</b><span class="ls-meta p-block">Team suite · Chicago</span></span><span class="ls-status ls-status--success">Shortlisted</span></div>
 <div class="p-survey"><img src="img/home/thumb-3.webp" alt=""><span><b>Spaces</b><span class="ls-meta p-block">Team office · Chicago</span></span><span class="ls-status ls-status--success">Shortlisted</span></div></div>''',
         "la": '''<div class="p-mock"><p class="ls-eyebrow">License Administrator</p><strong class="ls-label">Your licences</strong><span class="ls-meta">Illustrative licence tracker</span>
-<table class="ls-table p-mt8" style="font-size:13px"><thead><tr><th>Location</th><th>Notice date</th><th>Vs market</th></tr></thead><tbody>
-<tr><td><strong>Denver</strong><span class="ls-meta p-block">Team office · 18 desks</span></td><td>In 90 days</td><td><span class="ls-status ls-status--word ls-status--danger">8% above</span></td></tr>
-<tr><td><strong>Atlanta</strong><span class="ls-meta p-block">Office suite · 12 desks</span></td><td>In 7 months</td><td>At market</td></tr>
-<tr><td><strong>London</strong><span class="ls-meta p-block">Coworking · 6 desks</span></td><td>In 11 months</td><td><span class="ls-status ls-status--word ls-status--success">5% below</span></td></tr></tbody></table>
+<table class="ls-table p-mt8" style="font-size:13px"><thead><tr><th>Location</th><th class="is-num">Desks</th><th>Notice</th><th>Vs market</th></tr></thead><tbody>
+<tr><td><strong>Denver</strong></td><td class="is-num">18</td><td>In 90 days</td><td><span class="ls-status ls-status--word ls-status--danger">8% above</span></td></tr>
+<tr><td><strong>Atlanta</strong></td><td class="is-num">12</td><td>In 7 months</td><td>At market</td></tr>
+<tr><td><strong>London</strong></td><td class="is-num">6</td><td>In 11 months</td><td><span class="ls-status ls-status--word ls-status--success">5% below</span></td></tr></tbody></table>
 <div class="p-row p-between p-mt8"><span class="ls-meta">Potential savings if Denver renews at market rate</span><span class="ls-figure">$14,000<small>/ year</small></span></div></div>''',
         "wm": '''<div class="p-mock"><p class="ls-eyebrow">Workplace Manager</p><strong class="ls-label">Team budgets and access</strong><span class="ls-meta">Illustrative booking policies by team</span>
-<table class="ls-table p-mt8" style="font-size:13px"><thead><tr><th>Team</th><th class="is-num">Budget</th><th>Where they can book</th></tr></thead><tbody>
-<tr><td><strong>Sales</strong><span class="ls-meta p-block">64 people</span></td><td class="is-num">$1,200 / person</td><td>All markets</td></tr>
-<tr><td><strong>Product</strong><span class="ls-meta p-block">120 people</span></td><td class="is-num">$800 / person</td><td>US only</td></tr>
-<tr><td><strong>Contractors</strong><span class="ls-meta p-block">18 people</span></td><td class="is-num">$300 / person</td><td>Day passes only</td></tr></tbody></table>
+<table class="ls-table p-mt8" style="font-size:13px"><thead><tr><th>Team</th><th class="is-num">People</th><th class="is-num">Budget</th><th>Where</th></tr></thead><tbody>
+<tr><td><strong>Sales</strong></td><td class="is-num">64</td><td class="is-num">$1,200</td><td>All markets</td></tr>
+<tr><td><strong>Product</strong></td><td class="is-num">120</td><td class="is-num">$800</td><td>US only</td></tr>
+<tr><td><strong>Contractors</strong></td><td class="is-num">18</td><td class="is-num">$300</td><td>Day passes</td></tr></tbody></table>
 <div class="p-row p-mt8" style="gap:16px"><span class="ls-meta">Bookings this quarter</span><span class="ls-figure">Chicago 412 <span class="ls-trend--up">↑</span></span><span class="ls-figure">New York 318</span><span class="ls-figure">London 140</span></div></div>''',
     }
     A = ['<div class="ls-feature-tabs"><div class="ls-feature-tabs__list" role="tablist" aria-label="Workplace Platform products">']
@@ -331,13 +366,18 @@ def home_body(icon, LOGO):
     a = A.append
     # nav with menus
     a(f'<header class="p-topnav"><div class="p-wrap p-topnav__in"><a class="p-brand" href="#">{LOGO}<span>LiquidSpace</span></a><nav class="p-topnav__links" aria-label="Main">')
-    for m, items in MENUS.items():
-        a(f'<div class="p-dd"><button class="ls-btn ls-btn--ghost" aria-expanded="false" aria-haspopup="true">{m} {icon("chev", 16)}</button><div class="ls-menu p-dd__menu" hidden>' + "".join(f'<a href="#">{e(x)}</a>' for x in items) + '</div></div>')
+    for m, panel in MEGA.items():
+        pid = "mega-" + m.lower()
+        a(f'<button class="ls-btn ls-btn--ghost" aria-expanded="false" aria-haspopup="true" aria-controls="{pid}" data-menu>{m} {icon("chev", 16)}</button>')
         if m == "Platform":
             a('<a class="ls-btn ls-btn--ghost" href="#">Pricing</a>')
     a(f'''</nav><div class="p-topnav__end"><a class="ls-btn ls-btn--primary ls-btn--sm p-hide-sm" href="#">Get demo</a>
 <button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" aria-label="Search">{icon("search")}</button>
-<button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" aria-label="Menu">{icon("menu")}</button></div></div></header><main>''')
+<span class="ls-menu-anchor"><button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" aria-label="Account and help" aria-expanded="false" aria-haspopup="true" aria-controls="acct-menu" data-menu>{icon("menu")}</button>
+<div class="ls-menu ls-menu--end" id="acct-menu" role="menu" hidden><a role="menuitem" href="#">{icon("login", 16)}Log in</a><a role="menuitem" href="#">{icon("user-plus", 16)}Sign up</a><hr><a role="menuitem" href="#">{icon("store", 16)}Become a host</a><a role="menuitem" href="#">{icon("help", 16)}Help</a></div></span></div></div>''')
+    for m, panel in MEGA.items():
+        a(megamenu("mega-" + m.lower(), panel, icon))
+    a('</header><main>')
     # hero
     a(f'''<section class="p-hero"><div class="p-wrap p-hero__in">
 <h1 class="ls-display p-hero__title">Find flexible workspace. <br>Run your entire portfolio.</h1>
@@ -427,10 +467,10 @@ def ws_detail(i, row, icon):
         a(f'''<div class="ls-card"><h3 class="ls-h3">Right-sizing analysis</h3><p class="ls-small">At {occ:.0%} attendance, about <b>{round(seats * occ * 0.95):,}</b> seats are used on a typical peak day.</p>
 <div class="ls-stat p-mt"><span class="ls-stat__label">Suggested footprint</span><span class="ls-stat__value" style="font-size:22px">{round(target * 0.94):,}–{target:,} seats</span><span class="ls-stat__detail">From {seats:,} today</span></div>
 <div class="ls-meter p-mt"><i style="width:{target / seats * 100:.0f}%"></i></div></div></div>''')
-        a(f'''<div class="ls-table-wrap p-mt"><div class="ls-table-head"><h3 class="ls-h3">Lease event scenarios</h3></div><table class="ls-table"><thead><tr><th>Scenario</th><th class="is-num">Seats</th><th class="is-num">Monthly</th><th class="is-num">Annual change</th><th></th></tr></thead><tbody>
-<tr><td><strong>Renew as is</strong><span class="ls-meta p-block">Baseline</span></td><td class="is-num">{seats:,}</td><td class="is-num">{money(mon)}</td><td class="is-num">—</td><td><span class="ls-status">Baseline</span></td></tr>
-<tr><td><strong>Right-size</strong><span class="ls-meta p-block">Smaller lease plus on-demand overflow</span></td><td class="is-num">{target:,}</td><td class="is-num">{money(mon * 0.4)}</td><td class="is-num"><span class="ls-trend--down">−${save:.1f}M / yr</span></td><td><span class="ls-status ls-status--success">Recommended</span></td></tr>
-<tr><td><strong>Convert to flex hub</strong><span class="ls-meta p-block">No flex supply at this size in market</span></td><td class="is-num">—</td><td class="is-num">—</td><td class="is-num">—</td><td><span class="ls-status ls-status--word" style="color:var(--ls-text-muted)">Not available</span></td></tr></tbody></table></div>''')
+        a(f'''<div class="ls-table-wrap p-mt"><div class="ls-table-head"><h3 class="ls-h3">Lease event scenarios</h3></div><table class="ls-table"><thead><tr><th>Scenario</th><th class="is-num">Seats</th><th class="is-num">Monthly</th><th class="is-num">Annual change</th><th>Status</th></tr></thead><tbody>
+<tr><td><strong>Renew as is</strong></td><td class="is-num">{seats:,}</td><td class="is-num">{money(mon)}</td><td class="is-num">—</td><td><span class="ls-status">Baseline</span></td></tr>
+<tr><td><strong>Right-size, with on-demand overflow</strong></td><td class="is-num">{target:,}</td><td class="is-num">{money(mon * 0.4)}</td><td class="is-num"><span class="ls-trend--down">−${save:.1f}M / yr</span></td><td><span class="ls-status ls-status--success">Recommended</span></td></tr>
+<tr><td><strong>Convert to flex hub</strong></td><td class="is-num">—</td><td class="is-num">—</td><td class="is-num">—</td><td><span class="ls-status ls-status--word" style="color:var(--ls-text-muted)">No supply at this size</span></td></tr></tbody></table></div>''')
         a(f'''<div class="ls-card p-mt"><h3 class="ls-h3">Decision timeline</h3><ol class="ls-timeline"><li class="is-now"><b>Today</b><span class="ls-meta">Dec 10, 2026</span></li><li><b>Notice deadline</b><span class="ls-meta">In {rem - 3} months</span></li><li><b>Term ends</b><span class="ls-meta">{e(end)} · in {rem} months</span></li></ol></div>''')
         a(f'''<div class="ls-card p-mt"><h3 class="ls-h3">Strategic brief</h3><p class="ls-body">{e(loc)} is Northwind's {"largest" if ann >= 3000 else "second-largest"} committed location, but attendance has held near {occ:.0%} for a year. Most of the week, more than half the floor is empty.</p>
 <blockquote class="ls-pullquote">Right-sizing at the lease event keeps a home base for the teams who use it, and moves the rest of demand to on-demand space at a third of the cost.</blockquote>

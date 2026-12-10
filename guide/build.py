@@ -62,6 +62,17 @@ ICONS = {
     "layout": '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
     "pen": '<path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/>',
     "code": '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+    "edit": '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    "copy": '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    "trash": '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+    "eye": '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    "user": '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+    "filter": '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',
+    "sort": '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/>',
+    "down": '<path d="m6 9 6 6 6-6"/>',
+    "layers": '<path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    "logout": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+    "settings": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
     "compass": '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
 }
 
@@ -91,6 +102,8 @@ NAV = [
     ("type", "Type and density", "type"),
     ("shape", "Space, shape, depth", "box"),
     ("components", "Components", "layout"),
+    ("overlays", "Modals and menus", "layers"),
+    ("tables", "Tables and density", "dashboard"),
     ("headers", "Page headers", "file"),
     ("screens", "In context", "dashboard"),
     ("data", "Data and charts", "chart"),
@@ -425,12 +438,16 @@ for i, (h, prod, d) in enumerate(FT):
     a(f'<div class="ls-feature-tabs__panel" role="tabpanel" id="g-ftp-{i}" aria-labelledby="g-ft-{i}"{"" if i == 0 else " hidden"}><div class="ls-feature-tabs__copy"><p>{d}</p><ul class="ls-ticks"><li>{icon("check", 16)}One record for every location</li><li>{icon("check", 16)}Costed options, fast</li></ul></div><div class="ls-card" style="color:var(--ls-text-body)"><p class="ls-eyebrow">{prod}</p><p class="ls-small" style="margin:6px 0 0">Product example goes here.</p></div></div>')
 a('</div></div>')
 
-a('<h3 class="g-sub">Modal</h3><p class="g-note">Widths 480, 640 and 960. Deep Sea scrim. Becomes a bottom sheet under 600px. Footer right-aligned, main action last.</p>')
+a('<h3 class="g-sub">Modal</h3><p class="g-note">The small confirm. Every size, type and rule is in <a href="#overlays">Modals and menus</a>.</p>')
 a(f'''<div class="g-stage g-stage--wash" style="background:rgba(0,41,58,.55);display:grid;place-items:center;padding:32px 16px"><div class="ls-modal ls-modal--sm" role="dialog" aria-label="Remove member">
 <div class="ls-modal__head"><h3 class="ls-h3">Remove Jordan Lee?</h3><button class="ls-btn ls-btn--ghost ls-btn--icon ls-btn--sm" aria-label="Close">{icon("x")}</button></div>
 <div class="ls-modal__body">They lose access to company spaces straight away. Their past reservations stay in reports.</div>
 <div class="ls-modal__foot"><button class="ls-btn ls-btn--ghost">Cancel</button><button class="ls-btn ls-btn--danger">Remove</button></div></div></div>''')
 a('</section>')
+
+# ---------- modals, menus and other overlays ----------
+import overlays
+A.extend(overlays.section(icon, e))
 
 # ---------- headers ----------
 a('''<section class="g-sec" id="headers">

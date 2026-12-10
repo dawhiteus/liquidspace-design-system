@@ -53,6 +53,10 @@
       window.scrollTo(0, 0);
     });
   });
+  tbody.addEventListener('click', function (ev) {
+    var tr = ev.target.closest('tr'); if (!tr || ev.target.closest('button')) return;
+    tr.querySelector('[data-detail]').click();
+  });
   host.addEventListener('click', function (ev) {
     if (!ev.target.closest('[data-back]')) return;
     ev.preventDefault();

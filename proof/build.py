@@ -26,6 +26,10 @@ ICONS = {
     "chev": '<path d="m6 9 6 6 6-6"/>',
     "left": '<path d="m15 18-6-6 6-6"/>',
     "play": '<path d="M7 4v16l13-8z"/>',
+    "login": '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
+    "user-plus": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+    "help": '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    "more": '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
     "right": '<path d="m9 18 6-6-6-6"/>',
     "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "up": '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
@@ -114,7 +118,7 @@ def sidebar(current):
 # =====================================================================
 def home():
     A = [head("Home"), '<body class="ls ls-comfortable p-site">', RIBBON, parts.home_body(icon, LOGO)]
-    A.append('<script src="home.js?v=' + ver("proof/home.js") + '"></script></body></html>')
+    A.append('</body></html>')
     return "\n".join(A)
 
 
@@ -202,7 +206,7 @@ def ws():
     a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Headcount</span><span class="ls-stat__value">3,800</span><span class="ls-stat__detail">2.6× sharing ratio</span></div></div>')
     a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Portfolio capacity</span><span class="ls-stat__value">1,678 seats</span></div>{seg(cap, 1678, "Capacity by type")}</div>')
     a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Annual spend</span><span class="ls-stat__value">$11.0M</span></div>{seg(spend, 100, "Spend by type")}</div>')
-    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Cost per occupied seat-day</span><span class="ls-stat__value">$111</span><span class="ls-stat__detail">Leased · flex agreements <b class="ls-num" style="color:var(--ls-text-heading)">$38</b></span></div></div>')
+    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Cost per seat-day</span><span class="ls-stat__value">$111</span><span class="ls-stat__detail">Leased · flex agreements <b class="ls-num" style="color:var(--ls-text-heading)">$38</b></span></div></div>')
     a('</div><div class="ls-card p-legendcard"><span class="ls-meta">Capacity and spend by type</span><ul class="ls-legend">')
     for i, (n, v) in enumerate(cap):
         a(f'<li style="--_c:{CAT[i]}">{n} <b>{v:,} seats · {spend[i][1]}%</b></li>')
