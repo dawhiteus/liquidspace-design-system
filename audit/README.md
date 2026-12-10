@@ -225,7 +225,7 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D3. Which typeface?**
 
-> **Proposed:** DM Sans everywhere, using its optical-size axis for small text and tabular figures for numbers. One typeface removes the switch from the Assistant into Workplace Manager. To be checked on the dense ops screens in the proof step; Inter stays the fallback if DM Sans reads poorly at 13px.
+> **Decided:** DM Sans everywhere (David approved Dec 10), using its optical-size axis for small text and tabular figures for numbers. One typeface removes the switch from the Assistant into Workplace Manager. To be checked on the dense ops screens in the proof step; Inter stays the fallback if DM Sans reads poorly at 13px.
 
 - a) DM Sans everywhere
 - b) Inter everywhere
@@ -240,7 +240,7 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D5. How dense are the apps?**
 
-> **Proposed:** One scale, two densities. Comfortable: 16px body (website, Search & Browse, Self-Serve setup). Compact: 14px body, 13px tables (ops and Strategist). Nothing under 12px, which fixes Strategist's 10.5px.
+> **Decided:** One scale, two densities (David approved Dec 10). Comfortable: 16px body (website, Search & Browse, Self-Serve setup). Compact: 14px body, 13px tables (ops and Strategist). Nothing under 12px, which fixes Strategist's 10.5px.
 
 - a) Website scale (16px body) everywhere
 - b) Two modes on one scale: comfortable 16px (website, Search & Browse, Self-Serve) and compact 13–14px (ops, Strategist)
