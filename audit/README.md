@@ -8,7 +8,7 @@ Step 1 of the LiquidSpace v5 design system: what each source says and does today
 - 35 conflicts. The ones that matter most: two primary blues, Deep Sea vs blue for the main button, DM Sans vs Inter, two grey families, three app header styles, and four AI entry points. Most of the rest follows from those.
 - Neither family is internally clean. The marketing guide contradicts itself in five places; ops v4 no longer matches what TM ships (v4.1 header) and both app builds drift from it in tables, badges, stat cards and dates.
 - 17 gaps. The largest are Search & Browse (no source at all), a single token architecture, density between 16px and 13px, app responsiveness and a shared data-visualisation palette.
-- Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are what v5 will update, so they are left out of the inventory and conflicts.
+- Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are the old style that v5 refreshes and supersedes. Current Search & Browse is inventoried as legacy so the migration is clear, but it is not weighed in the conflicts.
 - 14 decisions for David, listed at the end with options. Recommendations come in the next step; only D1 (one blue) and the date format look obvious.
 
 ## Sources
@@ -164,6 +164,25 @@ Each row: what each source says, and which is newer. Sources not listed agree wi
 - **Ops v4 guide.** Documents the gradient header, but v4.1 (white header, Dec 7) is what TM and Self-Serve ship. Says LiquidAI is on every header; no built page shows it.
 - **Ops v4 guide.** Says WS text-sm is 13px and TM 14px; WS actually renders 10.5px because its root font size is 14px.
 - **Ops code.** Self-Serve (seeded from TM) still carries v3 tokens.css (sidebar 256, r-lg 14, solid header) and a Tailwind theme with #e3f2fd accent and an unused .dark block. v4.ts holds the v4 values separately.
+
+### Legacy: Current Search & Browse (liquidspace.com/search)
+
+Current state to be replaced, not a source for v5. Inventoried so the migration is clear; it is not weighed in the conflicts above.
+
+| Aspect | Today (legacy) | What the references say |
+|---|---|---|
+| **Typeface** | DM Sans 14/400 and 16/700 | Marketing guide: DM Sans, 16px body (D3 decides the family for apps) |
+| **Text colours** | Deep Sea #00293A for nearly all text; muted #80899F | Marketing guide neutrals #1F2D36, #4E5D68, #7A8A95 (D4) |
+| **Links and pins** | Ocean #00609C links ("Save Search"); map pins as Ocean rings, grey when unavailable | Marketing guide: Ocean links underlined; ocean-glow halo on active pins. Map spec is a gap |
+| **Shell** | Dual logo, header search field, 52px left icon rail, "Support" pill bottom right | Website header (marketing guide); app shell sidebar (ops v4). Which shell Search & Browse uses is open (D12) |
+| **Search inputs** | 48px, radius 8, 2px Deep Sea border; Hourly and date as dropdown selects | Marketing guide inputs: radius 10, 1px line, Ocean focus with 15% halo |
+| **Neighbourhood chips** | Radius 4, 1px #CCCCCC, 14px, transparent | Marketing guide chips: pill, Sky or white, selected Sky + Ocean border |
+| **Filters button** | Outlined, radius 8, sliders icon | Marketing guide icon map: sliders-horizontal for All filters |
+| **Listing cards** | Photo top, radius 8, price 16/700, rating star, title and address 14px, heart top right, instant-book and verified icons on the photo | Marketing guide cards: radius 16, 1px line, shadow-card; Instant book = zap (conflicts with ops, D9). Listing card spec is a gap |
+| **Radii** | 4 and 8 only | Marketing guide 6 / 10 / 16 / pill; ops 8 / 12 / 16 / pill (D6) |
+| **Shadows** | 0 5px 20px rgba(0,0,0,.1) | Marketing guide tinted shadows; ops neutral shadows |
+| **Button case** | Title Case ("Save Search") | Marketing guide sentence case; ops Title Case (D10) |
+| **Map** | Mapbox base, results split beside it, "Update search when map moves" checkbox | Not covered by any reference (gap) |
 
 ## 3. Gaps
 

@@ -307,5 +307,24 @@ DECISIONS = [
 # Current production screens: not references. Shown only as what v5 will update.
 NOT_REFERENCES = [
     ("live-liquidspace-home.jpg", "Current liquidspace.com home (to be replaced by the new website)"),
-    ("live-search-chicago.jpg", "Current liquidspace.com Search & Browse (to be updated with v5)"),
+
+]
+
+# Legacy: current Search & Browse (liquidspace.com/search), measured Dec 10. David: "This represents the old style I want
+# to move away from. The new style would refresh and supersede old existing style (where it appears)." Inventoried so the
+# migration is clear; never weighed in conflicts. Columns: aspect, legacy value, where the references already speak to it.
+LEGACY_NAME = "Current Search & Browse (liquidspace.com/search)"
+LEGACY = [
+ ("Typeface", "DM Sans 14/400 and 16/700", "Marketing guide: DM Sans, 16px body (D3 decides the family for apps)"),
+ ("Text colours", "Deep Sea #00293A for nearly all text; muted #80899F", "Marketing guide neutrals #1F2D36, #4E5D68, #7A8A95 (D4)"),
+ ("Links and pins", "Ocean #00609C links (\"Save Search\"); map pins as Ocean rings, grey when unavailable", "Marketing guide: Ocean links underlined; ocean-glow halo on active pins. Map spec is a gap"),
+ ("Shell", "Dual logo, header search field, 52px left icon rail, \"Support\" pill bottom right", "Website header (marketing guide); app shell sidebar (ops v4). Which shell Search & Browse uses is open (D12)"),
+ ("Search inputs", "48px, radius 8, 2px Deep Sea border; Hourly and date as dropdown selects", "Marketing guide inputs: radius 10, 1px line, Ocean focus with 15% halo"),
+ ("Neighbourhood chips", "Radius 4, 1px #CCCCCC, 14px, transparent", "Marketing guide chips: pill, Sky or white, selected Sky + Ocean border"),
+ ("Filters button", "Outlined, radius 8, sliders icon", "Marketing guide icon map: sliders-horizontal for All filters"),
+ ("Listing cards", "Photo top, radius 8, price 16/700, rating star, title and address 14px, heart top right, instant-book and verified icons on the photo", "Marketing guide cards: radius 16, 1px line, shadow-card; Instant book = zap (conflicts with ops, D9). Listing card spec is a gap"),
+ ("Radii", "4 and 8 only", "Marketing guide 6 / 10 / 16 / pill; ops 8 / 12 / 16 / pill (D6)"),
+ ("Shadows", "0 5px 20px rgba(0,0,0,.1)", "Marketing guide tinted shadows; ops neutral shadows"),
+ ("Button case", "Title Case (\"Save Search\")", "Marketing guide sentence case; ops Title Case (D10)"),
+ ("Map", "Mapbox base, results split beside it, \"Update search when map moves\" checkbox", "Not covered by any reference (gap)"),
 ]

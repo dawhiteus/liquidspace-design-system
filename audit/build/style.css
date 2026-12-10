@@ -126,3 +126,9 @@ footer{margin:56px 0 40px;color:var(--muted);font-size:13px}
 .o-btn2{font:500 13px Inter,sans-serif;background:#fff;color:#374151;border:1px solid #d1d5db;border-radius:12px;height:36px;padding:0 14px}
 .o-chip{font-size:12px;font-weight:500;border:1px solid #e5e7eb;border-radius:8px;padding:6px 10px;background:#fff;color:#374151}
 .o-chip.on{background:#e6f1f8;border-color:#005b94;color:#005b94}
+table.inv.legacy{min-width:640px}
+.inv.legacy tbody th{width:150px}
+.legacyshot{margin:14px 0 0;max-width:720px}
+.legacyshot img{width:100%;display:block;border-bottom:1px solid var(--line)}
+.legacyshot figcaption{padding:10px 14px;font-size:13px}
+.note .tag{margin-right:6px}

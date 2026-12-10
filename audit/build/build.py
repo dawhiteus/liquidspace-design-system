@@ -15,7 +15,7 @@ SUMMARY = [
     f"{len(CONFLICTS)} conflicts. The ones that matter most: two primary blues, Deep Sea vs blue for the main button, DM Sans vs Inter, two grey families, three app header styles, and four AI entry points. Most of the rest follows from those.",
     "Neither family is internally clean. The marketing guide contradicts itself in five places; ops v4 no longer matches what TM ships (v4.1 header) and both app builds drift from it in tables, badges, stat cards and dates.",
     f"{len(GAPS)} gaps. The largest are Search & Browse (no source at all), a single token architecture, density between 16px and 13px, app responsiveness and a shared data-visualisation palette.",
-    "Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are what v5 will update, so they are left out of the inventory and conflicts.",
+    "Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are the old style that v5 refreshes and supersedes. Current Search & Browse is inventoried as legacy so the migration is clear, but it is not weighed in the conflicts.",
     f"{len(DECISIONS)} decisions for David, listed at the end with options. Recommendations come in the next step; only D1 (one blue) and the date format look obvious.",
 ]
 
@@ -71,6 +71,15 @@ def build_md():
     for who, what in INTERNAL:
         L.append(f"- **{who}.** {what}")
     L.append("")
+    L.append(f"### Legacy: {LEGACY_NAME}")
+    L.append("")
+    L.append("Current state to be replaced, not a source for v5. Inventoried so the migration is clear; it is not weighed in the conflicts above.")
+    L.append("")
+    L.append("| Aspect | Today (legacy) | What the references say |")
+    L.append("|---|---|---|")
+    for asp, old, ref in LEGACY:
+        L.append(f"| **{asp}** | {md_cell(old)} | {md_cell(ref)} |")
+    L.append("")
     L.append("## 3. Gaps")
     L.append("")
     for i, (t, d) in enumerate(GAPS, 1):
@@ -111,7 +120,7 @@ def build_html():
     a(f"<style>{css}</style></head><body>")
     a('<header class="top"><div class="wrap"><p class="eyebrow">LiquidSpace design system v5 · Step 1</p><h1>Audit of the current style guides and builds</h1>')
     a(f'<p class="lede">References: the ops guide (v3 link, v4 latest) and the marketing website guide, the sales demo (Workplace Manager, License Administrator, Transaction Manager), Workplace Strategist, and the new home page. This audit lists what each says and does, where they disagree, what none covers, and the decisions needed. No v5 choices are made here. Read on {AUDIT_DATE}.</p>')
-    a('<nav class="toc"><a href="#summary">Summary</a><a href="#sources">Sources</a><a href="#side">Side by side</a><a href="#inventory">Inventory</a><a href="#conflicts">Conflicts</a><a href="#gaps">Gaps</a><a href="#decisions">Decisions</a><a href="#shots">Screenshots</a></nav></div></header><main class="wrap">')
+    a('<nav class="toc"><a href="#summary">Summary</a><a href="#sources">Sources</a><a href="#side">Side by side</a><a href="#inventory">Inventory</a><a href="#conflicts">Conflicts</a><a href="#legacy">Legacy</a><a href="#gaps">Gaps</a><a href="#decisions">Decisions</a><a href="#shots">Screenshots</a></nav></div></header><main class="wrap">')
 
     # summary
     a('<section id="summary"><h2>Summary</h2><div class="stats">')
@@ -177,6 +186,11 @@ def build_html():
     for who, what in INTERNAL:
         a(f"<li><b>{html.escape(who)}.</b> {rich(what)}</li>")
     a("</ul></section>")
+
+    a(f'<section id="legacy"><h2>Legacy: {html.escape(LEGACY_NAME)}</h2><p class="note"><span class="tag old">Current state to be replaced</span> Not a source for v5 and not weighed in the conflicts. Inventoried so the migration is clear.</p><div class="scroll"><table class="inv legacy"><thead><tr><th>Aspect</th><th>Today (legacy)</th><th>What the references say</th></tr></thead><tbody>')
+    for asp, old, ref in LEGACY:
+        a(f"<tr><th>{html.escape(asp)}</th><td>{rich(old)}</td><td>{rich(ref)}</td></tr>")
+    a('</tbody></table></div><figure class="card legacyshot"><img src="img/live-search-chicago.jpg" alt="Current liquidspace.com search, Chicago" loading="lazy"><figcaption><span class="tag old">Legacy</span> Current Search & Browse, Chicago hourly, Dec 10</figcaption></figure></section>')
 
     # gaps
     a(f'<section id="gaps"><h2>3. Gaps <small>{len(GAPS)}</small></h2><p class="note">What a unified system needs that no source covers.</p><ol class="gaps">')
