@@ -16,7 +16,8 @@ SUMMARY = [
     "Neither family is internally clean. The marketing guide contradicts itself in five places; ops v4 no longer matches what TM ships (v4.1 header) and both app builds drift from it in tables, badges, stat cards and dates.",
     f"{len(GAPS)} gaps. The largest are Search & Browse (no source at all), a single token architecture, density between 16px and 13px, app responsiveness and a shared data-visualisation palette.",
     "Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are the old style that v5 refreshes and supersedes. Current Search & Browse is inventoried as legacy so the migration is clear, but it is not weighed in the conflicts.",
-    "Step 2 is done: every decision is settled (David's answers, plus design calls Claude made at his request, all open to review). Next is step 3, building v5.0.",
+    "Step 2 is done: every decision is settled (David's answers, plus design calls Claude made at his request, all open to review).",
+    "Step 3 result: the v5.0 guide is at /guide/ (draft for review); tokens are in tokens/.",
 ]
 
 # ---------------------------------------------------------------- Markdown
