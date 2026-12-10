@@ -338,5 +338,5 @@ RESOLUTIONS = {
  "D7": ("Decided", "No single strict header. v5 defines a set of header options (for example light with eyebrow, brand band, context bar, website hero) with guidance on when to use each."),
  "D9": ("Decided", "Out of scope for now: the AI assistant is removed from v5.0."),
  "D10": ("Decided", "Date format left to us: \"Nov 8, 2026\", and \"Nov 8\" within the current year. Button case still open."),
- "D12": ("Decided", "Search & Browse is updated after the v5 guide is final; it is not one of the first proof screens."),
+ "D12": ("Decided", "Once the v5 guide is resolved, build a new proposed Search & Browse experience (David has reference tabs to share) and link to it from the sales demo (transaction-manager…/workplace/dashboard). Not one of the first proof screens."),
 }

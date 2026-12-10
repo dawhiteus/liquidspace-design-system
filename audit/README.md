@@ -294,7 +294,7 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D12. Search & Browse source**
 
-> **Decided:** Search & Browse is updated after the v5 guide is final; it is not one of the first proof screens.
+> **Decided:** Once the v5 guide is resolved, build a new proposed Search & Browse experience (David has reference tabs to share) and link to it from the sales demo (transaction-manager…/workplace/dashboard). Not one of the first proof screens.
 
 - a) Design it from the references: the website guide (Local Search Page recipe, chips, cards, map pins) and the demo's table and filter patterns
 - b) You send a newer Search & Browse concept, if one exists
