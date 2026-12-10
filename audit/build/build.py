@@ -90,6 +90,10 @@ def build_md():
     for did, q, opts, note in DECISIONS:
         L.append(f"**{did}. {q}**")
         L.append("")
+        if did in RESOLUTIONS:
+            st, txt = RESOLUTIONS[did]
+            L.append(f"> **{st}:** {txt}")
+            L.append("")
         for j, o in enumerate(opts):
             L.append(f"- {chr(97+j)}) {o}")
         if note:
@@ -199,9 +203,14 @@ def build_html():
     a("</ol></section>")
 
     # decisions
-    a(f'<section id="decisions"><h2>4. Decisions for David <small>{len(DECISIONS)}</small></h2><p class="note">Options only; recommendations come in the next step unless one is obvious.</p><div class="cards dec">')
+    a(f'<section id="decisions"><h2>4. Decisions for David <small>{len(DECISIONS)}</small></h2><p class="note">Decided items are David&rsquo;s answers of Dec 10. Proposed items are Claude&rsquo;s recommendations awaiting David. The rest are open.</p><div class="cards dec">')
     for did, q, opts, note in DECISIONS:
-        a(f'<article class="card d"><p class="cid">{did}</p><h3>{html.escape(q)}</h3><ol type="a">' + "".join(f"<li>{html.escape(o)}</li>" for o in opts) + "</ol>")
+        res = RESOLUTIONS.get(did)
+        badge = f' <span class="tag {res[0].lower()}">{res[0]}</span>' if res else ' <span class="tag">Open</span>'
+        a(f'<article class="card d"><p class="cid">{did}{badge}</p><h3>{html.escape(q)}</h3>')
+        if res:
+            a(f'<p class="res">{rich(res[1])}</p>')
+        a('<ol type="a">' + "".join(f"<li>{html.escape(o)}</li>" for o in opts) + "</ol>")
         if note:
             a(f'<p class="cnote">{html.escape(note)}</p>')
         a("</article>")

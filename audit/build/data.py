@@ -328,3 +328,15 @@ LEGACY = [
  ("Button case", "Title Case (\"Save Search\")", "Marketing guide sentence case; ops Title Case (D10)"),
  ("Map", "Mapbox base, results split beside it, \"Update search when map moves\" checkbox", "Not covered by any reference (gap)"),
 ]
+
+# David's answers, Dec 10. status: "Decided" (David), "Proposed" (Claude, awaiting David), "Open".
+RESOLUTIONS = {
+ "D1": ("Decided", "One brand blue: Ocean Blue #00609C, as on the new home page. #005b94 is retired; its ls-50 to ls-900 scale is rebuilt around #00609C."),
+ "D2": ("Decided", "Treated as an option: v5 offers both a Deep Sea and a blue primary button, and each context's guidance says which to use by default."),
+ "D3": ("Proposed", "DM Sans everywhere, using its optical-size axis for small text and tabular figures for numbers. One typeface removes the switch from the Assistant into Workplace Manager. To be checked on the dense ops screens in the proof step; Inter stays the fallback if DM Sans reads poorly at 13px."),
+ "D5": ("Proposed", "One scale, two densities. Comfortable: 16px body (website, Search & Browse, Self-Serve setup). Compact: 14px body, 13px tables (ops and Strategist). Nothing under 12px, which fixes Strategist's 10.5px."),
+ "D7": ("Decided", "No single strict header. v5 defines a set of header options (for example light with eyebrow, brand band, context bar, website hero) with guidance on when to use each."),
+ "D9": ("Decided", "Out of scope for now: the AI assistant is removed from v5.0."),
+ "D10": ("Decided", "Date format left to us: \"Nov 8, 2026\", and \"Nov 8\" within the current year. Button case still open."),
+ "D12": ("Decided", "Search & Browse is updated after the v5 guide is final; it is not one of the first proof screens."),
+}

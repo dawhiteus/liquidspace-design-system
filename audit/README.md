@@ -208,6 +208,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D1. Which blue is the brand blue?**
 
+> **Decided:** One brand blue: Ocean Blue #00609C, as on the new home page. #005b94 is retired; its ls-50 to ls-900 scale is rebuilt around #00609C.
+
 - a) Ocean Blue #00609C everywhere
 - b) #005b94 everywhere
 - c) Keep both, one per context
@@ -215,11 +217,15 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D2. What colour is the primary action?**
 
+> **Decided:** Treated as an option: v5 offers both a Deep Sea and a blue primary button, and each context's guidance says which to use by default.
+
 - a) Deep Sea everywhere (website rule)
 - b) Blue everywhere (ops rule)
 - c) Deep Sea on the website and in purchase; blue inside the apps
 
 **D3. Which typeface?**
+
+> **Proposed:** DM Sans everywhere, using its optical-size axis for small text and tabular figures for numbers. One typeface removes the switch from the Assistant into Workplace Manager. To be checked on the dense ops screens in the proof step; Inter stays the fallback if DM Sans reads poorly at 13px.
 
 - a) DM Sans everywhere
 - b) Inter everywhere
@@ -234,6 +240,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D5. How dense are the apps?**
 
+> **Proposed:** One scale, two densities. Comfortable: 16px body (website, Search & Browse, Self-Serve setup). Compact: 14px body, 13px tables (ops and Strategist). Nothing under 12px, which fixes Strategist's 10.5px.
+
 - a) Website scale (16px body) everywhere
 - b) Two modes on one scale: comfortable 16px (website, Search & Browse, Self-Serve) and compact 13–14px (ops, Strategist)
 - c) Keep separate scales
@@ -245,6 +253,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 - c) A merged ladder, for example 8 / 12 / 16 / pill, applied everywhere
 
 **D7. App page header**
+
+> **Decided:** No single strict header. v5 defines a set of header options (for example light with eyebrow, brand band, context bar, website hero) with guidance on when to use each.
 
 - a) v4.1 white header (what TM ships)
 - b) v4 gradient band
@@ -260,12 +270,16 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D9. One AI assistant identity**
 
+> **Decided:** Out of scope for now: the AI assistant is removed from v5.0.
+
 - a) "LiquidSpace Assistant" with the sparkle everywhere
 - b) "LiquidAI" with zap in apps
 - c) One name and icon, with a panel in apps and a launcher on the website
 - Note: If zap stays for AI, the website needs another icon for Instant book.
 
 **D10. Writing conventions**
+
+> **Decided:** Date format left to us: "Nov 8, 2026", and "Nov 8" within the current year. Button case still open.
 
 - a) Sentence case buttons everywhere
 - b) Title Case in apps, sentence case on the website
@@ -279,6 +293,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 - Note: Also: keep product colours in the sidebar or not.
 
 **D12. Search & Browse source**
+
+> **Decided:** Search & Browse is updated after the v5 guide is final; it is not one of the first proof screens.
 
 - a) Design it from the references: the website guide (Local Search Page recipe, chips, cards, map pins) and the demo's table and filter patterns
 - b) You send a newer Search & Browse concept, if one exists
