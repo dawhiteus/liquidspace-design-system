@@ -5,7 +5,10 @@ Run:  python3 proof/build.py
 Writes proof/index.html (before and after), proof/home.html, proof/workplace-manager.html,
 proof/strategist.html. Company names and figures are made up; the layouts follow the real screens.
 """
-import json, pathlib, hashlib, html
+import json
+import sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+import parts, pathlib, hashlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 T = json.loads((ROOT / "tokens" / "tokens.json").read_text())
@@ -21,6 +24,8 @@ ICONS = {
     "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     "menu": '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
     "chev": '<path d="m6 9 6 6 6-6"/>',
+    "left": '<path d="m15 18-6-6 6-6"/>',
+    "play": '<path d="M7 4v16l13-8z"/>',
     "right": '<path d="m9 18 6-6-6-6"/>',
     "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "up": '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
@@ -107,60 +112,8 @@ def sidebar(current):
 # 1. Website home
 # =====================================================================
 def home():
-    A = [head("Home"), '<body class="ls ls-comfortable p-site">', RIBBON]
-    a = A.append
-    a(f'''<header class="p-topnav"><div class="p-wrap p-topnav__in">
-  <a class="p-brand" href="#">{LOGO}<span>LiquidSpace</span></a>
-  <nav class="p-topnav__links" aria-label="Main">
-    <button class="ls-btn ls-btn--ghost">Workspace {icon("chev", 16)}</button>
-    <button class="ls-btn ls-btn--ghost">Platform {icon("chev", 16)}</button>
-    <a class="ls-btn ls-btn--ghost" href="#">Pricing</a>
-    <button class="ls-btn ls-btn--ghost">Resources {icon("chev", 16)}</button>
-  </nav>
-  <div class="p-topnav__end">
-    <a class="ls-btn ls-btn--primary ls-btn--sm p-hide-sm" href="#">Get demo</a>
-    <button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" aria-label="Search">{icon("search")}</button>
-    <button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" aria-label="Menu">{icon("menu")}</button>
-  </div>
-</div></header>
-<main>
-<section class="p-hero">
-  <div class="p-wrap p-hero__in">
-    <h1 class="ls-display p-hero__title">Find flexible workspace. <br>Run your entire portfolio.</h1>
-    <p class="p-hero__lead">The marketplace for flexible office space, and the platform for companies to plan, source and manage workspace in every market.</p>
-    <form class="p-search" role="search" onsubmit="return false">
-      <label class="p-search__field">{icon("search", 20)}<span class="p-sr">Location</span><input placeholder="City, neighbourhood or address" aria-label="Location"></label>
-      <button class="ls-btn ls-btn--blue">Find space</button>
-    </form>
-    <p class="p-hero__alt">Running your company&rsquo;s portfolio? <a href="#">See the Workplace Platform</a></p>
-  </div>
-</section>
-<section class="p-logos"><div class="p-wrap">
-  <p class="ls-eyebrow p-logos__label">Trusted by real estate and workplace teams at</p>
-  <ul class="p-logos__row">''')
-    for n in ["Northwind", "Contoso", "Fabrikam", "Tailspin", "Litware", "Adatum"]:
-        a(f'<li>{n}</li>')
-    a('</ul></div></section>')
-    a('''<section class="p-sec"><div class="p-wrap">
-  <p class="ls-eyebrow">One platform</p>
-  <h2 class="ls-h2 p-sec__title">Everything between a single desk and a global portfolio</h2>
-  <div class="p-cards">''')
-    for ic, h, p, cta in [("store", "Marketplace", "Desks, offices and meeting rooms in 2,500 cities, bookable by the hour, day or month.", "Search spaces"),
-                          ("building", "Workplace Platform", "Give teams access to flexible space under one account, with your policies and your spend controls.", "See the platform"),
-                          ("chart", "Workplace Strategist", "See every lease, seat and dollar together, and model the next move before you sign.", "Explore Strategist")]:
-        a(f'<article class="ls-card ls-card--raised p-card"><span class="ls-icon-tile">{icon(ic)}</span><h3 class="ls-h3">{h}</h3><p class="ls-body p-card__p">{p}</p><a class="p-card__link" href="#">{cta} {icon("arrow", 16)}</a></article>')
-    a('</div></div></section>')
-    a('<section class="p-sec p-sec--wash"><div class="p-wrap p-stats">')
-    for v, l in [("2,500+", "cities with bookable space"), ("40,000", "workspaces listed"), ("1,200", "companies on the platform"), ("4.7", "average member rating")]:
-        a(f'<div><span class="p-stats__v">{v}</span><span class="p-stats__l">{l}</span></div>')
-    a('</div></section>')
-    a(f'''<section class="p-sec"><div class="p-wrap">
-  <div class="ls-card ls-card--inverse p-cta"><div><p class="ls-eyebrow">For workplace teams</p><h2 class="ls-h2">Plan, source and manage workspace in one place</h2><p class="p-cta__p">See how companies cut committed cost while giving people more places to work.</p></div>
-  <div class="p-cta__btns"><a class="ls-btn ls-btn--on-dark ls-btn--hero" href="#">Get demo</a><a class="ls-btn ls-btn--hero p-ghost-dark" href="#">See pricing</a></div></div>
-</div></section>
-</main>
-<footer class="p-foot"><div class="p-wrap p-foot__in"><a class="p-brand p-brand--dark" href="#">{LOGO}<span>LiquidSpace</span></a><nav aria-label="Footer"><a href="#">Workspace</a><a href="#">Platform</a><a href="#">Pricing</a><a href="#">Resources</a><a href="#">Privacy</a></nav><span>&copy; 2026 LiquidSpace</span></div></footer>
-</body></html>''')
+    A = [head("Home"), '<body class="ls ls-comfortable p-site">', RIBBON, parts.home_body(icon, LOGO)]
+    A.append('<script src="home.js?v=' + ver("proof/home.js") + '"></script></body></html>')
     return "\n".join(A)
 
 
@@ -219,7 +172,9 @@ def wm():
     a('''<section class="ls-card"><div class="ls-card__head p-wrapflex"><div><h2 class="ls-h3" id="trend-title">Adoption over time</h2><p class="ls-meta" style="margin:2px 0 0">Monthly, Dec 2025 to Nov 2026 · <span class="ls-trend--up" id="trend-delta">+1 pt latest month</span></p></div>
 <div class="ls-segmented" role="group" aria-label="Range"><button aria-pressed="true" data-range="12">12 months</button><button aria-pressed="false" data-range="6">6 months</button><button aria-pressed="false" data-range="3">3 months</button></div></div>
 <div class="ls-chart" id="trend"><svg id="trend-svg" viewBox="0 0 900 240" role="img" aria-labelledby="trend-title"></svg><div class="ls-chart__tip" id="trend-tip"></div></div>
+<div class="p-trendsum"><div><span class="ls-stat__label">Period average</span><b class="ls-num" id="sum-avg"></b></div><div><span class="ls-stat__label">Peak</span><b class="ls-num" id="sum-peak"></b></div><div><span class="ls-stat__label">Total growth</span><b class="ls-num" id="sum-growth"></b></div></div>
 <details class="p-tableview"><summary>Show as table</summary><div id="trend-table"></div></details></section>''')
+    a(parts.wm_rest(icon))
     a('</div></div></div>')
     a(f'<script>const TREND={json.dumps(TREND)};const MONTHS={json.dumps(MONTHS)};</script>')
     a('<script src="wm.js?v=' + ver("proof/wm.js") + '"></script></body></html>')
@@ -243,7 +198,7 @@ def ws():
         bar = "".join(f'<i style="width:{v / total * 100:.2f}%;background:{CAT[i]}"></i>' for i, (_, v) in enumerate(parts))
         return f'<div class="ls-segbar" role="img" aria-label="{e(label)}">{bar}</div>'
 
-    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Headcount</span><span class="ls-stat__value">3,800</span><span class="ls-stat__detail">2.3 people per seat</span></div></div>')
+    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Headcount</span><span class="ls-stat__value">3,800</span><span class="ls-stat__detail">2.6× sharing ratio</span></div></div>')
     a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Portfolio capacity</span><span class="ls-stat__value">1,678 seats</span></div>{seg(cap, 1678, "Capacity by type")}</div>')
     a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Annual spend</span><span class="ls-stat__value">$11.0M</span></div>{seg(spend, 100, "Spend by type")}</div>')
     a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Cost per occupied seat-day</span><span class="ls-stat__value">$111</span><span class="ls-stat__detail">Leased · flex agreements <b class="ls-num" style="color:var(--ls-text-heading)">$38</b></span></div></div>')
@@ -256,31 +211,30 @@ def ws():
     for code, n, v, s, w in [("PAI", "Portfolio agility", 36, "danger", "Low"), ("PEI", "Portfolio economics", 69, "warning", "Fair"), ("WFI", "Workforce fit", 79, "success", "Good")]:
         a(f'<div class="p-score"><span class="p-score__code">{code}</span><span class="p-score__name">{n}</span><div class="ls-meter ls-meter--{s}"><i style="width:{v}%"></i></div><span class="p-score__v"><b class="ls-num">{v}</b> <span class="ls-status ls-status--word ls-status--{s}">{w}</span></span></div>')
     a('</div><div class="p-insfoot"><span class="ls-meta">97% of spend verified</span><button class="ls-btn ls-btn--secondary ls-btn--sm">Manage data</button></div></section>')
-    # strategy context
-    a('<section><div class="p-row p-between"><h2 class="ls-section-label" style="margin:0">Strategy context</h2><div class="ls-segmented" role="group" aria-label="Lens"><button aria-pressed="true">Strategist</button><button aria-pressed="false">CFO</button><button aria-pressed="false">CHRO</button></div></div><div class="p-grid4 p-mt">')
-    for l, v, d in [("Leased cost", "$7.9M / yr", "Committed"), ("Variable spend", "$3.2M / yr", "Licensed and on demand"), ("Leased vs flex cost", "2.9×", "Per seat-day"), ("Top opportunity", "$2.0–2.8M", "Three-year headroom, 7 actions")]:
-        a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">{l}</span><span class="ls-stat__value" style="font-size:22px">{v}</span><span class="ls-stat__detail">{d}</span></div></div>')
-    a('</div></section>')
+    # strategy context with working lenses
+    a('<section><div class="p-row p-between"><h2 class="ls-section-label" style="margin:0">Strategy context</h2><div class="ls-segmented" role="group" aria-label="Lens" data-lens><button aria-pressed="true">Strategist</button><button aria-pressed="false">CFO</button><button aria-pressed="false">CHRO</button></div></div>')
+    a(parts.ws_lenses(icon, seg))
+    a('</section>')
     a(f'''<section><h2 class="ls-section-label">Planning considerations</h2>
 <div class="ls-alert p-next">{icon("info")}<div style="flex:1"><strong>Recommended next step</strong><br>No booking history in leased office cities, so workforce fit uses headcount instead of real demand.</div><button class="ls-btn ls-btn--primary ls-btn--sm">Open License Tracker</button></div>
-<ol class="ls-actions p-mt">''')
-    for i, (t, v) in enumerate([("Right-size Sydney at its lease event in 17 months", "$2.0–2.8M over 3 years"), ("Evaluate flex conversion for Sydney at lease event", "Removes $1.5M / yr committed"),
-                                ("Expand platform access: 8% of workforce invited", "3,515 more people reachable"), ("Close the 2.9× cost gap between leased and flex", "$2.0–2.8M a year"),
-                                ("Begin planning for the New York lease event in 20 months", "$2.0–2.8M over 3 years")], 1):
-        a(f'<li><a href="#"><span class="n">{i:02d}</span><span>{t}</span><span class="ls-figure">{v}</span>{icon("right")}</a></li>')
-    a('</ol></section></div></div>')
+{parts.ws_actions(icon)}</section>''')
+    a(parts.ws_table(icon))
+    a('</div>')
+    a('<div class="p-app__body" id="detail-host" hidden>' + "".join(parts.ws_detail(i, r, icon) for i, r in enumerate(parts.ROWS)) + '</div>')
+    a('</div>')
     # right panel
-    a(f'''<aside class="ls-panel p-panel" aria-label="Analysis panel"><div><h2>Analysis panel</h2><p class="ls-meta" style="margin:2px 0 0">Insights and exports for this view</p></div>
+    a(f'''<aside class="ls-panel p-panel" aria-label="Analysis panel"><div class="p-panelview" data-panel="portfolio"><div><h2>Analysis panel</h2><p class="ls-meta" style="margin:2px 0 0">Insights and exports for this view</p></div>
 <div class="p-health"><span class="p-ring" style="--p:60">60</span><div><strong class="ls-label">Room to optimise</strong><span class="ls-meta" style="display:block">Northwind Labs · Compiled Dec 10</span></div></div>
-<div><h3 class="ls-section-label">Portfolio summary</h3><p class="ls-small" style="margin:0">15 locations · $11.0M annual spend</p></div>
+<div><h3 class="ls-section-label">Portfolio summary</h3><p class="ls-small" style="margin:0">17 agreements · 7 on-demand markets · $11.0M annual spend</p></div>
 <div><h3 class="ls-section-label">Exports</h3><div class="ls-menu" style="box-shadow:none;padding:4px">''')
     for d in ["Portfolio strategy", "Executive brief", "Commercial recommendation", "Workforce module", "Carbon and ESG"]:
         a(f'<button>{icon("file", 16)}<span style="flex:1">{d}</span>{icon("download", 15)}</button>')
     a('''</div></div>
 <div><div class="p-row p-between"><h3 class="ls-section-label" style="margin:0">Data confidence</h3><b class="ls-num" style="font-size:13px;color:var(--ls-text-heading)">97%</b></div><div class="ls-meter ls-meter--success p-mt8"><i style="width:97%"></i></div></div>
 <div class="ls-alert ls-alert--warning" style="font-size:13px"><div><strong>On-demand data missing for New York, Austin and Sydney.</strong> Workforce fit uses headcount instead of real demand. <a href="#">Enable platform access</a></div></div>
+<p class="ls-meta">Select a market from the strategy table to see its portfolio role and recommended action.</p></div>''' + parts.ws_panel_market(icon) + '''
 </aside></div>
-<script>document.querySelectorAll('.ls-segmented').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));}));</script>
+<script src="ws.js?v=''' + ver("proof/ws.js") + '''"></script>
 </body></html>''')
     return "\n".join(A)
 
@@ -295,6 +249,8 @@ SCREENS = [
         "Navigation uses ghost buttons with 6px corners; the round icon buttons stay.",
         "Logo band on Sky, product cards raised with Sky icon tiles, Deep Sea closing call to action and footer.",
         "The AI assistant and its placeholder popover are removed, per the scope decision.",
+        "Complete page: all ten sections, from the scrolling logo band, listings carousel, three questions and the four-tab Workplace Platform panel, to testimonials, the operator network, Start where you are, the Resource Center and the full footer. Nav menus, carousels and tabs work.",
+        "Customer names, logos and quotes are made up for this proof; listing and article photos come from the prototype.",
     ]),
     ("workplace-manager.html", "Workplace Manager dashboard", "Compact density · light header", "../audit/img/tm-wm-dashboard.jpg", "Sales demo, Workplace Manager", [
         "DM Sans replaces Inter; text drops from 13px Tailwind greys to v5 blue-greys, all passing AA.",
@@ -303,6 +259,8 @@ SCREENS = [
         "The selected performance card uses the one selection rule and drives the trend chart; trend figures are coloured text, not green pills.",
         "Header filters use the new filter control; the trend chart gets hover values and a table view.",
         "The floating “Ask about this data” button is removed with the AI assistant.",
+        "Complete page: trend summary figures, the US footprint map with utilisation bands and hover, top markets, most engaged employees, bookings by status, weekly usage, space type usage, gathering type and related tools.",
+        "Every chart uses the chart colours with a legend or direct labels, a hover value and, for the map, a table view. The weekly peak is labelled, not recoloured.",
     ]),
     ("strategist.html", "Workplace Strategist portfolio", "Compact density · context bar · side panel", "../audit/img/ws-portfolio-compiler.jpg", "Sales demo, Portfolio Compiler", [
         "Text moves from 10.5px to the compact scale, with nothing under 12px; monospace figures become DM Sans equal-width figures.",
@@ -310,6 +268,8 @@ SCREENS = [
         "Capacity and spend bars use the six chart colours in order, with a shared legend; purple and teal are gone.",
         "Scores keep red, amber and green because they are states, now as a coloured word (Low, Fair, Good) with no pill.",
         "Opportunity values are plain bold figures, not green badges: money is not a status. Icon tiles are dropped from the compact cards.",
+        "Complete page: the Strategist, CFO and CHRO lenses all work; all seven actions; the location table with type filter and sort; and a Details view for every location, with lease event scenarios, right-sizing, a decision timeline and strategic brief. The side panel switches to market facts in the Details view.",
+        "Time remaining shows as a coloured word only when it matters: red at three months or less, amber at six.",
     ]),
 ]
 
@@ -317,13 +277,13 @@ SCREENS = [
 def index():
     A = [head("Step 4 proof"), '<body class="ls ls-comfortable p-site">']
     a = A.append
-    a(f'''<header class="ls-header ls-header--brand p-indexhead"><div class="ls-header__text"><p class="ls-eyebrow">LiquidSpace Design System v5 · Step 4</p><h1 class="ls-title">Proof screens</h1><p>One real screen per context, restyled with v5. Before is the current reference build; after uses only v5 tokens and components. Example data.</p></div>
+    a(f'''<header class="ls-header ls-header--brand p-indexhead"><div class="ls-header__text"><p class="ls-eyebrow">LiquidSpace Design System v5 · Step 4</p><h1 class="ls-title">Proof screens</h1><p>One complete page per context, restyled with v5: every section and feature of the source page. Before is the current reference build; after uses only v5 tokens and components. Example data.</p></div>
 <div class="ls-header__actions"><a class="ls-btn ls-btn--on-dark" href="../guide/">Open the v5 guide</a></div></header>
 <main class="p-wrap p-index">''')
     for href, title, sub, before, src, notes in SCREENS:
         a(f'''<section class="p-pair"><div class="p-pair__head"><div><h2 class="ls-h2">{e(title)}</h2><p class="ls-small" style="margin:4px 0 0">{e(sub)}</p></div><a class="ls-btn ls-btn--primary" href="{href}">Open the v5 screen {icon("arrow", 16)}</a></div>
 <div class="p-pair__grid"><figure><figcaption><span class="ls-badge">Before</span> {e(src)}</figcaption><img src="{before}" alt="Before: {e(title)}" loading="lazy"></figure>
-<figure><figcaption><span class="ls-badge ls-badge--info">After</span> v5</figcaption><a href="{href}"><img src="img/after-{href[:-5]}.jpg" alt="After: {e(title)} in v5" loading="lazy"></a></figure></div>
+<figure><figcaption><span class="ls-badge ls-badge--info">After</span> v5 · <a href="img/full-{href[:-5]}.jpg">Full-page image</a></figcaption><a href="{href}"><img src="img/after-{href[:-5]}.jpg" alt="After: {e(title)} in v5" loading="lazy"></a></figure></div>
 <h3 class="ls-label" style="margin:16px 0 6px">What changed</h3><ul class="p-notes">''' + "".join(f"<li>{e(n)}</li>" for n in notes) + '</ul></section>')
     a('''<section class="p-pair"><h2 class="ls-h2">What the proof taught v5</h2><p class="ls-body" style="color:var(--ls-text-secondary);max-width:760px">Real screens, and the first review, needed nine things the guide did not have. They are now in <code>tokens/components.css</code> and the guide.</p><div class="ls-table-wrap" style="margin-top:16px"><table class="ls-table"><thead><tr><th>Added</th><th>Why</th></tr></thead><tbody>''')
     for n, w in [("Meter", "Adoption rates, scores and data confidence: one value against a whole"),
@@ -336,7 +296,7 @@ def index():
                  ("Quiet status and figures", "A dot or coloured word instead of tinted pills; money and counts as bold figures (after review)"),
                  ("Heading roles", "Display for the home hero, marketing H1, page titles for apps (after review)")]:
         a(f'<tr><td><strong>{n}</strong></td><td>{w}</td></tr>')
-    a('</tbody></table></div><p class="ls-small" style="margin-top:16px">Not proven here: Search &amp; Browse, which follows once v5 is final, as agreed.</p></section></main></body></html>')
+    a('</tbody></table></div><p class="ls-small" style="margin-top:16px">The complete pages also needed a map, donut, bar charts, a decision timeline, key and value lists, carousels and a tab panel on Deep Sea. They are built in <code>proof/proof.css</code> for now and are candidates for the guide.</p><p class="ls-small" style="margin-top:8px">Not proven here: Search &amp; Browse, which follows once v5 is final, as agreed.</p></section></main></body></html>')
     return "\n".join(A)
 
 

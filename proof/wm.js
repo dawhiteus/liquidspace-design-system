@@ -60,6 +60,13 @@
     var d = vals[n - 1] - vals[n - 2];
     delta.textContent = (d >= 0 ? '+' : '−') + Math.abs(d) + (m.unit === '%' ? ' pts' : 'K') + ' latest month';
     delta.className = d >= 0 ? 'ls-trend--up' : 'ls-trend--down';
+    var avg = vals.reduce(function (a, b) { return a + b; }, 0) / n, peak = Math.max.apply(null, vals);
+    document.getElementById('sum-avg').textContent = m.unit === '%' ? avg.toFixed(1) + '%' : '$' + avg.toFixed(1) + 'K';
+    document.getElementById('sum-peak').textContent = m.unit === '%' ? peak.toFixed(1) + '%' : '$' + peak.toFixed(0) + 'K';
+    var g = vals[n - 1] - vals[0];
+    var gEl = document.getElementById('sum-growth');
+    gEl.textContent = (g >= 0 ? '+' : '−') + (m.unit === '%' ? Math.abs(g).toFixed(1) + ' pts' : '$' + Math.abs(g).toFixed(0) + 'K');
+    gEl.className = 'ls-num ' + (g >= 0 ? 'ls-trend--up' : 'ls-trend--down');
     tableBox.innerHTML = '<div class="ls-table-wrap"><table class="ls-table"><thead><tr><th>Month</th><th class="is-num">' + m.label + '</th></tr></thead><tbody>' +
       vals.map(function (v, i) { return '<tr><td>' + months[i] + '</td><td class="is-num">' + fmt(m, v) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
@@ -78,4 +85,19 @@
     });
   });
   draw();
+
+  // Hover tooltips for the map, bars and other marks that carry data-tip
+  document.querySelectorAll('[data-tip]').forEach(function (mark) {
+    var chart = mark.closest('.ls-chart'), t = chart && chart.querySelector('.ls-chart__tip');
+    if (!t) return;
+    function on() {
+      var c = chart.getBoundingClientRect(), r = mark.getBoundingClientRect();
+      t.innerHTML = mark.getAttribute('data-tip');
+      t.style.left = (r.left + r.width / 2 - c.left) + 'px'; t.style.top = (r.top - c.top) + 'px';
+      t.classList.add('is-on');
+    }
+    function off() { t.classList.remove('is-on'); }
+    mark.addEventListener('mouseenter', on); mark.addEventListener('focus', on);
+    mark.addEventListener('mouseleave', off); mark.addEventListener('blur', off);
+  });
 })();
