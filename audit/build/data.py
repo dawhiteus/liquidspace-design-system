@@ -331,13 +331,19 @@ LEGACY = [
 
 # David's answers, Dec 10. status: "Decided" (David), "Proposed" (Claude, awaiting David), "Open".
 RESOLUTIONS = {
+ "D14": ("Decided", "Created Dec 10: public GitHub repo dawhiteus/liquidspace-design-system, connected to the Vercel project liquidspace-design-system (each push to main deploys)."),
+ "D4": ("Decided", "Website blue-greys everywhere, with two steps added so they pass WCAG AA at app sizes: muted text darkens to #66757F (4.8:1; #7A8A95 is 3.6:1 and fails at 12–14px) and a control border #8796A0 (3.0:1) for inputs and checkboxes. #DCE4E9 stays for card and divider lines. Tailwind greys retire (Claude's call, for review)."),
+ "D6": ("Decided", "Website radii everywhere, plus a small step: 4 (checkbox, tag), 6 (buttons), 10 (inputs, menus, nav items, tabs, tiles), 16 (cards, tables, modals, panels), pill (chips, badges, toggles, avatars). Home's 8px button stays a website exception (Claude's call, for review)."),
+ "D8": ("Decided", "One set per status, from the website's illustration sets (all pass AA): success #1E7B3C / dot #29A74A / tint #EBF5ED; warning #9A5B00 / #E3A23B / #FFF1DE; danger #B3261E / #D9534F / #FCEBEA; info Ocean #00609C on Sky #E7EFF4; neutral #4E5D68 on #EEF2F5. They become product UI colours, not illustration-only. Badges: tinted pill, no border, 12/600. Workflow stages are progress, not state, so stage badges go neutral (Sky ground, Deep Sea text) and the stepper shows progress; colour is kept for status. This removes the amber Evaluation that reads as a warning (Claude's call, for review)."),
+ "D11": ("Decided", "Arctic Blue is the one accent. Teal #00b8c4 and purple #7c3aed retire; product colours in the sidebar go (all product tiles Deep Sea on Sky); agents are shown by the bot icon, not a colour. A small categorical chart palette, led by Ocean and Arctic, is built and contrast-checked in step 3 (Claude's call, for review)."),
+ "D13": ("Decided", "v5 supersedes the marketing guide's contradictions: focus ring is 3px solid Ocean at a 2px offset (Arctic on dark grounds); section bands alternate white and wash, with Sky for featured bands; Home's phone H1 is 48px; extra sizes in Patterns get folded into the scale (Claude's call, for review)."),
  "D1": ("Decided", "One brand blue: Ocean Blue #00609C, as on the new home page. #005b94 is retired; its ls-50 to ls-900 scale is rebuilt around #00609C."),
  "D2": ("Decided", "Treated as an option: v5 offers both a Deep Sea and a blue primary button, and each context's guidance says which to use by default."),
  "D3": ("Decided", "DM Sans everywhere (David approved Dec 10), using its optical-size axis for small text and tabular figures for numbers. One typeface removes the switch from the Assistant into Workplace Manager. To be checked on the dense ops screens in the proof step; Inter stays the fallback if DM Sans reads poorly at 13px."),
  "D5": ("Decided", "One scale, two densities (David approved Dec 10). Comfortable: 16px body (website, Search & Browse, Self-Serve setup). Compact: 14px body, 13px tables (ops and Strategist). Nothing under 12px, which fixes Strategist's 10.5px."),
  "D7": ("Decided", "No single strict header. v5 defines a set of header options (for example light with eyebrow, brand band, context bar, website hero) with guidance on when to use each."),
  "D9": ("Decided", "Out of scope for now: the AI assistant is removed from v5.0."),
- "D10": ("Decided", "Date format left to us: \"Nov 8, 2026\", and \"Nov 8\" within the current year. Button case still open."),
+ "D10": ("Decided", "Dates: \"Nov 8, 2026\", and \"Nov 8\" within the current year (left to us). Buttons: sentence case everywhere, as on the website (Claude's call, for review)."),
  "D12": ("Decided", "Once the v5 guide is resolved, build a new proposed Search & Browse experience (David has reference tabs to share) and link to it from the sales demo (transaction-manager…/workplace/dashboard). Not one of the first proof screens."),
 }
 
@@ -357,4 +363,25 @@ LEGACY_SCOPE = [
  ("Messages", "/{portal}/messages", "Member and host messages"),
  ("Settings", "/{portal}/settings", "Member settings"),
  ("Help", "/{portal}/help", "Program FAQ"),
+]
+
+# Further v5 calls made with design judgement on Dec 10, for review. Each settles a conflict above.
+V5_CALLS = [
+ ("Primary action", "Deep Sea is the default primary button everywhere. Ocean Blue is the search and find action (hero search, Search & Browse) and the optional blue primary (D2). Hover: Ocean on Deep Sea, #004F80 on Ocean."),
+ ("Secondary and ghost", "Secondary: white, 1px Deep Sea border, Deep Sea text, wash on hover. Ghost (for tables and toolbars): no border, Deep Sea text, wash on hover."),
+ ("Button sizes", "32 (small), 36 (compact default), 48 (comfortable default), 56 (Home hero). Labels 14/600 compact, 16/600 comfortable. Disabled is 40% opacity."),
+ ("Inputs", "White fill, 1px #8796A0 border, radius 10; 36px compact, 48px comfortable. Focus: Ocean border plus a 3px Ocean 15% halo. Errors in #B3261E with words, shown after submit. Selects are styled, never native."),
+ ("Selected state", "One rule: Sky ground, 1px Ocean border, Ocean text, for chips, filters, tiles, option cards and table rows. Segmented controls and card tabs: Deep Sea thumb, white text."),
+ ("Side navigation", "Keeps the ops sidebar structure (product pillars, groups, 244px). Active item changes from a solid blue fill to Sky ground with Deep Sea text and an Ocean icon, so the page title stays the strongest element."),
+ ("Header options", "Four, chosen per page: (1) light header with eyebrow and actions (v4.1, the app default); (2) brand header, a Deep Sea band for landing and overview pages; (3) context bar for analysis canvases such as Strategist; (4) website hero (light, or Sky on explainer pages)."),
+ ("Shadows", "Deep Sea-tinted everywhere: card 0 1px 2px rgba(0,41,58,.05), 0 8px 24px rgba(0,41,58,.06); float 0 2px 6px rgba(0,41,58,.06), 0 16px 36px rgba(0,41,58,.11); modal 0 24px 64px rgba(0,41,58,.28). Compact app cards may use the border alone."),
+ ("Spacing", "One 4px ladder: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72, 88, 104."),
+ ("Type scale", "DM Sans. Comfortable: body 16/1.6, small 14, label 16/600, headings per the website guide. Compact: body 14/1.5, table 13, label 13/600, meta 12, page title 26/700 −0.02em in Deep Sea, section 20/700, card title 16/600. Eyebrows 12/600 caps +0.1em in Ocean. Tabular figures for all numbers. Nothing under 12px."),
+ ("Tables", "Card at radius 16; header row on wash, 12/600 caps in #4E5D68; body 13px #1F2D36; rows 44px compact, 52px comfortable; hairline #EEF2F5 between rows; selected row Sky."),
+ ("Stat cards", "Left aligned: label 12/600 caps, value 28/700 Deep Sea with tabular figures, detail 13px. Trend shown with the status colours and words."),
+ ("Modals", "White, radius 16, shadow-modal, Deep Sea 55% scrim; widths 480 / 640 / 960; full screen under 600px. Footer right aligned, primary last."),
+ ("Icons", "Lucide, stroke 2, one merged icon map. zap means Instant book; bot means agent. Default colour Ocean; Deep Sea inside text; icon tiles Sky at radius 10."),
+ ("Inverse surfaces", "Deep Sea is the one dark ground (footer, closing CTA, price card, brand header). White text, Arctic focus ring. No dark mode in v5.0."),
+ ("Motion", "150ms colour, 200ms movement, 250ms menus and tooltips, 350ms drawers; reveal 0.6s; everything off with reduced motion."),
+ ("Layout", "Website container 1200 with 20 / 40px gutters, breakpoints 600 and 1024. Apps fluid to 1280 content, 24 / 32px padding, and the same breakpoints, with the sidebar collapsing under 1024."),
 ]

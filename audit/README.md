@@ -9,7 +9,7 @@ Step 1 of the LiquidSpace v5 design system: what each source says and does today
 - Neither family is internally clean. The marketing guide contradicts itself in five places; ops v4 no longer matches what TM ships (v4.1 header) and both app builds drift from it in tables, badges, stat cards and dates.
 - 17 gaps. The largest are Search & Browse (no source at all), a single token architecture, density between 16px and 13px, app responsiveness and a shared data-visualisation palette.
 - Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are the old style that v5 refreshes and supersedes. Current Search & Browse is inventoried as legacy so the migration is clear, but it is not weighed in the conflicts.
-- 14 decisions for David, listed at the end with options. Recommendations come in the next step; only D1 (one blue) and the date format look obvious.
+- Step 2 is done: every decision is settled (David's answers, plus design calls Claude made at his request, all open to review). Next is step 3, building v5.0.
 
 ## Sources
 
@@ -252,6 +252,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D4. Which neutral greys?**
 
+> **Decided:** Website blue-greys everywhere, with two steps added so they pass WCAG AA at app sizes: muted text darkens to #66757F (4.8:1; #7A8A95 is 3.6:1 and fails at 12–14px) and a control border #8796A0 (3.0:1) for inputs and checkboxes. #DCE4E9 stays for card and divider lines. Tailwind greys retire (Claude's call, for review).
+
 - a) Website blue-greys everywhere
 - b) Tailwind greys everywhere
 - c) Website greys, with app-only steps added where density needs them
@@ -265,6 +267,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 - c) Keep separate scales
 
 **D6. One shape language?**
+
+> **Decided:** Website radii everywhere, plus a small step: 4 (checkbox, tag), 6 (buttons), 10 (inputs, menus, nav items, tabs, tiles), 16 (cards, tables, modals, panels), pill (chips, badges, toggles, avatars). Home's 8px button stays a website exception (Claude's call, for review).
 
 - a) Website radii (6 / 10 / 16 / pill)
 - b) Ops radii (8 / 12 / 16 / pill)
@@ -280,6 +284,8 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 - Note: Also: should Strategist adopt the same header, or keep its context bar only?
 
 **D8. Status and stage colours**
+
+> **Decided:** One set per status, from the website's illustration sets (all pass AA): success #1E7B3C / dot #29A74A / tint #EBF5ED; warning #9A5B00 / #E3A23B / #FFF1DE; danger #B3261E / #D9534F / #FCEBEA; info Ocean #00609C on Sky #E7EFF4; neutral #4E5D68 on #EEF2F5. They become product UI colours, not illustration-only. Badges: tinted pill, no border, 12/600. Workflow stages are progress, not state, so stage badges go neutral (Sky ground, Deep Sea text) and the stepper shows progress; colour is kept for status. This removes the amber Evaluation that reads as a warning (Claude's call, for review).
 
 - a) Website status sets become the product semantics
 - b) Ops v4 semantics and tints stay
@@ -297,13 +303,15 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D10. Writing conventions**
 
-> **Decided:** Date format left to us: "Nov 8, 2026", and "Nov 8" within the current year. Button case still open.
+> **Decided:** Dates: "Nov 8, 2026", and "Nov 8" within the current year (left to us). Buttons: sentence case everywhere, as on the website (Claude's call, for review).
 
 - a) Sentence case buttons everywhere
 - b) Title Case in apps, sentence case on the website
 - Note: Dates: "Nov 8" style everywhere, as you prefer? That one looks obvious.
 
 **D11. Second colour**
+
+> **Decided:** Arctic Blue is the one accent. Teal #00b8c4 and purple #7c3aed retire; product colours in the sidebar go (all product tiles Deep Sea on Sky); agents are shown by the bot icon, not a colour. A small categorical chart palette, led by Ocean and Arctic, is built and contrast-checked in step 3 (Claude's call, for review).
 
 - a) Arctic Blue only
 - b) Teal and purple kept for apps (agents, Strategist, AI)
@@ -320,13 +328,39 @@ Current state to be replaced, not a source for v5. Inventoried so the migration 
 
 **D13. Who fixes the marketing guide's internal contradictions?**
 
+> **Decided:** v5 supersedes the marketing guide's contradictions: focus ring is 3px solid Ocean at a 2px offset (Arctic on dark grounds); section bands alternate white and wash, with Sky for featured bands; Home's phone H1 is 48px; extra sizes in Patterns get folded into the scale (Claude's call, for review).
+
 - a) The marketing author, before v5
 - b) v5 supersedes them and the guide points to v5
 
 **D14. Repository and hosting**
 
+> **Decided:** Created Dec 10: public GitHub repo dawhiteus/liquidspace-design-system, connected to the Vercel project liquidspace-design-system (each push to main deploys).
+
 - a) Create private GitHub repo dawhiteus/liquidspace-design-system and a Vercel project now
 - b) Keep local until v5.0 is ready
+
+### Further v5 calls (Claude, Dec 10, for review)
+
+| Topic | Decision |
+|---|---|
+| **Primary action** | Deep Sea is the default primary button everywhere. Ocean Blue is the search and find action (hero search, Search & Browse) and the optional blue primary (D2). Hover: Ocean on Deep Sea, #004F80 on Ocean. |
+| **Secondary and ghost** | Secondary: white, 1px Deep Sea border, Deep Sea text, wash on hover. Ghost (for tables and toolbars): no border, Deep Sea text, wash on hover. |
+| **Button sizes** | 32 (small), 36 (compact default), 48 (comfortable default), 56 (Home hero). Labels 14/600 compact, 16/600 comfortable. Disabled is 40% opacity. |
+| **Inputs** | White fill, 1px #8796A0 border, radius 10; 36px compact, 48px comfortable. Focus: Ocean border plus a 3px Ocean 15% halo. Errors in #B3261E with words, shown after submit. Selects are styled, never native. |
+| **Selected state** | One rule: Sky ground, 1px Ocean border, Ocean text, for chips, filters, tiles, option cards and table rows. Segmented controls and card tabs: Deep Sea thumb, white text. |
+| **Side navigation** | Keeps the ops sidebar structure (product pillars, groups, 244px). Active item changes from a solid blue fill to Sky ground with Deep Sea text and an Ocean icon, so the page title stays the strongest element. |
+| **Header options** | Four, chosen per page: (1) light header with eyebrow and actions (v4.1, the app default); (2) brand header, a Deep Sea band for landing and overview pages; (3) context bar for analysis canvases such as Strategist; (4) website hero (light, or Sky on explainer pages). |
+| **Shadows** | Deep Sea-tinted everywhere: card 0 1px 2px rgba(0,41,58,.05), 0 8px 24px rgba(0,41,58,.06); float 0 2px 6px rgba(0,41,58,.06), 0 16px 36px rgba(0,41,58,.11); modal 0 24px 64px rgba(0,41,58,.28). Compact app cards may use the border alone. |
+| **Spacing** | One 4px ladder: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72, 88, 104. |
+| **Type scale** | DM Sans. Comfortable: body 16/1.6, small 14, label 16/600, headings per the website guide. Compact: body 14/1.5, table 13, label 13/600, meta 12, page title 26/700 −0.02em in Deep Sea, section 20/700, card title 16/600. Eyebrows 12/600 caps +0.1em in Ocean. Tabular figures for all numbers. Nothing under 12px. |
+| **Tables** | Card at radius 16; header row on wash, 12/600 caps in #4E5D68; body 13px #1F2D36; rows 44px compact, 52px comfortable; hairline #EEF2F5 between rows; selected row Sky. |
+| **Stat cards** | Left aligned: label 12/600 caps, value 28/700 Deep Sea with tabular figures, detail 13px. Trend shown with the status colours and words. |
+| **Modals** | White, radius 16, shadow-modal, Deep Sea 55% scrim; widths 480 / 640 / 960; full screen under 600px. Footer right aligned, primary last. |
+| **Icons** | Lucide, stroke 2, one merged icon map. zap means Instant book; bot means agent. Default colour Ocean; Deep Sea inside text; icon tiles Sky at radius 10. |
+| **Inverse surfaces** | Deep Sea is the one dark ground (footer, closing CTA, price card, brand header). White text, Arctic focus ring. No dark mode in v5.0. |
+| **Motion** | 150ms colour, 200ms movement, 250ms menus and tooltips, 350ms drawers; reveal 0.6s; everything off with reduced motion. |
+| **Layout** | Website container 1200 with 20 / 40px gutters, breakpoints 600 and 1024. Apps fluid to 1280 content, 24 / 32px padding, and the same breakpoints, with the sidebar collapsing under 1024. |
 
 ## How this was built
 

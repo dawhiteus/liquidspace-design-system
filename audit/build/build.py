@@ -16,7 +16,7 @@ SUMMARY = [
     "Neither family is internally clean. The marketing guide contradicts itself in five places; ops v4 no longer matches what TM ships (v4.1 header) and both app builds drift from it in tables, badges, stat cards and dates.",
     f"{len(GAPS)} gaps. The largest are Search & Browse (no source at all), a single token architecture, density between 16px and 13px, app responsiveness and a shared data-visualisation palette.",
     "Not references: the current liquidspace.com home page, the current Workplace Manager and the current Search & Browse. They are the old style that v5 refreshes and supersedes. Current Search & Browse is inventoried as legacy so the migration is clear, but it is not weighed in the conflicts.",
-    f"{len(DECISIONS)} decisions for David, listed at the end with options. Recommendations come in the next step; only D1 (one blue) and the date format look obvious.",
+    "Step 2 is done: every decision is settled (David's answers, plus design calls Claude made at his request, all open to review). Next is step 3, building v5.0.",
 ]
 
 # ---------------------------------------------------------------- Markdown
@@ -106,6 +106,13 @@ def build_md():
         if note:
             L.append(f"- Note: {note}")
         L.append("")
+    L.append("### Further v5 calls (Claude, Dec 10, for review)")
+    L.append("")
+    L.append("| Topic | Decision |")
+    L.append("|---|---|")
+    for t, d in V5_CALLS:
+        L.append(f"| **{t}** | {md_cell(d)} |")
+    L.append("")
     L.append("## How this was built")
     L.append("")
     L.append("`audit/build/data.py` holds every finding; `python3 audit/build/build.py` writes this file and `index.html`. Edit the data, not the outputs.")
@@ -214,7 +221,7 @@ def build_html():
     a("</ol></section>")
 
     # decisions
-    a(f'<section id="decisions"><h2>4. Decisions for David <small>{len(DECISIONS)}</small></h2><p class="note">Decided items are David&rsquo;s answers of Dec 10. Proposed items are Claude&rsquo;s recommendations awaiting David. The rest are open.</p><div class="cards dec">')
+    a(f'<section id="decisions"><h2>4. Decisions for David <small>{len(DECISIONS)}</small></h2><p class="note">Decided items are David&rsquo;s answers of Dec 10, or calls Claude made on Dec 10 at David&rsquo;s request (marked &ldquo;Claude&rsquo;s call, for review&rdquo;). All are open to review.</p><div class="cards dec">')
     for did, q, opts, note in DECISIONS:
         res = RESOLUTIONS.get(did)
         badge = f' <span class="tag {res[0].lower()}">{res[0]}</span>' if res else ' <span class="tag">Open</span>'
@@ -225,7 +232,11 @@ def build_html():
         if note:
             a(f'<p class="cnote">{html.escape(note)}</p>')
         a("</article>")
-    a("</div></section>")
+    a("</div>")
+    a('<h3>Further v5 calls <span class="tag decided">For review</span></h3><p class="note">Made with design judgement on Dec 10 to settle the remaining conflicts. They go into v5.0 and stay open to review.</p><div class="scroll"><table class="inv legacy"><thead><tr><th>Topic</th><th>Decision</th></tr></thead><tbody>')
+    for t, d in V5_CALLS:
+        a(f"<tr><th>{html.escape(t)}</th><td>{rich(d)}</td></tr>")
+    a("</tbody></table></div></section>")
 
     # screenshots
     a('<section id="shots"><h2>Screenshots</h2><div class="cards shots">')
