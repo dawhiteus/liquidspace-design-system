@@ -113,3 +113,4 @@ pre.g-pre code { background: none; color: inherit; padding: 0; }
 }
 .g-ramp--11 { grid-template-columns: repeat(11, minmax(0, 1fr)); }
 @media (max-width: 599px) { .g-ramp--11 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.g-wordmark { font: 700 20px/1 var(--ls-font); letter-spacing: -.02em; color: var(--ls-neutral-500); white-space: nowrap; }

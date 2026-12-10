@@ -56,12 +56,12 @@ def wm_rest(icon):
     a('<section><h2 class="ls-section-label">Footprint</h2><div class="p-split">')
     a('<div class="ls-card"><div class="ls-card__head p-wrapflex"><div><h3 class="ls-h3" id="map-title">United States activity</h3><p class="ls-meta" style="margin:2px 0 0">Workspace utilisation and spend by metro · bubble size is spend</p></div></div>')
     a('<ul class="ls-legend" style="margin-bottom:12px">' + "".join(f'<li style="--_c:{c}">{lab}</li>' for _, lab, c in BANDS) + '</ul>')
-    a(f'<div class="ls-chart p-map"><svg viewBox="0 0 660 420" role="img" aria-labelledby="map-title"><polygon points="{pts}" fill="var(--ls-neutral-100)" stroke="var(--ls-neutral-300)" stroke-width="1"/>')
+    a(f'<div class="ls-chart ls-chart--map"><svg viewBox="0 0 660 420" role="img" aria-labelledby="map-title"><polygon points="{pts}" fill="var(--ls-neutral-100)" stroke="var(--ls-neutral-300)" stroke-width="1"/>')
     for name, reg, lat, lon, sp, res, avg, u in sorted(METROS, key=lambda m: -m[4]):
         x, y = proj(lat, lon)
         r = 5 + math.sqrt(sp) / 22
         lab, c = band(u)
-        a(f'<circle class="p-metro" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c}" stroke="#fff" stroke-width="2" tabindex="0" '
+        a(f'<circle class="ls-mark" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c}" stroke="#fff" stroke-width="2" tabindex="0" '
           f'data-tip="&lt;b&gt;{e(name)}&lt;/b&gt;${sp:,} · {res} reservations&lt;br&gt;{u}% utilised"><title>{e(name)}: ${sp:,}, {u}% utilised</title></circle>')
     a('</svg><div class="ls-chart__tip" id="map-tip"></div></div>')
     a('<details class="p-tableview"><summary>Show as table</summary><div class="ls-table-wrap"><table class="ls-table"><thead><tr><th>Metro</th><th>Region</th><th class="is-num">Spend</th><th class="is-num">Reservations</th><th class="is-num">Utilisation</th></tr></thead><tbody>')
@@ -70,21 +70,21 @@ def wm_rest(icon):
     a('</tbody></table></div></details></div>')
     top = METROS[:5]
     total5 = sum(m[4] for m in top)
-    a('<div class="ls-card p-top"><div><h3 class="ls-h3">Top markets</h3><p class="ls-meta" style="margin:2px 0 0">Top 5 of 21 metros by spend</p></div><ol class="p-toplist">')
+    a('<div class="ls-card p-top"><div><h3 class="ls-h3">Top markets</h3><p class="ls-meta" style="margin:2px 0 0">Top 5 of 21 metros by spend</p></div><ol class="ls-ranked">')
     for i, (name, reg, lat, lon, sp, res, avg, u) in enumerate(top, 1):
-        a(f'<li><span class="p-toplist__n">{i}</span><div class="p-toplist__body"><div class="p-row p-between"><strong class="ls-label">{e(name)}</strong><span class="ls-figure">${sp:,}</span></div>'
+        a(f'<li><span class="ls-ranked__n">{i}</span><div class="ls-ranked__body"><div class="p-row p-between"><strong class="ls-label">{e(name)}</strong><span class="ls-figure">${sp:,}</span></div>'
           f'<span class="ls-meta">{reg} · {res} reservations · ${avg} avg</span><div class="ls-meter"><i style="width:{sp / top[0][4] * 100:.0f}%"></i></div></div></li>')
     a(f'</ol><div class="p-row p-between p-topfoot"><a class="p-link" href="#">See all markets {icon("arrow", 14)}</a><span class="ls-meta">${total5:,} top 5</span></div></div>')
     a('</div></section>')
 
     # people
-    a('<section class="ls-table-wrap"><div class="p-tablehead"><div><h2 class="ls-h3">Most engaged employees</h2><p class="ls-meta" style="margin:2px 0 0">Ranked by bookings and spend</p></div><div class="ls-stat" style="text-align:right"><span class="ls-stat__value" style="font-size:22px">1,036</span><span class="ls-meta">Total users</span></div></div>')
+    a('<section class="ls-table-wrap"><div class="ls-table-head"><div><h2 class="ls-h3">Most engaged employees</h2><p class="ls-meta" style="margin:2px 0 0">Ranked by bookings and spend</p></div><div class="ls-stat" style="text-align:right"><span class="ls-stat__value" style="font-size:22px">1,036</span><span class="ls-meta">Total users</span></div></div>')
     a('<table class="ls-table"><thead><tr><th style="width:40px">#</th><th>Employee</th><th>Team</th><th class="is-num">Bookings</th><th class="is-num">Spend</th></tr></thead><tbody>')
     for i, (n, t, b, s) in enumerate([("Alex Morgan", "Engineering", 34, 6920), ("Priya Sharma", "Engineering", 31, 5870), ("James Walker", "Sales", 28, 5410),
                                       ("Casey Nguyen", "Finance & Risk", 24, 4630), ("Taylor Brooks", "Legal & Compliance", 21, 3980)], 1):
         ini = "".join(w[0] for w in n.split())
-        a(f'<tr><td class="ls-num" style="color:var(--ls-text-muted)">{i}</td><td><span class="p-person"><span class="ls-avatar">{ini}</span><strong>{n}</strong></span></td><td>{e(t)}</td><td class="is-num">{b}</td><td class="is-num">${s:,}</td></tr>')
-    a(f'</tbody></table><div class="p-tablefoot"><a class="p-link" href="#">View all employees {icon("arrow", 14)}</a></div></section>')
+        a(f'<tr><td class="ls-num" style="color:var(--ls-text-muted)">{i}</td><td><span class="ls-person"><span class="ls-avatar">{ini}</span><strong>{n}</strong></span></td><td>{e(t)}</td><td class="is-num">{b}</td><td class="is-num">${s:,}</td></tr>')
+    a(f'</tbody></table><div class="ls-table-foot"><a class="p-link" href="#">View all employees {icon("arrow", 14)}</a></div></section>')
 
     # usage patterns
     a('<section><h2 class="ls-section-label">Usage patterns</h2><div class="p-grid2">')
@@ -92,7 +92,7 @@ def wm_rest(icon):
     tot = sum(s[2] for s in status)
     seg_cols = {"success": "var(--ls-status-success-dot)", "info": "var(--ls-ocean-500)", "neutral": "var(--ls-neutral-400)", "danger": "var(--ls-status-danger-dot)"}
     a(f'<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3">Bookings by status</h3><p class="ls-meta" style="margin:2px 0 0">{tot} bookings · Last 30 days</p></div><button class="ls-filter"><b>Last 30 days</b></button></div>')
-    a('<div class="ls-segbar" style="height:10px" role="img" aria-label="Bookings by status">' + "".join(f'<i style="width:{c / tot * 100:.2f}%;background:{seg_cols[k]}"></i>' for _, k, c, _, _ in status) + '</div><ul class="p-statuslist">')
+    a('<div class="ls-segbar" style="height:10px" role="img" aria-label="Bookings by status">' + "".join(f'<i style="width:{c / tot * 100:.2f}%;background:{seg_cols[k]}"></i>' for _, k, c, _, _ in status) + '</div><ul class="ls-breakdown">')
     for lab, k, c, d, dirn in status:
         a(f'<li><span class="ls-status ls-status--{k if k != "neutral" else ""}">{lab}</span><span class="ls-num">{c}</span><span class="ls-num ls-meta">{c / tot * 100:.1f}%</span><span class="ls-trend--{dirn} ls-num">{d}</span></li>')
     a('</ul></div>')
@@ -104,35 +104,35 @@ def wm_rest(icon):
     for i, (d, v, c, dirn) in enumerate(week):
         cx = 70 + i * 74
         x = cx - 14
-        a(f'<path class="p-bar" d="M{x},170 V{170 - v * 1.5 + 4} q0,-4 4,-4 h20 q4,0 4,4 V170 Z" fill="var(--ls-chart-categorical-1)" tabindex="0" data-tip="&lt;b&gt;{v} bookings&lt;/b&gt;{d} · {c} vs prior period"><title>{d}: {v} bookings</title></path>'
-          f'<text class="p-barlab" x="{cx}" y="190" text-anchor="middle">{d}</text>')
+        a(f'<path class="ls-mark" d="M{x},170 V{170 - v * 1.5 + 4} q0,-4 4,-4 h20 q4,0 4,4 V170 Z" fill="var(--ls-chart-categorical-1)" tabindex="0" data-tip="&lt;b&gt;{v} bookings&lt;/b&gt;{d} · {c} vs prior period"><title>{d}: {v} bookings</title></path>'
+          f'<text class="ls-chart__label" x="{cx}" y="190" text-anchor="middle">{d}</text>')
         if v == 89:
-            a(f'<text class="p-barlab" x="{cx}" y="{170 - v * 1.5 - 8}" text-anchor="middle" style="font-weight:600;fill:var(--ls-text-heading)">Peak {v}</text>')
-    a('</svg><div class="ls-chart__tip"></div></div><div class="p-weekdelta">' + "".join(f'<span><b>{d}</b><span class="ls-trend--{dirn}">{c}</span></span>' for d, v, c, dirn in week) + '</div></div>')
+            a(f'<text class="ls-chart__label" x="{cx}" y="{170 - v * 1.5 - 8}" text-anchor="middle" style="font-weight:600;fill:var(--ls-text-heading)">Peak {v}</text>')
+    a('</svg><div class="ls-chart__tip"></div></div><div class="ls-deltas">' + "".join(f'<span><b>{d}</b><span class="ls-trend--{dirn}">{c}</span></span>' for d, v, c, dirn in week) + '</div></div>')
     spaces = [("Meeting room", 407, 38), ("Private office", 300, 28), ("Hot desk", 193, 18), ("Focus room", 129, 12), ("Conference room", 43, 4)]
-    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3">Space type usage</h3><p class="ls-meta" style="margin:2px 0 0">Reservations by space type · Past 90 days</p></div></div><div class="p-bars">')
+    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3">Space type usage</h3><p class="ls-meta" style="margin:2px 0 0">Reservations by space type · Past 90 days</p></div></div><div class="ls-barlist">')
     for n, b, p in spaces:
         a(f'<div><div class="p-row p-between"><span class="ls-label" style="font-weight:500">{n}</span><span class="ls-meta ls-num">{b} bookings · <b style="color:var(--ls-text-heading)">{p}%</b></span></div><div class="ls-meter"><i style="width:{p / spaces[0][2] * 100:.0f}%"></i></div></div>')
     a('</div></div>')
     groups = [("Individual work", 58), ("Small group (2–4)", 27), ("Team meeting (5–10)", 14), ("Large event (11+)", 1)]
-    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3" id="gather-title">Gathering type</h3><p class="ls-meta" style="margin:2px 0 0">Share of reservations by group size · Past 90 days</p></div><span class="ls-meta">Avg <b style="color:var(--ls-text-heading)">2.8</b> people</span></div><div class="p-donutwrap">')
+    a('<div class="ls-card"><div class="ls-card__head"><div><h3 class="ls-h3" id="gather-title">Gathering type</h3><p class="ls-meta" style="margin:2px 0 0">Share of reservations by group size · Past 90 days</p></div><span class="ls-meta">Avg <b style="color:var(--ls-text-heading)">2.8</b> people</span></div><div class="ls-donut">')
     cols = ["var(--ls-chart-categorical-1)", "var(--ls-chart-categorical-2)", "var(--ls-chart-categorical-3)", "var(--ls-chart-categorical-4)"]
-    a('<svg class="p-donut" viewBox="0 0 120 120" role="img" aria-labelledby="gather-title">')
+    a('<svg class="ls-donut__ring" viewBox="0 0 120 120" role="img" aria-labelledby="gather-title">')
     off = 0
     C = 2 * math.pi * 48
     for (n, p), c in zip(groups, cols):
         ln = C * p / 100
         a(f'<circle cx="60" cy="60" r="48" fill="none" stroke="{c}" stroke-width="16" stroke-dasharray="{max(ln - 2, 1):.2f} {C:.2f}" stroke-dashoffset="{-off:.2f}" transform="rotate(-90 60 60)"><title>{n}: {p}%</title></circle>')
         off += ln
-    a('<text x="60" y="58" text-anchor="middle" class="p-donut__v">58%</text><text x="60" y="74" text-anchor="middle" class="p-donut__l">individual</text></svg><ul class="p-donutlegend">')
+    a('<text x="60" y="58" text-anchor="middle" class="ls-donut__value">58%</text><text x="60" y="74" text-anchor="middle" class="ls-donut__label">individual</text></svg><ul class="ls-donut__legend">')
     for (n, p), c in zip(groups, cols):
-        a(f'<li><span class="p-swatch" style="background:{c}"></span><span>{n}</span><b class="ls-num">{p}%</b></li>')
+        a(f'<li><span class="ls-swatch" style="background:{c}"></span><span>{n}</span><b class="ls-num">{p}%</b></li>')
     a('</ul></div></div></div></section>')
 
     # related tools
     a('<section><h2 class="ls-section-label">Related tools</h2><div class="p-grid3">')
     for t, d, ic in [("Scenario Modeler", "Model future portfolio configurations by business unit.", "sliders"), ("License Tracker", "Every lease and licence, and every decision date, in one place.", "file"), ("Data API", "Export workplace usage and spend data into your own systems.", "download")]:
-        a(f'<a class="ls-card p-tool" href="#"><span class="ls-icon-plain">{icon(ic)}</span><span><strong class="ls-label">{t}</strong><span class="ls-small" style="display:block">{d}</span></span>{icon("right", 16)}</a>')
+        a(f'<a class="ls-card ls-linkcard" href="#"><span class="ls-icon-plain">{icon(ic)}</span><span><strong class="ls-label">{t}</strong><span class="ls-small" style="display:block">{d}</span></span>{icon("right", 16)}</a>')
     a('</div></section>')
     return "".join(A)
 
@@ -202,14 +202,14 @@ def ws_lenses(icon, seg):
     a('</div><div class="p-grid2 p-mt"><div class="ls-card"><div class="ls-card__head"><h4 class="ls-h3">Annual spend breakdown</h4><span class="ls-figure">$11.0M</span></div>')
     sp = [(LT, 71), (DX, 16), (DL, 1), (MS, 10), (VO, 0.2), (OD, 2)]
     a(seg(sp, sum(p for _, p in sp), "Annual spend by type"))
-    a('<ul class="p-bars p-mt">' + "".join(f'<li class="p-row p-between"><span class="ls-status" style="--_dot:var(--ls-chart-categorical-{i + 1})">{t}</span><b class="ls-num">{p:g}%</b></li>' for i, (t, p) in enumerate(sp)) + '</ul></div>')
+    a('<ul class="ls-barlist p-mt">' + "".join(f'<li class="p-row p-between"><span class="ls-status" style="--_dot:var(--ls-chart-categorical-{i + 1})">{t}</span><b class="ls-num">{p:g}%</b></li>' for i, (t, p) in enumerate(sp)) + '</ul></div>')
     a('<div class="ls-card"><h4 class="ls-h3">Effective cost per work day</h4><div class="p-ecwd"><div><span class="ls-stat__label">Leased</span><span class="ls-stat__value">$111<small class="ls-meta"> / day</small></span><span class="ls-meta">Per occupied seat</span><div class="ls-meter p-mt8"><i style="width:100%;background:var(--ls-ocean-900)"></i></div></div>'
       '<div><span class="ls-stat__label">Flex benchmark</span><span class="ls-stat__value">$38<small class="ls-meta"> / day</small></span><span class="ls-meta">Per seat actually used</span><div class="ls-meter p-mt8"><i style="width:34%"></i></div></div></div></div></div></div>')
     # CHRO
     a('<div data-lens-panel="CHRO" hidden><div class="p-lenshead"><p class="ls-eyebrow">Workforce and adoption</p><h3 class="ls-h3">8% of the workforce is on the platform</h3><p class="ls-small" style="margin:4px 0 0">80% activation: solid adoption with room to close the gap.</p></div><div class="p-grid4 p-mt">')
     for l, v, d in [("Headcount", "3,800", "Total employees"), ("Platform coverage", "8%", "285 invited"), ("Activation rate", "80%", "228 active bookers"), ("Sharing ratio", "2.6×", "1,450 committed seats")]:
         a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">{l}</span><span class="ls-stat__value" style="font-size:22px">{v}</span><span class="ls-stat__detail">{d}</span></div></div>')
-    a('</div><div class="p-grid2 p-mt"><div class="ls-card"><h4 class="ls-h3">Platform adoption funnel</h4><div class="p-bars p-mt">')
+    a('</div><div class="p-grid2 p-mt"><div class="ls-card"><h4 class="ls-h3">Platform adoption funnel</h4><div class="ls-barlist p-mt">')
     for n, s, p in [("Workforce", "3,800 employees", 100), ("Invited", "285 members", 8), ("Active bookers", "228 members", 6)]:
         a(f'<div><div class="p-row p-between"><span class="ls-label" style="font-weight:500">{n} <span class="ls-meta">· {s}</span></span><b class="ls-num">{p}%</b></div><div class="ls-meter"><i style="width:{max(p, 1)}%"></i></div></div>')
     a('</div><p class="ls-meta p-mt">Attendance: people are in the office 32% of work days on average.</p></div>')
@@ -230,7 +230,7 @@ def ws_table(icon):
     a = A.append
     n_agree = sum(1 for r in ROWS if r[2] != OD)
     n_od = sum(1 for r in ROWS if r[2] == OD)
-    a(f'<section class="ls-table-wrap" id="locations"><div class="p-tablehead"><div><h2 class="ls-h3">Location details</h2><p class="ls-meta" style="margin:2px 0 0">{n_agree} agreements · {n_od} on-demand markets</p></div>'
+    a(f'<section class="ls-table-wrap" id="locations"><div class="ls-table-head"><div><h2 class="ls-h3">Location details</h2><p class="ls-meta" style="margin:2px 0 0">{n_agree} agreements · {n_od} on-demand markets</p></div>'
       '<div class="p-row"><span class="ls-meta">Sort</span><div class="ls-segmented" role="group" aria-label="Sort"><button aria-pressed="true" data-sort="spend">Spend</button><button aria-pressed="false" data-sort="type">Type</button><button aria-pressed="false" data-sort="end">End date</button><button aria-pressed="false" data-sort="loc">Location</button></div></div></div>')
     a('<div class="p-chips" role="group" aria-label="Filter by type">' + f'<button class="ls-chip" aria-pressed="true" data-type="all">All types <span class="ls-num">{len(ROWS)}</span></button>' +
       "".join(f'<button class="ls-chip" aria-pressed="false" data-type="{e(t)}">{e(t)} <span class="ls-num">{sum(1 for r in ROWS if r[2] == t)}</span></button>' for t in TYPES) + '</div>')
@@ -277,8 +277,8 @@ MENUS = {"Workspace": FOOTER[1][1], "Platform": FOOTER[2][1], "Resources": FOOTE
 
 
 def carousel_btns(icon, target):
-    return (f'<div class="p-carbtns"><button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" data-car="{target}" data-dir="-1" aria-label="Previous">{icon("left")}</button>'
-            f'<button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" data-car="{target}" data-dir="1" aria-label="Next">{icon("right")}</button></div>')
+    return (f'<div class="ls-carousel__nav"><button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" data-carousel="{target}" data-dir="-1" aria-label="Previous">{icon("left")}</button>'
+            f'<button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm p-round" data-carousel="{target}" data-dir="1" aria-label="Next">{icon("right")}</button></div>')
 
 
 def platform_tabs(icon):
@@ -315,12 +315,12 @@ def platform_tabs(icon):
 <tr><td><strong>Contractors</strong><span class="ls-meta p-block">18 people</span></td><td class="is-num">$300 / person</td><td>Day passes only</td></tr></tbody></table>
 <div class="p-row p-mt8" style="gap:16px"><span class="ls-meta">Bookings this quarter</span><span class="ls-figure">Chicago 412 <span class="ls-trend--up">↑</span></span><span class="ls-figure">New York 318</span><span class="ls-figure">London 140</span></div></div>''',
     }
-    A = ['<div class="p-plat"><div class="p-plat__tabs" role="tablist" aria-label="Workplace Platform products">']
+    A = ['<div class="ls-feature-tabs"><div class="ls-feature-tabs__list" role="tablist" aria-label="Workplace Platform products">']
     for i, (k, h, prod, *_r) in enumerate(tabs):
         A.append(f'<button role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><b>{h}</b><span>{prod}</span></button>')
     A.append('</div>')
     for i, (k, h, prod, lead, items, cta) in enumerate(tabs):
-        A.append(f'<div class="p-plat__panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}><div class="p-plat__copy"><p>{e(lead)}</p><ul class="p-ticks">' +
+        A.append(f'<div class="ls-feature-tabs__panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}><div class="ls-feature-tabs__copy"><p>{e(lead)}</p><ul class="ls-ticks">' +
                  "".join(f'<li>{icon("check", 16)}{e(t)}</li>' for t in items) + f'</ul><a class="ls-btn p-ghost-dark" href="#">{e(cta)} {icon("arrow", 16)}</a></div>{mock[k]}</div>')
     A.append('</div>')
     return "".join(A)
@@ -346,13 +346,13 @@ def home_body(icon, LOGO):
 <p class="p-hero__alt">Running your company&rsquo;s portfolio? <a href="#">See the Workplace Platform</a></p></div></section>''')
     # trust marquee
     logos = "".join(f'<span class="p-wordmark">{c}</span>' for c in CUSTOMERS)
-    a(f'<section class="p-logos"><p class="ls-eyebrow p-logos__label">Trusted by real estate and workplace teams at</p><div class="p-marquee" aria-label="Customer logos"><div class="p-marquee__track">{logos}<span aria-hidden="true" class="p-marquee__dup">{logos}</span></div></div></section>')
+    a(f'<section class="p-logos"><p class="ls-eyebrow p-logos__label">Trusted by real estate and workplace teams at</p><div class="ls-marquee" aria-label="Customer logos"><div class="ls-marquee__track">{logos}<span aria-hidden="true" class="ls-marquee__dup">{logos}</span></div></div></section>')
     # marketplace
     a(f'''<section class="p-sec"><div class="p-wrap"><div class="p-sechead"><div><p class="ls-eyebrow">The marketplace</p><h2 class="ls-h2 p-sec__title">Space for yourself, your team, or your whole company.</h2>
 <p class="ls-body p-sec__lead">A desk for an afternoon. A meeting room for a week. A private office for the next three years. <b>115,000 spaces in 120+ countries.</b></p></div>{carousel_btns(icon, "listings")}</div>
-<div class="p-car" id="listings">''')
+<div class="ls-carousel" id="listings">''')
     for t, n, c, p, img in LISTINGS:
-        a(f'<a class="ls-listing p-car__item" href="#"><div class="ls-listing__img" style="background-image:url(img/home/list-{img}.webp)"></div><div class="ls-listing__body"><p class="ls-eyebrow" style="font-size:11px">{t}</p><p class="ls-listing__title">{n}</p><p class="ls-listing__price" style="margin:0">{c} · {p}</p></div></a>')
+        a(f'<a class="ls-listing ls-carousel__item" href="#"><div class="ls-listing__img" style="background-image:url(img/home/list-{img}.webp)"></div><div class="ls-listing__body"><p class="ls-eyebrow" style="font-size:11px">{t}</p><p class="ls-listing__title">{n}</p><p class="ls-listing__price" style="margin:0">{c} · {p}</p></div></a>')
     a(f'</div><p class="p-note">Managing workspace for a team? Get everyone on one account, with your budgets and rules. <a href="#">Learn about team accounts</a></p></div></section>')
     # real estate leaders
     a('<section class="p-sec p-sec--wash"><div class="p-wrap p-center"><p class="ls-eyebrow">For real estate leaders</p><h2 class="ls-h2 p-sec__title" style="margin-inline:auto">Should you have a lease here, or something more flexible?</h2><p class="ls-body" style="color:var(--ls-text-secondary)">It comes down to three things:</p><div class="p-cards p-mt">')
@@ -364,17 +364,17 @@ def home_body(icon, LOGO):
 <p class="p-sec__lead p-ondark">It&rsquo;s built on the LiquidSpace Marketplace, so every booking and agreement makes the next decision smarter. Every decision starts from real portfolio and market data.</p>
 <button class="p-watch" type="button"><span>{icon("play", 14)}</span>Watch the overview</button>{platform_tabs(icon)}</div></section>''')
     # testimonials
-    a(f'<section class="p-sec"><div class="p-wrap"><div class="p-sechead"><div><p class="ls-eyebrow">From customers</p><h2 class="ls-h2 p-sec__title" style="margin-bottom:0">In their words.</h2></div>{carousel_btns(icon, "quotes")}</div><div class="p-car p-car--quotes" id="quotes">')
+    a(f'<section class="p-sec"><div class="p-wrap"><div class="p-sechead"><div><p class="ls-eyebrow">From customers</p><h2 class="ls-h2 p-sec__title" style="margin-bottom:0">In their words.</h2></div>{carousel_btns(icon, "quotes")}</div><div class="ls-carousel ls-carousel--3" id="quotes">')
     for q, who, org, logo in QUOTES:
-        mark = f'<span class="ls-avatar p-quote__logo">{logo}</span>'
-        a(f'<figure class="ls-card p-quote p-car__item"><blockquote>&ldquo;{e(q)}&rdquo;</blockquote><figcaption>{mark}<span><b>{e(who)}</b><span class="ls-meta p-block">{e(org)}</span></span></figcaption></figure>')
+        mark = f'<span class="ls-avatar ls-testimonial__mark">{logo}</span>'
+        a(f'<figure class="ls-card ls-testimonial ls-carousel__item"><blockquote>&ldquo;{e(q)}&rdquo;</blockquote><figcaption>{mark}<span><b>{e(who)}</b><span class="ls-meta p-block">{e(org)}</span></span></figcaption></figure>')
     a('</div></div></section>')
     # network
     colA = "".join(f'<div class="p-oplogo">{o}</div>' for o in OPERATORS_A)
     colB = "".join(f'<div class="p-oplogo">{o}</div>' for o in OPERATORS_B)
     a(f'''<section class="p-sec p-sec--tint p-network"><div class="p-wrap p-network__in"><div><p class="ls-eyebrow">Our network</p><h2 class="ls-h2 p-sec__title">From global brands to local favourites.</h2>
 <p class="ls-body" style="color:var(--ls-text-secondary)">Book space from 6,000 operators worldwide. Have space of your own? List it by the hour, day, month or longer.</p><a class="ls-btn ls-btn--primary" href="#">Become a host</a></div>
-<div class="p-opcols" aria-label="Operator logos"><div class="p-opcol"><div class="p-opcol__track">{colA}<span aria-hidden="true" class="p-marquee__dup">{colA}</span></div></div><div class="p-opcol p-opcol--rev"><div class="p-opcol__track">{colB}<span aria-hidden="true" class="p-marquee__dup">{colB}</span></div></div></div></div></section>''')
+<div class="p-opcols" aria-label="Operator logos"><div class="p-opcol"><div class="p-opcol__track">{colA}<span aria-hidden="true" class="ls-marquee__dup">{colA}</span></div></div><div class="p-opcol p-opcol--rev"><div class="p-opcol__track">{colB}<span aria-hidden="true" class="ls-marquee__dup">{colB}</span></div></div></div></div></section>''')
     # start where you are
     a('<section class="p-sec"><div class="p-wrap"><div class="ls-card p-start"><h2 class="ls-h2 p-center">Start where you are.</h2><div class="p-cards p-mt">')
     for ic, k, h, d, cta in [("users", "Individual", "Looking for a place to work right now?", "Book a desk, meeting room or office in minutes.", "Find space"),
@@ -383,9 +383,9 @@ def home_body(icon, LOGO):
         a(f'<div class="ls-card p-card"><p class="ls-eyebrow p-row" style="gap:6px">{icon(ic, 14)}{k}</p><h3 class="ls-h3">{e(h)}</h3><p class="ls-body p-card__p">{e(d)}</p><a class="ls-btn ls-btn--secondary" href="#" style="justify-content:space-between">{e(cta)} {icon("arrow", 16)}</a></div>')
     a(f'</div><p class="p-center" style="margin:24px 0 0"><a class="p-card__link" href="#">See plans and pricing {icon("arrow", 16)}</a></p></div></div></section>')
     # resources
-    a(f'<section class="p-sec p-sec--wash"><div class="p-wrap"><div class="p-sechead"><div><p class="ls-eyebrow">Resource center</p><h2 class="ls-h2 p-sec__title" style="margin-bottom:0">Research, data and a few good ideas.</h2></div><div class="p-row" style="gap:16px"><a class="p-card__link" href="#" style="margin:0">View all content {icon("arrow", 16)}</a>{carousel_btns(icon, "articles")}</div></div><div class="p-car p-car--articles" id="articles">')
+    a(f'<section class="p-sec p-sec--wash"><div class="p-wrap"><div class="p-sechead"><div><p class="ls-eyebrow">Resource center</p><h2 class="ls-h2 p-sec__title" style="margin-bottom:0">Research, data and a few good ideas.</h2></div><div class="p-row" style="gap:16px"><a class="p-card__link" href="#" style="margin:0">View all content {icon("arrow", 16)}</a>{carousel_btns(icon, "articles")}</div></div><div class="ls-carousel ls-carousel--3" id="articles">')
     for meta, t, d, cta, img in ARTICLES:
-        a(f'<a class="ls-card p-article p-car__item" href="#"><div class="p-article__img" style="background-image:url({img})"></div><div class="p-article__body"><span class="ls-meta">{meta}</span><h3 class="ls-h3">{e(t)}</h3><p class="ls-small" style="margin:0">{e(d)}</p><span class="p-card__link">{cta} {icon("arrow", 16)}</span></div></a>')
+        a(f'<a class="ls-card p-article ls-carousel__item" href="#"><div class="p-article__img" style="background-image:url({img})"></div><div class="p-article__body"><span class="ls-meta">{meta}</span><h3 class="ls-h3">{e(t)}</h3><p class="ls-small" style="margin:0">{e(d)}</p><span class="p-card__link">{cta} {icon("arrow", 16)}</span></div></a>')
     a('</div></div></section></main>')
     # footer
     a(f'<footer class="p-foot"><div class="p-wrap"><div class="p-foot__top"><a class="p-brand p-brand--dark" href="#">{LOGO}<span>LiquidSpace</span></a><div class="p-row"><a class="p-foot__in-icon" href="#" aria-label="LinkedIn">in</a><a class="ls-btn ls-btn--sm p-ghost-dark" href="#">Contact us</a></div></div><nav class="p-foot__cols" aria-label="Footer">')
@@ -408,7 +408,7 @@ def ws_detail(i, row, icon):
         k = "danger" if rem <= 3 else "warning" if rem <= 24 else "info"
         verb = "Lease event" if lease else "Agreement ends"
         a(f'<div class="ls-alert ls-alert--{k} p-mt">{icon("calendar")}<div><strong>{verb} in {rem} months.</strong> {"Monitor and plan." if rem > 6 else "Decide whether to renew, move or exit."}</div></div>')
-    a('<div class="p-detailgrid p-mt"><div class="ls-card"><h3 class="ls-h3">Market snapshot</h3><dl class="p-kv">')
+    a('<div class="p-detailgrid p-mt"><div class="ls-card"><h3 class="ls-h3">Market snapshot</h3><dl class="ls-kv">')
     occ = 0.32
     if od:
         kv = [("Annual spend", money(ann), True), ("Bookings in the last 12 months", f"{int(ann * 6.6):,}", True), ("Average cost per booking", "$151", True), ("Venues used", addr.split("· ")[-1], True)]
@@ -417,7 +417,7 @@ def ws_detail(i, row, icon):
         ecwd = (mon * 1000 * 12) / (seats * 250 * occ) if mon else 0
         kv = [("Monthly cost", money(mon), True), ("Annual cost", money(ann), True), ("Cost per occupied seat-day", f"${ecwd:,.0f} / day at {occ:.0%} attendance", False),
               ("Committed seats", f"{seats:,}", True), ("Contract type", t, True), ("End date", end, True), ("Renewal option", "Yes, 5 years at market" if lease else "Rolling" if end == "Month to month" else "By agreement", lease)]
-    tick = '<span class="p-verified" title="Verified">' + icon("check", 13) + '</span>'
+    tick = '<span class="ls-verified" title="Verified">' + icon("check", 13) + '</span>'
     for k_, v, ok in kv:
         a(f'<dt>{k_}</dt><dd>{e(v)}{tick if ok else ""}</dd>')
     a('</dl></div>')
@@ -427,13 +427,13 @@ def ws_detail(i, row, icon):
         a(f'''<div class="ls-card"><h3 class="ls-h3">Right-sizing analysis</h3><p class="ls-small">At {occ:.0%} attendance, about <b>{round(seats * occ * 0.95):,}</b> seats are used on a typical peak day.</p>
 <div class="ls-stat p-mt"><span class="ls-stat__label">Suggested footprint</span><span class="ls-stat__value" style="font-size:22px">{round(target * 0.94):,}–{target:,} seats</span><span class="ls-stat__detail">From {seats:,} today</span></div>
 <div class="ls-meter p-mt"><i style="width:{target / seats * 100:.0f}%"></i></div></div></div>''')
-        a(f'''<div class="ls-table-wrap p-mt"><div class="p-tablehead"><h3 class="ls-h3">Lease event scenarios</h3></div><table class="ls-table"><thead><tr><th>Scenario</th><th class="is-num">Seats</th><th class="is-num">Monthly</th><th class="is-num">Annual change</th><th></th></tr></thead><tbody>
+        a(f'''<div class="ls-table-wrap p-mt"><div class="ls-table-head"><h3 class="ls-h3">Lease event scenarios</h3></div><table class="ls-table"><thead><tr><th>Scenario</th><th class="is-num">Seats</th><th class="is-num">Monthly</th><th class="is-num">Annual change</th><th></th></tr></thead><tbody>
 <tr><td><strong>Renew as is</strong><span class="ls-meta p-block">Baseline</span></td><td class="is-num">{seats:,}</td><td class="is-num">{money(mon)}</td><td class="is-num">—</td><td><span class="ls-status">Baseline</span></td></tr>
 <tr><td><strong>Right-size</strong><span class="ls-meta p-block">Smaller lease plus on-demand overflow</span></td><td class="is-num">{target:,}</td><td class="is-num">{money(mon * 0.4)}</td><td class="is-num"><span class="ls-trend--down">−${save:.1f}M / yr</span></td><td><span class="ls-status ls-status--success">Recommended</span></td></tr>
 <tr><td><strong>Convert to flex hub</strong><span class="ls-meta p-block">No flex supply at this size in market</span></td><td class="is-num">—</td><td class="is-num">—</td><td class="is-num">—</td><td><span class="ls-status ls-status--word" style="color:var(--ls-text-muted)">Not available</span></td></tr></tbody></table></div>''')
-        a(f'''<div class="ls-card p-mt"><h3 class="ls-h3">Decision timeline</h3><ol class="p-timeline"><li class="is-now"><b>Today</b><span class="ls-meta">Dec 10, 2026</span></li><li><b>Notice deadline</b><span class="ls-meta">In {rem - 3} months</span></li><li><b>Term ends</b><span class="ls-meta">{e(end)} · in {rem} months</span></li></ol></div>''')
+        a(f'''<div class="ls-card p-mt"><h3 class="ls-h3">Decision timeline</h3><ol class="ls-timeline"><li class="is-now"><b>Today</b><span class="ls-meta">Dec 10, 2026</span></li><li><b>Notice deadline</b><span class="ls-meta">In {rem - 3} months</span></li><li><b>Term ends</b><span class="ls-meta">{e(end)} · in {rem} months</span></li></ol></div>''')
         a(f'''<div class="ls-card p-mt"><h3 class="ls-h3">Strategic brief</h3><p class="ls-body">{e(loc)} is Northwind's {"largest" if ann >= 3000 else "second-largest"} committed location, but attendance has held near {occ:.0%} for a year. Most of the week, more than half the floor is empty.</p>
-<blockquote class="p-pull">Right-sizing at the lease event keeps a home base for the teams who use it, and moves the rest of demand to on-demand space at a third of the cost.</blockquote>
+<blockquote class="ls-pullquote">Right-sizing at the lease event keeps a home base for the teams who use it, and moves the rest of demand to on-demand space at a third of the cost.</blockquote>
 <p class="ls-body">Start the conversation with the landlord before the notice deadline, and test on-demand capacity in the market now so the numbers are proven before you commit.</p></div>''')
         a(f'<div class="ls-card p-mt p-row p-between"><div><h3 class="ls-h3">Alternatives</h3><p class="ls-small" style="margin:2px 0 0">See flexible hubs and on-demand options near {e(loc)}.</p></div><a class="ls-btn ls-btn--secondary ls-btn--sm" href="#">Open Hub Locator {icon("arrow", 14)}</a></div>')
     else:
@@ -445,6 +445,6 @@ def ws_detail(i, row, icon):
 
 def ws_panel_market(icon):
     return (f'<div class="p-panelview" data-panel="market" hidden><div><h2>Market facts</h2><p class="ls-meta" style="margin:2px 0 0" data-market-name>Selected location</p></div>'
-            '<dl class="p-kv p-kv--tight"><dt>Average flex desk</dt><dd>$38 / day</dd><dt>Average private office</dt><dd>$842 / seat / month</dd><dt>Flex supply</dt><dd>212 venues</dd><dt>Vacancy (office)</dt><dd>18.4%</dd></dl>'
+            '<dl class="ls-kv ls-kv--tight"><dt>Average flex desk</dt><dd>$38 / day</dd><dt>Average private office</dt><dd>$842 / seat / month</dd><dt>Flex supply</dt><dd>212 venues</dd><dt>Vacancy (office)</dt><dd>18.4%</dd></dl>'
             f'<div><h3 class="ls-section-label">Exports</h3><div class="ls-menu" style="box-shadow:none;padding:4px"><button>{icon("file", 16)}<span style="flex:1">Market brief (PDF)</span>{icon("download", 15)}</button></div></div>'
             '<p class="ls-meta">Select a market from the strategy table to see its portfolio role and recommended action.</p></div>')

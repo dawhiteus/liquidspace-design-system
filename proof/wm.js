@@ -86,18 +86,4 @@
   });
   draw();
 
-  // Hover tooltips for the map, bars and other marks that carry data-tip
-  document.querySelectorAll('[data-tip]').forEach(function (mark) {
-    var chart = mark.closest('.ls-chart'), t = chart && chart.querySelector('.ls-chart__tip');
-    if (!t) return;
-    function on() {
-      var c = chart.getBoundingClientRect(), r = mark.getBoundingClientRect();
-      t.innerHTML = mark.getAttribute('data-tip');
-      t.style.left = (r.left + r.width / 2 - c.left) + 'px'; t.style.top = (r.top - c.top) + 'px';
-      t.classList.add('is-on');
-    }
-    function off() { t.classList.remove('is-on'); }
-    mark.addEventListener('mouseenter', on); mark.addEventListener('focus', on);
-    mark.addEventListener('mouseleave', off); mark.addEventListener('blur', off);
-  });
 })();

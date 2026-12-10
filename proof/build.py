@@ -75,6 +75,7 @@ def head(title, extra=""):
 <link rel="stylesheet" href="../tokens/liquidspace.css?v={ver("tokens/liquidspace.css")}">
 <link rel="stylesheet" href="../tokens/components.css?v={ver("tokens/components.css")}">
 <link rel="stylesheet" href="proof.css?v={ver("proof/proof.css")}">
+<script defer src="../tokens/components.js?v={ver("tokens/components.js")}"></script>
 {extra}</head>'''
 
 
@@ -161,7 +162,7 @@ def wm():
         a(f'<span class="ls-meta">{foot}</span></{tag}>')
     a('</div></section>')
     # team table
-    a(f'''<section class="ls-table-wrap"><div class="p-tablehead"><div><h2 class="ls-h3">Team adoption</h2><p class="ls-meta" style="margin:2px 0 0">Invitations accepted, by team</p></div>
+    a(f'''<section class="ls-table-wrap"><div class="ls-table-head"><div><h2 class="ls-h3">Team adoption</h2><p class="ls-meta" style="margin:2px 0 0">Invitations accepted, by team</p></div>
 <div class="p-row"><label class="p-searchsm">{icon("search", 14)}<input class="ls-input" placeholder="Filter teams" aria-label="Filter teams"></label><button class="ls-filter"><b>5</b> per page</button></div></div>
 <table class="ls-table"><thead><tr><th>Team</th><th class="is-num">Invited</th><th class="is-num">Joined</th><th style="width:38%">Adoption</th></tr></thead><tbody>''')
     for t, i, j in [("Northwind Labs (company-wide)", 840, 702), ("Engineering", 405, 358), ("Finance & Risk", 168, 124), ("Legal & Compliance", 51, 47), ("People & Culture", 116, 94)]:
@@ -172,7 +173,7 @@ def wm():
     a('''<section class="ls-card"><div class="ls-card__head p-wrapflex"><div><h2 class="ls-h3" id="trend-title">Adoption over time</h2><p class="ls-meta" style="margin:2px 0 0">Monthly, Dec 2025 to Nov 2026 · <span class="ls-trend--up" id="trend-delta">+1 pt latest month</span></p></div>
 <div class="ls-segmented" role="group" aria-label="Range"><button aria-pressed="true" data-range="12">12 months</button><button aria-pressed="false" data-range="6">6 months</button><button aria-pressed="false" data-range="3">3 months</button></div></div>
 <div class="ls-chart" id="trend"><svg id="trend-svg" viewBox="0 0 900 240" role="img" aria-labelledby="trend-title"></svg><div class="ls-chart__tip" id="trend-tip"></div></div>
-<div class="p-trendsum"><div><span class="ls-stat__label">Period average</span><b class="ls-num" id="sum-avg"></b></div><div><span class="ls-stat__label">Peak</span><b class="ls-num" id="sum-peak"></b></div><div><span class="ls-stat__label">Total growth</span><b class="ls-num" id="sum-growth"></b></div></div>
+<div class="ls-summary"><div><span class="ls-stat__label">Period average</span><b class="ls-num" id="sum-avg"></b></div><div><span class="ls-stat__label">Peak</span><b class="ls-num" id="sum-peak"></b></div><div><span class="ls-stat__label">Total growth</span><b class="ls-num" id="sum-growth"></b></div></div>
 <details class="p-tableview"><summary>Show as table</summary><div id="trend-table"></div></details></section>''')
     a(parts.wm_rest(icon))
     a('</div></div></div>')
@@ -296,7 +297,7 @@ def index():
                  ("Quiet status and figures", "A dot or coloured word instead of tinted pills; money and counts as bold figures (after review)"),
                  ("Heading roles", "Display for the home hero, marketing H1, page titles for apps (after review)")]:
         a(f'<tr><td><strong>{n}</strong></td><td>{w}</td></tr>')
-    a('</tbody></table></div><p class="ls-small" style="margin-top:16px">The complete pages also needed a map, donut, bar charts, a decision timeline, key and value lists, carousels and a tab panel on Deep Sea. They are built in <code>proof/proof.css</code> for now and are candidates for the guide.</p><p class="ls-small" style="margin-top:8px">Not proven here: Search &amp; Browse, which follows once v5 is final, as agreed.</p></section></main></body></html>')
+    a('</tbody></table></div><p class="ls-small" style="margin-top:16px">The complete pages also needed a map, donut, bar charts, a decision timeline, key and value lists, carousels and a tab panel on Deep Sea. They are now in <code>tokens/components.css</code> and the guide as v5.1, with their behaviour in <code>tokens/components.js</code>.</p><p class="ls-small" style="margin-top:8px">Not proven here: Search &amp; Browse, which follows once v5 is final, as agreed.</p></section></main></body></html>')
     return "\n".join(A)
 
 

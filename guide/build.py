@@ -36,6 +36,8 @@ def ink(bg):
 
 
 ICONS = {
+    "chevron": '<path d="m9 18 6-6-6-6"/>',
+    "chevron-left": '<path d="m15 18-6-6 6-6"/>',
     "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "info": '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
@@ -107,6 +109,7 @@ a(f'''<!DOCTYPE html>
 <link rel="stylesheet" href="../tokens/liquidspace.css?v={ver("tokens/liquidspace.css")}">
 <link rel="stylesheet" href="../tokens/components.css?v={ver("tokens/components.css")}">
 <link rel="stylesheet" href="guide.css?v={ver("guide/guide.css")}">
+<script defer src="../tokens/components.js?v={ver("tokens/components.js")}"></script>
 </head>
 <body class="ls">
 <div class="g">
@@ -392,8 +395,35 @@ a(f'''<div class="g-stage ls-compact"><div class="g-grid g-grid--2">
 <div class="ls-meter ls-meter--warning"><i style="width:69%"></i></div>
 <div class="ls-segbar"><i style="width:60%;background:var(--ls-chart-categorical-1)"></i><i style="width:18%;background:var(--ls-chart-categorical-2)"></i><i style="width:7%;background:var(--ls-chart-categorical-3)"></i><i style="width:15%;background:var(--ls-chart-categorical-4)"></i></div>
 <ul class="ls-legend"><li style="--_c:var(--ls-chart-categorical-1)">Leased <b>60%</b></li><li style="--_c:var(--ls-chart-categorical-2)">Dedicated <b>18%</b></li><li style="--_c:var(--ls-chart-categorical-3)">Managed <b>7%</b></li><li style="--_c:var(--ls-chart-categorical-4)">On demand <b>15%</b></li></ul></div>
-<ol class="ls-actions"><li><a href="#components"><span class="n">01</span><span>Right-size Sydney at its lease event</span><span class="ls-badge ls-badge--accent">$2.0–2.8M</span>{icon("chevron", 16) if "chevron" in ICONS else ""}</a></li><li><a href="#components"><span class="n">02</span><span>Expand platform access</span><span class="ls-badge ls-badge--accent">3,515 people</span></a></li><li><a href="#components"><span class="n">03</span><span>Plan the New York lease event</span><span class="ls-badge ls-badge--accent">20 months</span></a></li></ol>
+<ol class="ls-actions"><li><a href="#components"><span class="n">01</span><span>Right-size Sydney at its lease event</span><span class="ls-figure">$2.0–2.8M</span>{icon("chevron", 16) if "chevron" in ICONS else ""}</a></li><li><a href="#components"><span class="n">02</span><span>Expand platform access</span><span class="ls-figure">3,515 people</span></a></li><li><a href="#components"><span class="n">03</span><span>Plan the New York lease event</span><span class="ls-figure">20 months</span></a></li></ol>
 </div></div>''')
+
+a('<h3 class="g-sub">Records and details</h3><p class="g-note">New in v5.1, from the complete proof pages. Key and value list with verified marks, decision timeline, ranked list, person cell, link card and pull quote.</p>')
+a(f'''<div class="g-stage ls-compact"><div class="g-grid g-grid--2">
+<div class="ls-card"><h4 class="ls-h3">Market snapshot</h4><dl class="ls-kv"><dt>Monthly cost</dt><dd>$320.0K<span class="ls-verified" title="Verified">{icon("check", 13)}</span></dd><dt>Committed seats</dt><dd>380<span class="ls-verified" title="Verified">{icon("check", 13)}</span></dd><dt>Cost per occupied seat-day</dt><dd>$144 / day</dd><dt>End date</dt><dd>Aug 31, 2028</dd></dl></div>
+<div class="ls-card"><h4 class="ls-h3">Decision timeline</h4><ol class="ls-timeline"><li class="is-now"><b>Today</b><span class="ls-meta">Dec 10, 2026</span></li><li><b>Notice deadline</b><span class="ls-meta">In 17 months</span></li><li><b>Term ends</b><span class="ls-meta">In 20 months</span></li></ol>
+<blockquote class="ls-pullquote">Right-sizing keeps a home base for the teams who use it, and moves the rest to on-demand space.</blockquote></div>
+<div class="ls-card"><h4 class="ls-h3" style="margin-bottom:12px">Top markets</h4><ol class="ls-ranked"><li><span class="ls-ranked__n">1</span><div class="ls-ranked__body"><div class="g-row" style="justify-content:space-between"><strong class="ls-label">New York, NY</strong><span class="ls-figure">$96,420</span></div><span class="ls-meta">Northeast · 494 reservations</span><div class="ls-meter"><i style="width:100%"></i></div></div></li><li><span class="ls-ranked__n">2</span><div class="ls-ranked__body"><div class="g-row" style="justify-content:space-between"><strong class="ls-label">Austin, TX</strong><span class="ls-figure">$71,310</span></div><span class="ls-meta">South · 446 reservations</span><div class="ls-meter"><i style="width:74%"></i></div></div></li></ol></div>
+<div style="display:grid;gap:12px;align-content:start"><div class="ls-table-wrap"><table class="ls-table"><tbody><tr><td><span class="ls-person"><span class="ls-avatar">AM</span><strong>Alex Morgan</strong></span></td><td class="is-num">34 bookings</td></tr><tr><td><span class="ls-person"><span class="ls-avatar">PS</span><strong>Priya Sharma</strong></span></td><td class="is-num">31 bookings</td></tr></tbody></table><div class="ls-table-foot"><a href="#components">View all employees</a></div></div>
+<a class="ls-card ls-linkcard" href="#components"><span class="ls-icon-plain">{icon("chart")}</span><span><strong class="ls-label">Scenario Modeler</strong><span class="ls-small" style="display:block">Model future portfolio configurations.</span></span>{icon("chevron", 16) if "chevron" in ICONS else ""}</a></div>
+</div></div>''')
+
+a('<h3 class="g-sub">Website patterns</h3><p class="g-note">Comfortable density. Carousel with round arrow buttons, testimonial card, scrolling logo band and feature tabs on Deep Sea. Behaviour comes from <code>tokens/components.js</code>; the logo band stops for reduced motion.</p>')
+a('<div class="g-stage ls-comfortable"><div class="g-row" style="justify-content:space-between;margin-bottom:16px"><strong class="ls-label">Carousel</strong><div class="ls-carousel__nav">' +
+  f'<button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm" style="border-radius:50%" data-carousel="g-car" data-dir="-1" aria-label="Previous">{icon("chevron-left", 16) if "chevron-left" in ICONS else "&lsaquo;"}</button>' +
+  f'<button class="ls-btn ls-btn--secondary ls-btn--icon ls-btn--sm" style="border-radius:50%" data-carousel="g-car" data-dir="1" aria-label="Next">{icon("chevron", 16) if "chevron" in ICONS else "&rsaquo;"}</button></div></div><div class="ls-carousel ls-carousel--3" id="g-car">')
+for q, who, org, m in [("We decide from what people actually do, not from headcount.", "Director of workplace", "Fabrikam", "F"), ("Month-to-month terms mean our space grows with the team, not ahead of it.", "Chief executive", "Adatum", "A"),
+                       ("Teams in markets with no office can still get together when they need to.", "Real estate lead", "Northwind Labs", "N"), ("Budgeting for next year takes an afternoon.", "Workplace experience manager", "Contoso", "C")]:
+    a(f'<figure class="ls-card ls-testimonial ls-carousel__item"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption><span class="ls-avatar">{m}</span><span><b>{who}</b><span class="ls-meta" style="display:block">{org}</span></span></figcaption></figure>')
+a('</div><div class="ls-marquee" style="margin-top:28px" aria-label="Customer logos"><div class="ls-marquee__track">' + "".join(f'<span class="g-wordmark">{n}</span>' for n in ["Northwind", "Contoso", "Fabrikam", "Tailspin", "Litware", "Adatum", "Woodgrove", "Proseware"]) * 2 + '</div></div></div>')
+a('<div class="g-stage" style="background:var(--ls-surface-inverse);margin-top:16px"><div class="ls-feature-tabs"><div class="ls-feature-tabs__list" role="tablist" aria-label="Products">')
+FT = [("Plan your portfolio", "Workplace Strategist", "See where to focus, commit and flex."), ("Track every agreement", "License Administrator", "Stay ahead of every renewal."), ("Control access and spend", "Workplace Manager", "Budgets and booking rules by team.")]
+for i, (h, prod, d) in enumerate(FT):
+    a(f'<button role="tab" id="g-ft-{i}" aria-controls="g-ftp-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><b>{h}</b><span>{prod}</span></button>')
+a('</div>')
+for i, (h, prod, d) in enumerate(FT):
+    a(f'<div class="ls-feature-tabs__panel" role="tabpanel" id="g-ftp-{i}" aria-labelledby="g-ft-{i}"{"" if i == 0 else " hidden"}><div class="ls-feature-tabs__copy"><p>{d}</p><ul class="ls-ticks"><li>{icon("check", 16)}One record for every location</li><li>{icon("check", 16)}Costed options, fast</li></ul></div><div class="ls-card" style="color:var(--ls-text-body)"><p class="ls-eyebrow">{prod}</p><p class="ls-small" style="margin:6px 0 0">Product example goes here.</p></div></div>')
+a('</div></div>')
 
 a('<h3 class="g-sub">Modal</h3><p class="g-note">Widths 480, 640 and 960. Deep Sea scrim. Becomes a bottom sheet under 600px. Footer right-aligned, main action last.</p>')
 a(f'''<div class="g-stage g-stage--wash" style="background:rgba(0,41,58,.55);display:grid;place-items:center;padding:32px 16px"><div class="ls-modal ls-modal--sm" role="dialog" aria-label="Remove member">
@@ -458,6 +488,38 @@ a('<h3 class="g-sub">Sequential and diverging</h3><p class="g-note">One hue, lig
 a('<div class="g-ramp" style="grid-template-columns:repeat(6,minmax(0,1fr))">' + "".join(f'<div style="background:{h};color:{ink(h)}"><span>{h}</span></div>' for h in P["chart"]["sequential"]) + '</div>')
 dv = P["chart"]["diverging"]
 a(f'<div class="g-ramp" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px">' + "".join(f'<div style="background:{h};color:{ink(h)}">{n}<span>{h}</span></div>' for n, h in [("Below", dv["negative"]), ("Midpoint", dv["midpoint"]), ("Above", dv["positive"])]) + '</div>')
+a('<h3 class="g-sub">Chart types</h3><p class="g-note">New in v5.1. Thin marks with 4px rounded ends, hover values from <code>data-tip</code>, the peak labelled rather than recoloured, and a legend or direct labels. Summary figures sit under a trend; deltas under columns.</p>')
+week = [("Mon", 68, "−3.1%", "down"), ("Tue", 89, "+15.7%", "up"), ("Wed", 80, "+4.2%", "up"), ("Thu", 84, "+11.4%", "up"), ("Fri", 52, "−8.9%", "down")]
+col = ['<div class="ls-chart"><svg viewBox="0 0 420 200" role="img" aria-label="Bookings by weekday"><g class="grid">' + "".join(f'<line x1="32" x2="412" y1="{170 - v * 1.5}" y2="{170 - v * 1.5}"/>' for v in (0, 50, 100)) + '</g><g class="axis">' + "".join(f'<text x="26" y="{174 - v * 1.5}" text-anchor="end">{v}</text>' for v in (0, 50, 100)) + '</g>']
+for i, (d, v, c, dr) in enumerate(week):
+    cx = 70 + i * 74
+    col.append(f'<path class="ls-mark" tabindex="0" d="M{cx - 14},170 V{170 - v * 1.5 + 4} q0,-4 4,-4 h20 q4,0 4,4 V170 Z" fill="var(--ls-chart-categorical-1)" data-tip="&lt;b&gt;{v} bookings&lt;/b&gt;{d}"></path><text class="ls-chart__label" x="{cx}" y="190" text-anchor="middle">{d}</text>')
+    if v == 89:
+        col.append(f'<text class="ls-chart__label" x="{cx}" y="{170 - v * 1.5 - 8}" text-anchor="middle" style="font-weight:600;fill:var(--ls-text-heading)">Peak {v}</text>')
+col.append('</svg><div class="ls-chart__tip"></div></div><div class="ls-deltas">' + "".join(f'<span><b>{d}</b><span class="ls-trend--{dr}">{c}</span></span>' for d, v, c, dr in week) + '</div>')
+groups = [("Individual work", 58), ("Small group (2–4)", 27), ("Team meeting (5–10)", 14), ("Large event (11+)", 1)]
+import math
+C = 2 * math.pi * 48
+off = 0
+ring = []
+for i, (n, pc) in enumerate(groups):
+    ln = C * pc / 100
+    ring.append(f'<circle cx="60" cy="60" r="48" fill="none" stroke="var(--ls-chart-categorical-{i + 1})" stroke-width="16" stroke-dasharray="{max(ln - 2, 1):.2f} {C:.2f}" stroke-dashoffset="{-off:.2f}" transform="rotate(-90 60 60)"><title>{n}: {pc}%</title></circle>')
+    off += ln
+donut = ('<div class="ls-donut"><svg class="ls-donut__ring" viewBox="0 0 120 120" role="img" aria-label="Reservations by group size">' + "".join(ring) +
+         '<text x="60" y="58" text-anchor="middle" class="ls-donut__value">58%</text><text x="60" y="74" text-anchor="middle" class="ls-donut__label">individual</text></svg><ul class="ls-donut__legend">' +
+         "".join(f'<li><span class="ls-swatch" style="background:var(--ls-chart-categorical-{i + 1})"></span><span>{n}</span><b class="ls-num">{pc}%</b></li>' for i, (n, pc) in enumerate(groups)) + '</ul></div>')
+bars = '<div class="ls-barlist">' + "".join(f'<div><div class="g-row" style="justify-content:space-between"><span class="ls-label" style="font-weight:500">{n}</span><span class="ls-meta ls-num">{b} · <b style="color:var(--ls-text-heading)">{pc}%</b></span></div><div class="ls-meter"><i style="width:{pc / 38 * 100:.0f}%"></i></div></div>' for n, b, pc in [("Meeting room", 407, 38), ("Private office", 300, 28), ("Hot desk", 193, 18)]) + '</div>'
+brk = ('<div class="ls-segbar" style="height:10px"><i style="width:94.3%;background:var(--ls-status-success-dot)"></i><i style="width:1.6%;background:var(--ls-ocean-500)"></i><i style="width:2.8%;background:var(--ls-neutral-400)"></i><i style="width:1.3%;background:var(--ls-status-danger-dot)"></i></div><ul class="ls-breakdown">' +
+       "".join(f'<li><span class="ls-status {k}">{l}</span><span class="ls-num">{c}</span><span class="ls-num ls-meta">{p}</span><span class="ls-trend--{d} ls-num">{dl}</span></li>' for l, k, c, p, d, dl in [("Completed", "ls-status--success", 349, "94.3%", "up", "+1.8%"), ("Active", "ls-status--info", 6, "1.6%", "up", "+12%"), ("Cancelled", "ls-status--danger", 5, "1.3%", "down", "−8%")]) + '</ul>')
+summ = '<div class="ls-summary" style="margin-top:0;border-top:0;padding-top:0"><div><span class="ls-stat__label">Period average</span><b class="ls-num">76.4%</b></div><div><span class="ls-stat__label">Peak</span><b class="ls-num">84.0%</b></div><div><span class="ls-stat__label">Total growth</span><b class="ls-num ls-trend--up">+20.0 pts</b></div></div>'
+a('<div class="g-grid g-grid--2 ls-compact">' +
+  f'<div class="ls-card"><h4 class="ls-h3">Columns with deltas</h4>{"".join(col)}</div>' +
+  f'<div class="ls-card"><h4 class="ls-h3" style="margin-bottom:12px">Donut with legend</h4>{donut}<p class="ls-meta" style="margin:12px 0 0">Four parts at most; otherwise use a bar list.</p></div>' +
+  f'<div class="ls-card"><h4 class="ls-h3" style="margin-bottom:12px">Bar list</h4>{bars}</div>' +
+  f'<div class="ls-card"><h4 class="ls-h3" style="margin-bottom:12px">Status breakdown</h4>{brk}<p class="ls-meta" style="margin:12px 0 0">States, so status colours are right here. Every row has its word.</p></div>' +
+  f'<div class="ls-card" style="grid-column:1/-1"><h4 class="ls-h3" style="margin-bottom:12px">Summary figures</h4>{summ}<p class="ls-meta" style="margin:12px 0 0">Under a trend chart. The map pattern (bubbles in the sequential ramp, others dim on hover, a table view) is on the <a href="../proof/workplace-manager.html">Workplace Manager proof</a>.</p></div>' +
+  '</div>')
 a('<div class="g-dd" style="margin-top:24px"><div><h4>Do</h4><ul><li>Assign colours in order: series 1 is always Ocean.</li><li>Keep a colour with its item when filters change.</li><li>Label lines and bars directly; add a legend for two or more series.</li><li>Offer a table view for every chart.</li></ul></div><div class="dont"><h4>Don&rsquo;t</h4><ul><li>Use green, amber or red for a series.</li><li>Use two y-axes on one chart.</li><li>Add a 7th colour; group the rest as &ldquo;Other&rdquo;.</li><li>Colour value labels; they stay in text colours.</li></ul></div></div>')
 a('</section>')
 
