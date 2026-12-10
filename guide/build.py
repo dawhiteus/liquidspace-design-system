@@ -117,6 +117,7 @@ for i, (sid, label, ic) in enumerate(NAV):
     cur = ' aria-current="page"' if i == 0 else ""
     a(f'    <a href="#{sid}"{cur}>{icon(ic)}{e(label)}</a>')
 a('''    <div class="ls-sidenav__group">Also</div>
+    <a href="../proof/">''' + icon("dashboard") + '''Proof screens (step 4)</a>
     <a href="../audit/">''' + icon("search") + '''Audit (step 1)</a>
     <a href="../tokens/tokens.json">''' + icon("code") + '''tokens.json</a>
   </div>
@@ -355,6 +356,17 @@ a(f'''<div class="g-grid g-grid--3">
 <div class="g-stage"><div class="ls-empty" style="padding:16px"><span class="ls-icon-tile">{icon("search")}</span><strong class="ls-label">No spaces match</strong><span class="ls-small">Try a wider area or fewer filters.</span><button class="ls-btn ls-btn--secondary ls-btn--sm">Clear filters</button></div></div>
 </div>''')
 
+a('<h3 class="g-sub">Data in cards</h3><p class="g-note">Added after the proof screens: meter, segmented bar with legend, filter control, section label and action list.</p>')
+a(f'''<div class="g-stage ls-compact"><div class="g-grid g-grid--2">
+<div style="display:grid;gap:14px"><p class="ls-section-label" style="margin:0">Section label</p>
+<div class="g-row"><button class="ls-filter">Region: <b>US</b></button><button class="ls-filter">Period: <b>Last 12 months</b></button></div>
+<div><div class="g-row" style="justify-content:space-between;font:400 13px var(--ls-font);color:var(--ls-text-secondary)"><span>Adoption rate</span><b style="color:var(--ls-text-heading)">84%</b></div><div class="ls-meter" style="margin-top:6px"><i style="width:84%"></i></div></div>
+<div class="ls-meter ls-meter--warning"><i style="width:69%"></i></div>
+<div class="ls-segbar"><i style="width:60%;background:var(--ls-chart-categorical-1)"></i><i style="width:18%;background:var(--ls-chart-categorical-2)"></i><i style="width:7%;background:var(--ls-chart-categorical-3)"></i><i style="width:15%;background:var(--ls-chart-categorical-4)"></i></div>
+<ul class="ls-legend"><li style="--_c:var(--ls-chart-categorical-1)">Leased <b>60%</b></li><li style="--_c:var(--ls-chart-categorical-2)">Dedicated <b>18%</b></li><li style="--_c:var(--ls-chart-categorical-3)">Managed <b>7%</b></li><li style="--_c:var(--ls-chart-categorical-4)">On demand <b>15%</b></li></ul></div>
+<ol class="ls-actions"><li><a href="#components"><span class="n">01</span><span>Right-size Sydney at its lease event</span><span class="ls-badge ls-badge--accent">$2.0–2.8M</span>{icon("chevron", 16) if "chevron" in ICONS else ""}</a></li><li><a href="#components"><span class="n">02</span><span>Expand platform access</span><span class="ls-badge ls-badge--accent">3,515 people</span></a></li><li><a href="#components"><span class="n">03</span><span>Plan the New York lease event</span><span class="ls-badge ls-badge--accent">20 months</span></a></li></ol>
+</div></div>''')
+
 a('<h3 class="g-sub">Modal</h3><p class="g-note">Widths 480, 640 and 960. Deep Sea scrim. Becomes a bottom sheet under 600px. Footer right-aligned, main action last.</p>')
 a(f'''<div class="g-stage g-stage--wash" style="background:rgba(0,41,58,.55);display:grid;place-items:center;padding:32px 16px"><div class="ls-modal ls-modal--sm" role="dialog" aria-label="Remove member">
 <div class="ls-modal__head"><h3 class="ls-h3">Remove Jordan Lee?</h3><button class="ls-btn ls-btn--ghost ls-btn--icon ls-btn--sm" aria-label="Close">{icon("x")}</button></div>
@@ -463,7 +475,7 @@ a('</tbody></table></div><h3 class="g-sub">Migrating from the website</h3><div c
 for old, new in T["migration"]["website"].items():
     a(f'<tr><td><code>{e(old)}</code></td><td>{e(new)}</td></tr>')
 a('</tbody></table></div>')
-a('<h3 class="g-sub">What comes next</h3><ol class="g-note" style="padding-left:20px;line-height:1.8"><li>Review of this draft.</li><li>Step 4: restyle one screen per context to prove v5.</li><li>Step 5: migrate each app, then Search &amp; Browse: a proposed new experience linked from the sales demo, and a restyle of the 13 current pages.</li></ol>')
+a('<h3 class="g-sub">What comes next</h3><ol class="g-note" style="padding-left:20px;line-height:1.8"><li>Review of this draft.</li><li>Step 4: one screen per context restyled with v5, at <a href="../proof/">/proof/</a>.</li><li>Step 5: migrate each app, then Search &amp; Browse: a proposed new experience linked from the sales demo, and a restyle of the 13 current pages.</li></ol>')
 a('</section>')
 
 a(f'<footer class="g-foot">LiquidSpace Design System v{M["version"]} · {e(M["status"])} · Generated from tokens/tokens.json by guide/build.py. Example names and figures are illustrative.</footer>')

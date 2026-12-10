@@ -13,3 +13,4 @@ Rebuild after editing tokens or the guide:
 ```bash
 python3 tokens/build.py && python3 guide/build.py
 ```
+- **Proof screens (step 4):** `proof/`, at /proof/. The home page, Workplace Manager dashboard and Strategist portfolio restyled with v5, with before and after. Rebuild with `python3 proof/build.py`.
