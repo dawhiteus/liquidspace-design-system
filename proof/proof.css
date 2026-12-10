@@ -160,3 +160,7 @@ button.p-perf:hover { border-color: var(--ls-border-control); }
   .p-tablehead .p-row { width: 100%; }
   .p-indexhead { padding-left: 20px; padding-right: 20px; }
 }
+.p-trend { display: inline-flex; align-items: center; gap: 2px; font: 600 12px/1 var(--ls-font); }
+.p-trend svg { width: 13px; height: 13px; }
+@media (min-width: 1024px) { .p-score { grid-template-columns: 40px 180px minmax(0, 1fr) 84px; } }
+.ls-stat + .ls-segbar { margin-top: 14px; }

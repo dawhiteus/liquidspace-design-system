@@ -126,7 +126,7 @@ def home():
 <main>
 <section class="p-hero">
   <div class="p-wrap p-hero__in">
-    <h1 class="ls-h1 p-hero__title">Find flexible workspace. <br>Run your entire portfolio.</h1>
+    <h1 class="ls-display p-hero__title">Find flexible workspace. <br>Run your entire portfolio.</h1>
     <p class="p-hero__lead">The marketplace for flexible office space, and the platform for companies to plan, source and manage workspace in every market.</p>
     <form class="p-search" role="search" onsubmit="return false">
       <label class="p-search__field">{icon("search", 20)}<span class="p-sr">Location</span><input placeholder="City, neighbourhood or address" aria-label="Location"></label>
@@ -198,7 +198,7 @@ def wm():
         sel = ' is-selected' if key == "adoption" else ""
         tag = "button" if key else "div"
         attrs = f' type="button" data-metric="{key}" aria-pressed="{"true" if key == "adoption" else "false"}"' if key else ""
-        a(f'<{tag} class="ls-card p-perf{sel}"{attrs}><div class="p-perf__top"><span class="ls-stat__label">{lab}</span><span class="ls-badge ls-badge--success">{icon("up", 11)}{d}</span></div>'
+        a(f'<{tag} class="ls-card p-perf{sel}"{attrs}><div class="p-perf__top"><span class="ls-stat__label">{lab}</span><span class="ls-trend--up p-trend">{icon("up", 13)}{d}</span></div>'
           f'<div class="p-perf__val"><span class="ls-stat__value">{val}</span><span class="ls-small">{unit}</span></div>')
         if pct is not None:
             a(f'<div class="p-perf__m"><span>{mlab}</span><b>{pct}%</b></div><div class="ls-meter"><i style="width:{pct}%"></i></div>')
@@ -243,18 +243,18 @@ def ws():
         bar = "".join(f'<i style="width:{v / total * 100:.2f}%;background:{CAT[i]}"></i>' for i, (_, v) in enumerate(parts))
         return f'<div class="ls-segbar" role="img" aria-label="{e(label)}">{bar}</div>'
 
-    a(f'<div class="ls-card"><span class="ls-icon-tile">{icon("users")}</span><div class="ls-stat p-mt"><span class="ls-stat__label">Headcount</span><span class="ls-stat__value">3,800</span><span class="ls-stat__detail">2.3 people per seat</span></div></div>')
-    a(f'<div class="ls-card"><span class="ls-icon-tile">{icon("building")}</span><div class="ls-stat p-mt"><span class="ls-stat__label">Portfolio capacity</span><span class="ls-stat__value">1,678 seats</span></div>{seg(cap, 1678, "Capacity by type")}</div>')
-    a(f'<div class="ls-card"><span class="ls-icon-tile">{icon("dollar")}</span><div class="ls-stat p-mt"><span class="ls-stat__label">Annual spend</span><span class="ls-stat__value">$11.0M</span></div>{seg(spend, 100, "Spend by type")}</div>')
-    a(f'<div class="ls-card"><span class="ls-icon-tile">{icon("trend")}</span><div class="ls-stat p-mt"><span class="ls-stat__label">Cost per occupied seat-day</span><span class="ls-stat__value">$111</span><span class="ls-stat__detail">Leased · flex agreements <b class="ls-num" style="color:var(--ls-text-heading)">$38</b></span></div></div>')
+    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Headcount</span><span class="ls-stat__value">3,800</span><span class="ls-stat__detail">2.3 people per seat</span></div></div>')
+    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Portfolio capacity</span><span class="ls-stat__value">1,678 seats</span></div>{seg(cap, 1678, "Capacity by type")}</div>')
+    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Annual spend</span><span class="ls-stat__value">$11.0M</span></div>{seg(spend, 100, "Spend by type")}</div>')
+    a(f'<div class="ls-card"><div class="ls-stat"><span class="ls-stat__label">Cost per occupied seat-day</span><span class="ls-stat__value">$111</span><span class="ls-stat__detail">Leased · flex agreements <b class="ls-num" style="color:var(--ls-text-heading)">$38</b></span></div></div>')
     a('</div><div class="ls-card p-legendcard"><span class="ls-meta">Capacity and spend by type</span><ul class="ls-legend">')
     for i, (n, v) in enumerate(cap):
         a(f'<li style="--_c:{CAT[i]}">{n} <b>{v:,} seats · {spend[i][1]}%</b></li>')
     a('</ul></div></section>')
     # insights
-    a('<section class="ls-card"><div class="ls-card__head"><h2 class="ls-h3">Portfolio insights</h2><span class="ls-badge ls-badge--warning ls-badge--dot">Health 60 / 100 · Room to optimise</span></div><div class="p-scores">')
+    a('<section class="ls-card"><div class="ls-card__head"><h2 class="ls-h3">Portfolio insights</h2><span class="ls-status ls-status--warning">Health 60 / 100 · Room to optimise</span></div><div class="p-scores">')
     for code, n, v, s, w in [("PAI", "Portfolio agility", 36, "danger", "Low"), ("PEI", "Portfolio economics", 69, "warning", "Fair"), ("WFI", "Workforce fit", 79, "success", "Good")]:
-        a(f'<div class="p-score"><span class="p-score__code">{code}</span><span class="p-score__name">{n}</span><div class="ls-meter ls-meter--{s}"><i style="width:{v}%"></i></div><span class="p-score__v"><b class="ls-num">{v}</b> <span class="ls-badge ls-badge--{s}">{w}</span></span></div>')
+        a(f'<div class="p-score"><span class="p-score__code">{code}</span><span class="p-score__name">{n}</span><div class="ls-meter ls-meter--{s}"><i style="width:{v}%"></i></div><span class="p-score__v"><b class="ls-num">{v}</b> <span class="ls-status ls-status--word ls-status--{s}">{w}</span></span></div>')
     a('</div><div class="p-insfoot"><span class="ls-meta">97% of spend verified</span><button class="ls-btn ls-btn--secondary ls-btn--sm">Manage data</button></div></section>')
     # strategy context
     a('<section><div class="p-row p-between"><h2 class="ls-section-label" style="margin:0">Strategy context</h2><div class="ls-segmented" role="group" aria-label="Lens"><button aria-pressed="true">Strategist</button><button aria-pressed="false">CFO</button><button aria-pressed="false">CHRO</button></div></div><div class="p-grid4 p-mt">')
@@ -267,7 +267,7 @@ def ws():
     for i, (t, v) in enumerate([("Right-size Sydney at its lease event in 17 months", "$2.0–2.8M over 3 years"), ("Evaluate flex conversion for Sydney at lease event", "Removes $1.5M / yr committed"),
                                 ("Expand platform access: 8% of workforce invited", "3,515 more people reachable"), ("Close the 2.9× cost gap between leased and flex", "$2.0–2.8M a year"),
                                 ("Begin planning for the New York lease event in 20 months", "$2.0–2.8M over 3 years")], 1):
-        a(f'<li><a href="#"><span class="n">{i:02d}</span><span>{t}</span><span class="ls-badge ls-badge--accent">{v}</span>{icon("right")}</a></li>')
+        a(f'<li><a href="#"><span class="n">{i:02d}</span><span>{t}</span><span class="ls-figure">{v}</span>{icon("right")}</a></li>')
     a('</ol></section></div></div>')
     # right panel
     a(f'''<aside class="ls-panel p-panel" aria-label="Analysis panel"><div><h2>Analysis panel</h2><p class="ls-meta" style="margin:2px 0 0">Insights and exports for this view</p></div>
@@ -290,7 +290,7 @@ def ws():
 # =====================================================================
 SCREENS = [
     ("home.html", "Website home page", "Comfortable density · website hero", "../audit/img/web-home.jpg", "New home page (Self-Serve prototype)", [
-        "Same layout and copy; the hero headline drops the very tight letter-spacing for v5's −0.025em, so it reads cleanly at 72px.",
+        "Same layout and copy; the hero headline uses the Display role (72px, home page only) with slightly looser letter-spacing, so it reads cleanly.",
         "Find space is the Ocean search action; Get demo stays the Deep Sea main button.",
         "Navigation uses ghost buttons with 6px corners; the round icon buttons stay.",
         "Logo band on Sky, product cards raised with Sky icon tiles, Deep Sea closing call to action and footer.",
@@ -300,7 +300,7 @@ SCREENS = [
         "DM Sans replaces Inter; text drops from 13px Tailwind greys to v5 blue-greys, all passing AA.",
         "Active sidebar item is Sky with Deep Sea text, not a solid blue bar, so the page title leads.",
         "Product pillars keep their place, but all tiles are Deep Sea: no teal or blue product colours.",
-        "The selected performance card uses the one selection rule and now drives the trend chart.",
+        "The selected performance card uses the one selection rule and drives the trend chart; trend figures are coloured text, not green pills.",
         "Header filters use the new filter control; the trend chart gets hover values and a table view.",
         "The floating “Ask about this data” button is removed with the AI assistant.",
     ]),
@@ -308,8 +308,8 @@ SCREENS = [
         "Text moves from 10.5px to the compact scale, with nothing under 12px; monospace figures become DM Sans equal-width figures.",
         "Context bar header: breadcrumb, company filter and data note in one 56px row.",
         "Capacity and spend bars use the six chart colours in order, with a shared legend; purple and teal are gone.",
-        "Scores keep red, amber and green because they are states, now with a word (Low, Fair, Good).",
-        "Opportunity values change from green status badges to Arctic accent badges: money is not a status.",
+        "Scores keep red, amber and green because they are states, now as a coloured word (Low, Fair, Good) with no pill.",
+        "Opportunity values are plain bold figures, not green badges: money is not a status. Icon tiles are dropped from the compact cards.",
     ]),
 ]
 
@@ -325,7 +325,7 @@ def index():
 <div class="p-pair__grid"><figure><figcaption><span class="ls-badge">Before</span> {e(src)}</figcaption><img src="{before}" alt="Before: {e(title)}" loading="lazy"></figure>
 <figure><figcaption><span class="ls-badge ls-badge--info">After</span> v5</figcaption><a href="{href}"><img src="img/after-{href[:-5]}.jpg" alt="After: {e(title)} in v5" loading="lazy"></a></figure></div>
 <h3 class="ls-label" style="margin:16px 0 6px">What changed</h3><ul class="p-notes">''' + "".join(f"<li>{e(n)}</li>" for n in notes) + '</ul></section>')
-    a('''<section class="p-pair"><h2 class="ls-h2">What the proof taught v5</h2><p class="ls-body" style="color:var(--ls-text-secondary);max-width:760px">Real screens needed eight things the guide did not have. They are now in <code>tokens/components.css</code> and the guide.</p><div class="ls-table-wrap" style="margin-top:16px"><table class="ls-table"><thead><tr><th>Added</th><th>Why</th></tr></thead><tbody>''')
+    a('''<section class="p-pair"><h2 class="ls-h2">What the proof taught v5</h2><p class="ls-body" style="color:var(--ls-text-secondary);max-width:760px">Real screens, and the first review, needed nine things the guide did not have. They are now in <code>tokens/components.css</code> and the guide.</p><div class="ls-table-wrap" style="margin-top:16px"><table class="ls-table"><thead><tr><th>Added</th><th>Why</th></tr></thead><tbody>''')
     for n, w in [("Meter", "Adoption rates, scores and data confidence: one value against a whole"),
                  ("Segmented bar and legend", "Capacity and spend by type, in chart colours with 2px gaps"),
                  ("Filter control", "Label and value in one compact control for header filters"),
@@ -333,7 +333,8 @@ def index():
                  ("Action list", "Numbered, clickable recommendations"),
                  ("Side panel", "Strategist's right-hand analysis column"),
                  ("Chart frame and tooltip", "Hover values on trend charts, with a table view"),
-                 ("Accent badge for money", "Opportunity values are not a status, so they are not green")]:
+                 ("Quiet status and figures", "A dot or coloured word instead of tinted pills; money and counts as bold figures (after review)"),
+                 ("Heading roles", "Display for the home hero, marketing H1, page titles for apps (after review)")]:
         a(f'<tr><td><strong>{n}</strong></td><td>{w}</td></tr>')
     a('</tbody></table></div><p class="ls-small" style="margin-top:16px">Not proven here: Search &amp; Browse, which follows once v5 is final, as agreed.</p></section></main></body></html>')
     return "\n".join(A)

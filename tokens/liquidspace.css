@@ -1,4 +1,4 @@
-/* LiquidSpace Design System v5.0.0 (Draft for review, 2026-12-10).
+/* LiquidSpace Design System v5.0.1 (Draft for review, 2026-12-10).
    Generated from tokens/tokens.json by tokens/build.py. Do not edit by hand. */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
@@ -149,6 +149,16 @@
   --ls-layout-modal-md: 640px;
   --ls-layout-modal-lg: 960px;
 
+  /* Context roles: headings and figures that differ by where the page sits (see guide: Core and context). */
+  --ls-type-display: 700 clamp(48px, 2.5vw + 28px, 72px)/1.04 var(--ls-font);
+  --ls-type-marketing-h1: 700 clamp(36px, 1.6vw + 24px, 56px)/1.08 var(--ls-font);
+  --ls-type-page-title: 700 32px/1.15 var(--ls-font);
+  --ls-type-app-title: 700 26px/1.2 var(--ls-font);
+  --ls-type-stat-marketing: 700 40px/1 var(--ls-font);
+  --ls-tracking-display: -0.03em;
+  --ls-tracking-heading: -0.02em;
+  --ls-card-pad-marketing: 32px;
+
   /* Density: comfortable by default; add .ls-compact (or data-density="compact") on an app shell. */
   --ls-control-h: 48px;
   --ls-control-h-sm: 40px;
@@ -164,10 +174,10 @@
   --ls-type-eyebrow: 600 12px/1.6 var(--ls-font);
   --ls-type-table: 400 15px/1.45 var(--ls-font);
   --ls-type-th: 600 12px/1.4 var(--ls-font);
-  --ls-type-h1: 700 clamp(40px, 1.43vw + 35.5px, 72px)/1.05 var(--ls-font);
+  --ls-type-h1: 700 clamp(36px, 1.6vw + 24px, 56px)/1.08 var(--ls-font);
   --ls-type-h2: 700 clamp(32px, 1.55vw + 26px, 48px)/1.08 var(--ls-font);
   --ls-type-h3: 700 24px/1.2 var(--ls-font);
-  --ls-type-title: 700 clamp(32px, 1.55vw + 26px, 48px)/1.08 var(--ls-font);
+  --ls-type-title: 700 32px/1.15 var(--ls-font);
   --ls-type-stat: 700 32px/1.1 var(--ls-font);
 }
 
@@ -208,10 +218,10 @@
   --ls-type-eyebrow: 600 12px/1.6 var(--ls-font);
   --ls-type-table: 400 15px/1.45 var(--ls-font);
   --ls-type-th: 600 12px/1.4 var(--ls-font);
-  --ls-type-h1: 700 clamp(40px, 1.43vw + 35.5px, 72px)/1.05 var(--ls-font);
+  --ls-type-h1: 700 clamp(36px, 1.6vw + 24px, 56px)/1.08 var(--ls-font);
   --ls-type-h2: 700 clamp(32px, 1.55vw + 26px, 48px)/1.08 var(--ls-font);
   --ls-type-h3: 700 24px/1.2 var(--ls-font);
-  --ls-type-title: 700 clamp(32px, 1.55vw + 26px, 48px)/1.08 var(--ls-font);
+  --ls-type-title: 700 32px/1.15 var(--ls-font);
   --ls-type-stat: 700 32px/1.1 var(--ls-font);
 }
 

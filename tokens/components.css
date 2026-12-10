@@ -266,3 +266,32 @@ textarea.ls-input { height: auto; min-height: 96px; padding: 12px 14px; resize: 
 .ls-chart__tip { position: absolute; pointer-events: none; background: var(--ls-surface-card); border: 1px solid var(--ls-border-line); border-radius: var(--ls-radius-md); box-shadow: var(--ls-shadow-float); padding: 8px 10px; font: 400 12px/1.4 var(--ls-font); color: var(--ls-text-secondary); white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity var(--ls-motion-color); }
 .ls-chart__tip b { display: block; color: var(--ls-text-heading); font-size: 14px; font-variant-numeric: tabular-nums; }
 .ls-chart__tip.is-on { opacity: 1; }
+
+/* ---------- v5.0.1: context headings and quiet status (David, Dec 10) ---------- */
+/* Headings by role, not by tag. Each page still has one h1. */
+.ls-display { font: var(--ls-type-display); letter-spacing: var(--ls-tracking-display); color: var(--ls-text-heading); margin: 0; text-wrap: balance; }
+.ls-h1-marketing { font: var(--ls-type-marketing-h1); letter-spacing: var(--ls-tracking-heading); color: var(--ls-text-heading); margin: 0; text-wrap: balance; }
+.ls-page-title { font: var(--ls-type-page-title); letter-spacing: var(--ls-tracking-heading); color: var(--ls-text-heading); margin: 0; }
+.ls-app-title { font: var(--ls-type-app-title); letter-spacing: var(--ls-tracking-heading); color: var(--ls-text-heading); margin: 0; }
+.ls-stat__value--marketing { font: var(--ls-type-stat-marketing); }
+
+/* Quiet status: the default. A dot and a word, no fill. */
+.ls-status { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1.2 var(--ls-font); color: var(--ls-text-body); white-space: nowrap; }
+.ls-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--_dot, var(--ls-status-neutral-dot)); flex: none; }
+.ls-status--success { --_dot: var(--ls-status-success-dot); }
+.ls-status--warning { --_dot: var(--ls-status-warning-dot); }
+.ls-status--danger { --_dot: var(--ls-status-danger-dot); }
+.ls-status--info { --_dot: var(--ls-status-info-dot); }
+/* Word only, in the status text colour (next to a number) */
+.ls-status--word::before { display: none; }
+.ls-status--word.ls-status--success { color: var(--ls-status-success-text); }
+.ls-status--word.ls-status--warning { color: var(--ls-status-warning-text); }
+.ls-status--word.ls-status--danger { color: var(--ls-status-danger-text); }
+
+/* Figures: money and counts are values, not badges */
+.ls-figure { font: 600 14px/1.3 var(--ls-font); color: var(--ls-text-heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ls-figure small { font-weight: 400; font-size: 12px; color: var(--ls-text-muted); margin-left: 4px; }
+
+/* Plain icon: compact screens use the icon alone, no tile */
+.ls-icon-plain { color: var(--ls-ocean-500); display: inline-flex; }
+.ls-icon-plain svg { width: 18px; height: 18px; }

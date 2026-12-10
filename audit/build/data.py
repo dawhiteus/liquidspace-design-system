@@ -384,4 +384,7 @@ V5_CALLS = [
  ("Inverse surfaces", "Deep Sea is the one dark ground (footer, closing CTA, price card, brand header). White text, Arctic focus ring. No dark mode in v5.0."),
  ("Motion", "150ms colour, 200ms movement, 250ms menus and tooltips, 350ms drawers; reveal 0.6s; everything off with reduced motion."),
  ("Layout", "Website container 1200 with 20 / 40px gutters, breakpoints 600 and 1024. Apps fluid to 1280 content, 24 / 32px padding, and the same breakpoints, with the sidebar collapsing under 1024."),
+ ("Core and context (David, Dec 10)", "One core shared everywhere (colour, type family, spacing, shape, components, writing). A short list may differ by page role: heading size, density, header option, stat size, card padding, icon tiles."),
+ ("Heading roles (David, Dec 10)", "Display 48–72px for the home hero only; marketing H1 36–56px for product and inner marketing pages; page title 32px on comfortable screens; app title 26px on compact screens."),
+ ("Less pastel (David, Dec 10)", "Tinted fills are an option, not the default. Status shows as a dot and a word, or a coloured word next to a number; money and counts are bold figures; tints are kept for selection, alerts and one featured card; compact cards drop icon tiles."),
 ]

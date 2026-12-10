@@ -84,6 +84,7 @@ a = A.append
 
 NAV = [
     ("overview", "Overview", "compass"),
+    ("core", "Core and context", "layout"),
     ("color", "Colour", "palette"),
     ("type", "Type and density", "type"),
     ("shape", "Space, shape, depth", "box"),
@@ -159,9 +160,34 @@ for ctx, den, hdr, btn in [
     ("Transaction Manager", "Compact", "Light header; brand header on overviews", "Deep Sea"),
     ("Workplace Strategist", "Compact", "Context bar", "Deep Sea"),
 ]:
-    tag = "ls-badge--info" if den == "Comfortable" else "ls-badge--stage"
-    a(f'<tr><td><strong>{e(ctx)}</strong></td><td><span class="ls-badge {tag}">{den}</span></td><td>{e(hdr)}</td><td>{e(btn)}</td></tr>')
+    a(f'<tr><td><strong>{e(ctx)}</strong></td><td>{den}</td><td>{e(hdr)}</td><td>{e(btn)}</td></tr>')
 a('</tbody></table></div></section>')
+
+# ---------- core and context ----------
+a('''<section class="g-sec" id="core">
+  <p class="ls-eyebrow">Overview</p>
+  <h2 class="ls-h2">Core and context</h2>
+  <p class="g-lead">v5 has one core that every product shares, and a short list of things that are meant to differ by where a page sits. Anything not on the context list follows the core.</p>
+  <div class="g-grid g-grid--2">
+  <div class="ls-card"><h3 class="g-card-h" style="margin-top:0">Core: the same everywhere</h3><ul class="g-note" style="padding-left:18px;margin:0;line-height:1.8">
+    <li>Colours, including status and chart colours</li><li>Typeface, weights and figures</li><li>Spacing ladder, corners, shadows, focus ring</li>
+    <li>Buttons, form controls, selection, menus, dialogs, tables</li><li>Icons, motion, writing rules</li></ul></div>
+  <div class="ls-card"><h3 class="g-card-h" style="margin-top:0">Context: allowed to differ</h3><ul class="g-note" style="padding-left:18px;margin:0;line-height:1.8">
+    <li>Heading size by page role (below)</li><li>Density: comfortable or compact</li><li>Page header: one of four options</li>
+    <li>Stat figures: 40px on marketing pages, 28px in apps</li><li>Card padding: 32px on marketing pages, 20–24px in apps</li><li>Icon tiles: website and comfortable screens; compact screens use the icon alone</li></ul></div>
+  </div>
+  <h3 class="g-sub">Heading roles</h3><p class="g-note">Every page has one <code>h1</code>; its size comes from the page&rsquo;s role, not the tag. Sections and cards below the title share one scale.</p>
+  <div class="g-stage">''')
+for cls, tok, where, txt in [("ls-display", "Display · 48–72px", "Home page hero only", "Run your entire portfolio."),
+                             ("ls-h1-marketing", "Marketing H1 · 36–56px", "Product and inner marketing pages", "Workplace Strategist"),
+                             ("ls-page-title", "Page title · 32px", "Comfortable screens: Search & Browse, Self-Serve", "Spaces in Chicago"),
+                             ("ls-app-title", "App title · 26px", "Compact screens: ops and Strategist", "Dashboard")]:
+    a(f'<div class="g-spec"><span class="g-spec__k">{e(tok)}<br><span style="font-family:var(--ls-font)">{e(where)}</span></span><span class="{cls}">{e(txt)}</span></div>')
+a('''</div>
+  <h3 class="g-sub">Use colour sparingly</h3><p class="g-note">Tinted fills are an option, not the default. Too many make a screen look washed out and nothing stands out.</p>
+  <div class="g-dd"><div><h4>Do</h4><ul><li>Show status as a dot and a word, or a coloured word next to a number.</li><li>Show money and counts as bold figures.</li><li>Keep tinted fills for jobs: the selected item, alerts, one featured card.</li><li>Use a tinted pill only where status is the point, such as a Status column, and only one kind per view.</li></ul></div>
+  <div class="dont"><h4>Don&rsquo;t</h4><ul><li>Put every value in a pill.</li><li>Tint cards, icons and badges in the same view.</li><li>Use green for money or opportunity; green means success.</li><li>Add icon tiles to dense app cards.</li></ul></div></div>
+</section>''')
 
 # ---------- colour ----------
 a('''<section class="g-sec" id="color">
@@ -322,7 +348,9 @@ a(f'''<div class="g-stage"><div class="g-row">
 <div class="ls-tabs" role="tablist" style="margin-top:24px"><button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Spaces</button><button role="tab" aria-selected="false">Activity</button></div>
 </div>''')
 
-a('<h3 class="g-sub">Badges and alerts</h3><p class="g-note">Badges are tinted pills with no border. Workflow stages are neutral; the stepper shows progress.</p>')
+a('<h3 class="g-sub">Status, badges and alerts</h3><p class="g-note">Quiet status (a dot and a word) is the default. Tinted badges are for emphasis, where status is the point. Workflow stages are neutral; the stepper shows progress.</p>')
+a('<div class="g-stage"><span class="g-tag">Quiet status: default</span><div class="g-row" style="gap:20px"><span class="ls-status ls-status--success">Active</span><span class="ls-status ls-status--warning">Expiring soon</span><span class="ls-status ls-status--danger">Overdue</span><span class="ls-status">Draft</span><span><b class="ls-num" style="color:var(--ls-text-heading)">79</b> <span class="ls-status ls-status--word ls-status--success">Good</span></span><span class="ls-figure">$2.0–2.8M <small>over 3 years</small></span></div></div>')
+a('<span class="g-tag" style="display:block;margin:16px 0 0">Tinted badges: emphasis</span>')
 a(f'''<div class="g-stage"><div class="g-row">
 <span class="ls-badge ls-badge--success ls-badge--dot">Active</span><span class="ls-badge ls-badge--warning ls-badge--dot">Expiring soon</span><span class="ls-badge ls-badge--danger ls-badge--dot">Overdue</span><span class="ls-badge ls-badge--info">New</span><span class="ls-badge ls-badge--dot">Draft</span><span class="ls-badge ls-badge--stage">Evaluation</span><span class="ls-badge ls-badge--stage">Negotiation</span><span class="ls-badge ls-badge--accent">{icon("bot", 12)}Agent</span>
 </div>

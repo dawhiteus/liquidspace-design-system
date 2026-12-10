@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiquidSpace Design System v5.0.0</title>
+<title>LiquidSpace Design System v5.0.1</title>
 <meta name="description" content="One design system for the LiquidSpace website, Search & Browse, Operations and Workplace Strategist.">
-<link rel="stylesheet" href="../tokens/liquidspace.css?v=1a2bfc86">
-<link rel="stylesheet" href="../tokens/components.css?v=975a1c5e">
+<link rel="stylesheet" href="../tokens/liquidspace.css?v=978674c0">
+<link rel="stylesheet" href="../tokens/components.css?v=2267b9b8">
 <link rel="stylesheet" href="guide.css?v=1d6d41ee">
 </head>
 <body class="ls">
 <div class="g">
 <nav class="g-nav" aria-label="Guide">
-  <a class="g-brand" href="#overview"><span class="g-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A1DED2" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V5"/><path d="M5 19h14"/><path d="M10 14c3-1 6-4 7-9"/></svg></span><span><b>LiquidSpace</b><small>Design System v5.0.0</small></span></a>
+  <a class="g-brand" href="#overview"><span class="g-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A1DED2" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V5"/><path d="M5 19h14"/><path d="M10 14c3-1 6-4 7-9"/></svg></span><span><b>LiquidSpace</b><small>Design System v5.0.1</small></span></a>
   <button class="ls-btn ls-btn--ghost ls-btn--sm g-menu-btn" type="button" aria-expanded="false" aria-controls="g-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg> Sections</button>
   <div class="ls-sidenav" id="g-links">
     <a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg>Overview</a>
+    <a href="#core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>Core and context</a>
     <a href="#color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2"/></svg>Colour</a>
     <a href="#type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>Type and density</a>
     <a href="#shape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>Space, shape, depth</a>
@@ -36,7 +37,7 @@
   <p class="ls-eyebrow">LiquidSpace Design System</p>
   <h1>One look and feel, from the home page to the deal desk.</h1>
   <p>v5 brings the website, Search &amp; Browse, Operations (Workplace Manager, Transaction Manager, License Administrator) and Workplace Strategist onto one set of colours, type, shapes and components.</p>
-  <div class="g-meta"><span>Version <b>5.0.0</b></span><span>Status <b>Draft for review</b></span><span>Updated <b>Dec 10, 2026</b></span><span>Built from <b>the step 1 audit</b></span></div>
+  <div class="g-meta"><span>Version <b>5.0.1</b></span><span>Status <b>Draft for review</b></span><span>Updated <b>Dec 10, 2026</b></span><span>Built from <b>the step 1 audit</b></span></div>
 </header>
 <section class="g-sec">
   <p class="ls-eyebrow">Overview</p>
@@ -52,13 +53,36 @@
 </div>
 <h3 class="g-sub">Where each density applies</h3><p class="g-note">Each surface takes one density. The components are the same; only size and spacing change.</p>
 <div class="ls-table-wrap"><table class="ls-table"><thead><tr><th>Context</th><th>Density</th><th>Default header</th><th>Default main button</th></tr></thead><tbody>
-<tr><td><strong>Website and home page</strong></td><td><span class="ls-badge ls-badge--info">Comfortable</span></td><td>Website hero</td><td>Deep Sea</td></tr>
-<tr><td><strong>Search &amp; Browse</strong></td><td><span class="ls-badge ls-badge--info">Comfortable</span></td><td>Light header</td><td>Ocean (search and find)</td></tr>
-<tr><td><strong>Self-Serve setup and purchase</strong></td><td><span class="ls-badge ls-badge--info">Comfortable</span></td><td>Light header</td><td>Deep Sea</td></tr>
-<tr><td><strong>Workplace Manager, License Administrator</strong></td><td><span class="ls-badge ls-badge--stage">Compact</span></td><td>Light header</td><td>Deep Sea</td></tr>
-<tr><td><strong>Transaction Manager</strong></td><td><span class="ls-badge ls-badge--stage">Compact</span></td><td>Light header; brand header on overviews</td><td>Deep Sea</td></tr>
-<tr><td><strong>Workplace Strategist</strong></td><td><span class="ls-badge ls-badge--stage">Compact</span></td><td>Context bar</td><td>Deep Sea</td></tr>
+<tr><td><strong>Website and home page</strong></td><td>Comfortable</td><td>Website hero</td><td>Deep Sea</td></tr>
+<tr><td><strong>Search &amp; Browse</strong></td><td>Comfortable</td><td>Light header</td><td>Ocean (search and find)</td></tr>
+<tr><td><strong>Self-Serve setup and purchase</strong></td><td>Comfortable</td><td>Light header</td><td>Deep Sea</td></tr>
+<tr><td><strong>Workplace Manager, License Administrator</strong></td><td>Compact</td><td>Light header</td><td>Deep Sea</td></tr>
+<tr><td><strong>Transaction Manager</strong></td><td>Compact</td><td>Light header; brand header on overviews</td><td>Deep Sea</td></tr>
+<tr><td><strong>Workplace Strategist</strong></td><td>Compact</td><td>Context bar</td><td>Deep Sea</td></tr>
 </tbody></table></div></section>
+<section class="g-sec" id="core">
+  <p class="ls-eyebrow">Overview</p>
+  <h2 class="ls-h2">Core and context</h2>
+  <p class="g-lead">v5 has one core that every product shares, and a short list of things that are meant to differ by where a page sits. Anything not on the context list follows the core.</p>
+  <div class="g-grid g-grid--2">
+  <div class="ls-card"><h3 class="g-card-h" style="margin-top:0">Core: the same everywhere</h3><ul class="g-note" style="padding-left:18px;margin:0;line-height:1.8">
+    <li>Colours, including status and chart colours</li><li>Typeface, weights and figures</li><li>Spacing ladder, corners, shadows, focus ring</li>
+    <li>Buttons, form controls, selection, menus, dialogs, tables</li><li>Icons, motion, writing rules</li></ul></div>
+  <div class="ls-card"><h3 class="g-card-h" style="margin-top:0">Context: allowed to differ</h3><ul class="g-note" style="padding-left:18px;margin:0;line-height:1.8">
+    <li>Heading size by page role (below)</li><li>Density: comfortable or compact</li><li>Page header: one of four options</li>
+    <li>Stat figures: 40px on marketing pages, 28px in apps</li><li>Card padding: 32px on marketing pages, 20–24px in apps</li><li>Icon tiles: website and comfortable screens; compact screens use the icon alone</li></ul></div>
+  </div>
+  <h3 class="g-sub">Heading roles</h3><p class="g-note">Every page has one <code>h1</code>; its size comes from the page&rsquo;s role, not the tag. Sections and cards below the title share one scale.</p>
+  <div class="g-stage">
+<div class="g-spec"><span class="g-spec__k">Display · 48–72px<br><span style="font-family:var(--ls-font)">Home page hero only</span></span><span class="ls-display">Run your entire portfolio.</span></div>
+<div class="g-spec"><span class="g-spec__k">Marketing H1 · 36–56px<br><span style="font-family:var(--ls-font)">Product and inner marketing pages</span></span><span class="ls-h1-marketing">Workplace Strategist</span></div>
+<div class="g-spec"><span class="g-spec__k">Page title · 32px<br><span style="font-family:var(--ls-font)">Comfortable screens: Search &amp; Browse, Self-Serve</span></span><span class="ls-page-title">Spaces in Chicago</span></div>
+<div class="g-spec"><span class="g-spec__k">App title · 26px<br><span style="font-family:var(--ls-font)">Compact screens: ops and Strategist</span></span><span class="ls-app-title">Dashboard</span></div>
+</div>
+  <h3 class="g-sub">Use colour sparingly</h3><p class="g-note">Tinted fills are an option, not the default. Too many make a screen look washed out and nothing stands out.</p>
+  <div class="g-dd"><div><h4>Do</h4><ul><li>Show status as a dot and a word, or a coloured word next to a number.</li><li>Show money and counts as bold figures.</li><li>Keep tinted fills for jobs: the selected item, alerts, one featured card.</li><li>Use a tinted pill only where status is the point, such as a Status column, and only one kind per view.</li></ul></div>
+  <div class="dont"><h4>Don&rsquo;t</h4><ul><li>Put every value in a pill.</li><li>Tint cards, icons and badges in the same view.</li><li>Use green for money or opportunity; green means success.</li><li>Add icon tiles to dense app cards.</li></ul></div></div>
+</section>
 <section class="g-sec" id="color">
   <p class="ls-eyebrow">Foundations</p>
   <h2 class="ls-h2">Colour</h2>
@@ -123,7 +147,7 @@
   <p class="g-lead">DM Sans, weights 400 to 700. One scale with two densities. Set <code>.ls-compact</code> on an app shell and every component inside tightens.</p>
   <div class="g-grid" style="grid-template-columns:1fr">
 <div class="g-stage ls-comfortable"><span class="g-tag">Comfortable · Website, Search &amp; Browse, Self-Serve setup and purchase</span>
-<div class="g-spec"><span class="g-spec__k">h1 · 40px–72px</span><span class="ls-h1">Find a space that works</span></div>
+<div class="g-spec"><span class="g-spec__k">h1 · 36px–56px</span><span class="ls-h1">Find a space that works</span></div>
 <div class="g-spec"><span class="g-spec__k">h2 · 32px–48px</span><span class="ls-h2">Workplace overview</span></div>
 <div class="g-spec"><span class="g-spec__k">h3 · 24px</span><span class="ls-h3">Upcoming reservations</span></div>
 <div class="g-spec"><span class="g-spec__k">body · 16px</span><span class="ls-body">Book desks, offices and meeting rooms near your team, with one account.</span></div>
@@ -220,7 +244,9 @@
 </div>
 <div class="ls-tabs" role="tablist" style="margin-top:24px"><button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Spaces</button><button role="tab" aria-selected="false">Activity</button></div>
 </div>
-<h3 class="g-sub">Badges and alerts</h3><p class="g-note">Badges are tinted pills with no border. Workflow stages are neutral; the stepper shows progress.</p>
+<h3 class="g-sub">Status, badges and alerts</h3><p class="g-note">Quiet status (a dot and a word) is the default. Tinted badges are for emphasis, where status is the point. Workflow stages are neutral; the stepper shows progress.</p>
+<div class="g-stage"><span class="g-tag">Quiet status: default</span><div class="g-row" style="gap:20px"><span class="ls-status ls-status--success">Active</span><span class="ls-status ls-status--warning">Expiring soon</span><span class="ls-status ls-status--danger">Overdue</span><span class="ls-status">Draft</span><span><b class="ls-num" style="color:var(--ls-text-heading)">79</b> <span class="ls-status ls-status--word ls-status--success">Good</span></span><span class="ls-figure">$2.0–2.8M <small>over 3 years</small></span></div></div>
+<span class="g-tag" style="display:block;margin:16px 0 0">Tinted badges: emphasis</span>
 <div class="g-stage"><div class="g-row">
 <span class="ls-badge ls-badge--success ls-badge--dot">Active</span><span class="ls-badge ls-badge--warning ls-badge--dot">Expiring soon</span><span class="ls-badge ls-badge--danger ls-badge--dot">Overdue</span><span class="ls-badge ls-badge--info">New</span><span class="ls-badge ls-badge--dot">Draft</span><span class="ls-badge ls-badge--stage">Evaluation</span><span class="ls-badge ls-badge--stage">Negotiation</span><span class="ls-badge ls-badge--accent"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Agent</span>
 </div>
@@ -383,7 +409,7 @@
 </tbody></table></div>
 <h3 class="g-sub">What comes next</h3><ol class="g-note" style="padding-left:20px;line-height:1.8"><li>Review of this draft.</li><li>Step 4: one screen per context restyled with v5, at <a href="../proof/">/proof/</a>.</li><li>Step 5: migrate each app, then Search &amp; Browse: a proposed new experience linked from the sales demo, and a restyle of the 13 current pages.</li></ol>
 </section>
-<footer class="g-foot">LiquidSpace Design System v5.0.0 · Draft for review · Generated from tokens/tokens.json by guide/build.py. Example names and figures are illustrative.</footer>
+<footer class="g-foot">LiquidSpace Design System v5.0.1 · Draft for review · Generated from tokens/tokens.json by guide/build.py. Example names and figures are illustrative.</footer>
 </main></div>
 <script>
 (function () {

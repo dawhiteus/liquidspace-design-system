@@ -73,6 +73,13 @@ for group in ("space", "radius", "shadow", "motion", "layout"):
     for k, v in T[group].items():
         lines.append(f"  --ls-{group}-{k}: {v};")
 
+# context roles
+lines.append("")
+lines.append("  /* Context roles: headings and figures that differ by where the page sits (see guide: Core and context). */")
+for k, v in T["role"].items():
+    if not k.startswith("_"):
+        lines.append(f"  --ls-{k}: {fontify(k, v)};")
+
 # default density = comfortable
 lines.append("")
 lines.append("  /* Density: comfortable by default; add .ls-compact (or data-density=\"compact\") on an app shell. */")
