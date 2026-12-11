@@ -337,6 +337,9 @@ a(f'''<div class="g-stage"><div class="g-row">
 </div></div>
 <div class="g-stage" style="background:var(--ls-surface-inverse);border-color:transparent"><div class="g-row"><button class="ls-btn ls-btn--on-dark">Talk to sales</button><button class="ls-btn ls-btn--secondary" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">See pricing</button></div></div>''')
 
+a('<h3 class="g-sub">Button width and labels</h3><p class="g-note">A button is as wide as its label plus padding. Stretched across a card or a page it stops looking like a button and reads as a bar or a divider, and the label ends up far from where the eye starts. Full width is only for phone layouts, bottom sheets and cards narrower than about 400px.</p>')
+a('<div class="g-dd"><div><h4>Do</h4><ul><li>Size buttons to their label.</li><li>Put the action where the eye ends: the right of a row, the foot of a card, after the message.</li><li>Name the outcome: Add booking history, Review Sydney lease.</li><li>Use one main button per view; make the rest secondary or ghost.</li></ul></div><div class="dont"><h4>Don&rsquo;t</h4><ul><li>Stretch a button across a wide card or page.</li><li>Centre a lone button in a wide area.</li><li>Name a place when you mean an outcome: Open License Tracker.</li><li>Put a main button inside a tinted box of the same colour.</li></ul></div></div>')
+
 a('<h3 class="g-sub">Form controls</h3><p class="g-note">Labels above, 10px corners, a darker border than cards. Errors appear after submit, in words.</p>')
 a(f'''<div class="g-stage"><div class="g-grid g-grid--3">
 <div class="ls-field"><label for="f1">Company name</label><input class="ls-input" id="f1" placeholder="Northwind Labs"><span class="ls-hint">As it appears on invoices</span></div>
@@ -376,6 +379,15 @@ a(f'''<div class="g-stage"><div class="g-row">
 <div class="ls-alert ls-alert--success">{icon("check")}<div><strong>Reservation confirmed.</strong> We sent the details to your email.</div></div>
 <div class="ls-alert ls-alert--warning">{icon("alert")}<div><strong>3 licences expire this month.</strong> Renew them to keep access.</div></div>
 </div></div>''')
+
+a('<h3 class="g-sub">Callouts</h3><p class="g-note">A callout is an alert with one action: the message on the left, the action at its natural size on the right (below the message on phones). Recommendations and tips use the neutral ground, so the button carries the weight. Status colours are for status: green only for something that just succeeded, amber and red for things that need attention. A fact that doesn&rsquo;t change, such as where a record came from, isn&rsquo;t a callout; it&rsquo;s a meta line.</p>')
+a(f'''<div class="g-stage ls-compact"><span class="g-tag">Compact</span><div style="display:grid;gap:12px">
+<div class="ls-alert ls-alert--neutral">{icon("info")}<div class="ls-alert__body"><strong>Recommended next step</strong><p>No booking history in leased cities, so coverage uses headcount instead of real demand.</p></div><div class="ls-alert__actions"><button class="ls-btn ls-btn--secondary ls-btn--sm">Add booking history</button></div><button class="ls-alert__x" aria-label="Dismiss">{icon("x")}</button></div>
+<div class="ls-alert ls-alert--warning">{icon("alert")}<div class="ls-alert__body"><strong>3 licences expire this month.</strong><p>Renew them before Dec 31 to keep access.</p></div><div class="ls-alert__actions"><button class="ls-btn ls-btn--primary ls-btn--sm">Review licences</button></div></div>
+<div class="ls-alert ls-alert--success">{icon("check")}<div class="ls-alert__body"><strong>Requirement created.</strong><p>REQ-1242 is in Transaction Manager.</p></div><div class="ls-alert__actions"><button class="ls-btn ls-btn--ghost ls-btn--sm">Open REQ-1242</button></div><button class="ls-alert__x" aria-label="Dismiss">{icon("x")}</button></div>
+<p class="ls-meta" style="margin:4px 0 0">From Workplace Strategist &middot; REQ-1242 &middot; Nov 23 &middot; <a href="#components" style="color:var(--ls-text-link);font-weight:600">Open in Transaction Manager</a></p>
+</div></div>''')
+a('<div class="g-dd"><div><h4>Do</h4><ul><li>Say the problem, then give one action that fixes it.</li><li>Use the neutral callout for recommendations; keep it quieter than the main content.</li><li>Show a list of next steps as rows, each row the target, with a chevron and its result.</li><li>Let people dismiss a recommendation; show a success callout only right after the action, then let it go.</li></ul></div><div class="dont"><h4>Don&rsquo;t</h4><ul><li>Put a full-width button in a callout.</li><li>Show more than one main button in a callout.</li><li>Keep a green box on screen for a fact that doesn&rsquo;t change.</li><li>Let a callout outweigh the content it supports.</li></ul></div></div>')
 
 a('<h3 class="g-sub">Cards</h3><p class="g-note">16px corners. Border by default; raised for things that sit above the page; Sky for featured; Deep Sea for a closing call to action.</p>')
 a(f'''<div class="g-grid">
