@@ -25,3 +25,4 @@ Workplace Strategist (Portfolio Compiler, Scenario Modeler, Hub Locator) isn't i
 | 15 | Charts | Colour rules for charts with more than two series (Reservations has five) | Ocean shades, and dashed lines for the "spend" series | P3 |
 | 16 | Data | No token for rating stars | Uses the amber status dot colour | P3 |
 | 17 | Writing | "British-neutral" spelling is ambiguous (enrolment, programme, licence) | British spellings in new copy | P3 |
+| 18 | Buttons and callouts | How wide a call-to-action button should be, and how a recommendation with an action should look (Strategist stretched buttons across the page and kept a green box for a fact that doesn't change) | **In the guide (76997cd).** Buttons size to their label; full width only on phones, bottom sheets and narrow cards. Callout: `.ls-alert` with one action at the right, a dismiss button, and a neutral variant for recommendations; facts that don't change are a meta line | Done |
