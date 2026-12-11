@@ -1,0 +1,56 @@
+# Search & Browse: what production has that the demo doesn't
+
+Dec 10, 2026. I walked liquidspace.com again while signed in (dashboard, hourly and monthly search, filters, a listing, the venue calendar, the venue page, the first booking step, and Collections, Reservations, Team Connect, Messages, Settings and Help). I stopped at the first booking step; nothing was booked, saved, favourited or sent. I compared each page with the demo's Marketplace (branch `search-browse-v5`, fbcd1bf).
+
+Admin-only items (host, owner and admin contacts, Freshness, Responsive and Conversion figures, the gear menu, Find Space, Venues) are left out on purpose. So is anything the redesign removed by choice (the welcome banner, "566 people are looking", 72 pages of results).
+
+## Gaps, by priority
+
+**P1**: a buyer would notice it missing in a demo. **P2**: worth adding. **P3**: small, or only to match production.
+
+| # | Area | Production has | Demo today | Priority |
+|---|---|---|---|---|
+| 1 | Search | **Hourly or Monthly** search mode. Monthly swaps the time controls for "Starts: anytime" and shows monthly prices and stock ("5 available") | One date and time for every type; offices still show monthly prices | P1 |
+| 2 | Search | **Flexible dates**: any date on a calendar, "This week", "Anytime this week", "Starts at anytime", and a duration ("for 1 hour") | A fixed list of 6 dates (Dec 11 to 18) and a start and end time | P1 |
+| 3 | Search | **Save search**, with a count of saved searches and alerts (weekly recommendations, new proposal alerts) | None | P1 |
+| 4 | Listing | **All photos**: "+11" opens the full gallery; the venue page has "+47". A map tile sits in the gallery | Three photos on the listing; up to 5 on a card; no full gallery | P1 |
+| 5 | Venue | **A venue page**: venue photos, about (Read more), "Choose space" with Hourly / Monthly tabs, venue amenities, space types, neighbourhood, every review | No venue page. The listing shows the venue's rooms in the timeline and "Other spaces at" | P1 |
+| 6 | Monthly | **Schedule a tour** and **Inquire / Request to book** on monthly spaces | "Request this space" only | P1 |
+| 7 | Reviews | **Written reviews** with name or Anonymous, stars, date and space type, plus "Read more" | Average and count only (no review text was loaded, to avoid making any up) | P1 (needs a data decision) |
+| 8 | Filters | **Environment** (Coworking, Serviced office, Private business, One of a kind, Hotel), a **price range slider** with the average, **Preferred by your company**, 25 amenities | Instant book, Within budget, PRO, Free, hourly price cap, size, 16 amenities, neighbourhoods | P2 |
+| 9 | Availability | A **4-day strip** on the listing, and **View calendar**: a venue calendar with Day, Week, Month and Agenda views, sorted by space type | One day at a time (date chips above the venue timeline) | P2 |
+| 10 | Home | **Explore locations** with **Nearby, Recent and Favorites** tabs, View all, and a dashboard map you can open full screen | "Near the office" only; no map on Home | P2 |
+| 11 | Reservations | **"Did you attend this reservation?"** before rating; a **Did not attend** status; a **From / To date filter** on past bookings; Show more | Rating prompt without the attendance question; Upcoming / Past / Cancelled tabs; no date filter | P2 |
+| 12 | Collections | **Copy** a collection, and **View collection page** (a page you can send) | Share, rename and delete, but no copy and no public page | P2 |
+| 13 | Cards | Badges: **Health & Safety**, **New**, **Private**, a company-preferred mark; stock counts ("24 available") | Instant book badge; spots left for desks in the availability line | P2 |
+| 14 | Listing | **Breadcrumb** (state › city › area › venue), **Confirmed open** mark, a neighbourhood line ("The economic heart of…"), the venue's own **cancellation policy** link (for example IWG) | No breadcrumb; one general cancellation rule for every venue | P2 |
+| 15 | Support | A **Support chat** button on every page, and **Get help** on Messages and Help | A "Talk to a person" card on Help only | P2 |
+| 16 | Messages | An **Archived** folder | All and Unread | P3 |
+| 17 | Settings | Change email and password; MFA by app, **SMS or email code**; passkeys; **Google sign-in** link; a **bank account** as well as a card; device and text notifications; host notification settings | Profile, SSO, two-step (app or text), passkeys, notifications, privacy, payment by card | P3 |
+| 18 | Map | **Full-screen map** on search and Home | Hide or show map; no full screen | P3 |
+| 19 | Global | **Search from the top bar** on any page | Search from Home or the search page | P3 |
+| 20 | Help | "See how it works" video and an explanation of Request to book | FAQ and booking rules, no video | P3 |
+
+## Where the demo is ahead
+
+Kept as the case for the redesign; production has none of these:
+
+- **Budget:** budget left on Home and Checkout, and a "Within budget" filter.
+- **Search results:** only spaces free for your time are shown, each card says when it's free, and cards show the total for your time.
+- **Picking a time:** a venue timeline (every room against the hours of the day) with one-click options when a time is taken; formats for each kind of space (day passes, rooms, offices).
+- **Map:**
+  - price pins, clusters, and a preview card when you click a pin;
+  - pins you've opened turn grey;
+  - card and pin highlight each other;
+  - search as I move the map is on by default.
+- **No new tabs:** the listing opens in a side sheet, and checkout opens over the page.
+- **Collections:** Shortlist, Favorites and Recommended sections, notes, a match score against your search, market prices, and CSV download.
+- **Team Connect:** list first, Plan an activity with three modes, and Work here in one step.
+- **Look:** the v5.2 look throughout: quiet status, one modal shell, and 12px minimum text.
+
+## Suggested next steps
+
+1. Hourly / Monthly mode with flexible dates (gaps 1 and 2). They change the search bar, so build them together.
+2. A full photo gallery and a venue page (gaps 4 and 5). The venue page can reuse the timeline and the listing sections.
+3. Schedule a tour for monthly spaces (gap 6), and Save search (gap 3).
+4. Decide on reviews (gap 7): Pulse has a RatingsReviews table. Showing real review text needs your OK, the same as the photos did.
