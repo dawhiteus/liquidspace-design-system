@@ -12,10 +12,10 @@ Admin-only items (host, owner and admin contacts, Freshness, Responsive and Conv
 |---|---|---|---|---|
 | 1 | Search | **Hourly or Monthly** search mode. Monthly swaps the time controls for "Starts: anytime" and shows monthly prices and stock ("5 available") | **Built (20527c3).** The When picker has Hourly and daily and Monthly tabs; Monthly has move-in month and term, and shows only monthly desks and offices | Done |
 | 2 | Search | **Flexible dates**: any date on a calendar, "This week", "Anytime this week", "Starts at anytime", and a duration ("for 1 hour") | **Built (20527c3).** Calendar to March; just this day or any day that week; set hours or any time for 1 hour to a full day. Cards show the first time that fits | Done |
-| 3 | Search | **Save search**, with a count of saved searches and alerts (weekly recommendations, new proposal alerts) | None | P1 |
+| 3 | Search | **Save search**, with a count of saved searches and alerts (weekly recommendations, new proposal alerts) | **Built.** Save search with daily, weekly or no emails; Saved searches menu with new-space counts; managed in Settings | Done |
 | 4 | Listing | **All photos**: "+11" opens the full gallery; the venue page has "+47". A map tile sits in the gallery | **Built (8fabb69).** "Show all N photos" opens a full-screen viewer with every photo of the venue (no map tile; the map is in Location) | Done |
 | 5 | Venue | **A venue page**: venue photos, about (Read more), "Choose space" with Hourly / Monthly tabs, venue amenities, space types, neighbourhood, every review | **Built (8fabb69).** Venue page with photos, rooms at your time, Hourly and daily / Monthly tabs, about, amenities, space types, location, reviews summary and host; linked from listings and map previews | Done |
-| 6 | Monthly | **Schedule a tour** and **Inquire / Request to book** on monthly spaces | "Request this space" only | P1 |
+| 6 | Monthly | **Schedule a tour** and **Inquire / Request to book** on monthly spaces | **Built.** Schedule a tour (day, free time, in person or video, note) on monthly listings and venue pages; shows under Reservations. Request this space was already there | Done |
 | 7 | Reviews | **Written reviews** with name or Anonymous, stars, date and space type, plus "Read more" | Average and count only (no review text was loaded, to avoid making any up) | P1 (needs a data decision) |
 | 8 | Filters | **Environment** (Coworking, Serviced office, Private business, One of a kind, Hotel), a **price range slider** with the average, **Preferred by your company**, 25 amenities | Instant book, Within budget, PRO, Free, hourly price cap, size, 16 amenities, neighbourhoods | P2 |
 | 9 | Availability | A **4-day strip** on the listing, and **View calendar**: a venue calendar with Day, Week, Month and Agenda views, sorted by space type | One day at a time (date chips above the venue timeline) | P2 |
@@ -52,5 +52,5 @@ Kept as the case for the redesign; production has none of these:
 
 1. ~~Hourly / Monthly mode with flexible dates (gaps 1 and 2).~~ Built Dec 10.
 2. ~~A full photo gallery and a venue page (gaps 4 and 5).~~ Built Dec 10.
-3. Schedule a tour for monthly spaces (gap 6), and Save search (gap 3).
+3. ~~Schedule a tour for monthly spaces (gap 6), and Save search (gap 3).~~ Built Dec 10.
 4. Decide on reviews (gap 7): Pulse has a RatingsReviews table. Showing real review text needs your OK, the same as the photos did.
