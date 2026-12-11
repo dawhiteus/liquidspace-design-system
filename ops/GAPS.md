@@ -14,7 +14,7 @@ Workplace Strategist (Portfolio Compiler, Scenario Modeler, Hub Locator) isn't i
 | 4 | Status | Pipeline stages (Intake, Evaluation, Proposal, Contracting) were coloured like statuses: amber read as a warning, purple as an accent | Stages share one quiet Ocean tint; green, amber and red are kept for real status (active, due, overdue) | P2 |
 | 5 | Tables | How sortable column headers look (icon, active state, direction) | Header text is a button with a small sort icon (Requirements and Tasks) | P2 |
 | 6 | Tables | "One line per cell" vs cells with two facts (a date plus "in 30 days") | One line: the second fact follows in muted text | P2 |
-| 7 | Modals | A record modal whose tabs save instantly, with one tab (Overview) that needs Save | Footer shows Cancel and Save changes on Overview; on instant-save tabs, Close with "Changes here save as you make them" | P2 |
+| 7 | Modals | A record modal whose tabs save instantly, with one tab (Overview) that needs Save | Footer shows Cancel and Save changes on Overview; on instant-save tabs, Close with a note that changes save as you make them | P2 |
 | 8 | Confirms | Should removals inside a modal offer Undo, as list pages do? | List pages: confirm, then a toast with Undo. Inside the requirement modal: confirm only, because Undo could overwrite later edits | P2 |
 | 9 | Confirms | Does a payment action ("Initiate payment") need a confirm? | Left as is (no confirm); needs a ruling | P2 |
 | 10 | Forms | Inline field errors outside `.ls-field` (custom field layouts) | An error message directly under the control | P3 |
