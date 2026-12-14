@@ -2,6 +2,11 @@
 
 Unified style guide (v5) for the website, Search & Browse, Operations and Workplace Strategist.
 
+## Scope and the Self-Serve prototype (David, Dec 14, 2026)
+The Self-Serve prototype (`~/Desktop/Self-Serve Prototype`) is a separate project and is likely to be released before v5.
+It may be read as a reference (the audit does), but is not edited from here and is not a v5 migration target until after
+its release. Its later migration is a separate step.
+
 ## v5.2 (draft for review, Dec 10, 2026)
 
 - **Guide:** `guide/index.html`, live at https://liquidspace-design-system.vercel.app (the site root opens the guide).
